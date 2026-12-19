@@ -1,0 +1,26 @@
+{
+  "model": "SignSparK",
+  "text": "Hello",
+  "language_tag": "ASL",
+  "frames": 96,
+  "steps": 50,
+  "seed": 123,
+  "conditioning": "text_only_no_retrieved_keyframes",
+  "sampling": "Euler integration of upstream learned vector field",
+  "hand_convention": "both samples in trained right-hand frame; convert left before SMPL-X rendering",
+  "nsl_finetuned": false,
+  "signing_quality_validated": false,
+  "avatar_rendered": true,
+  "rendered_frames": 96,
+  "fps": 20,
+  "model_file": "/Users/adeoyeayotomiwaoluwaseun/Documents/ChatGPT/NSL ML system/nsl_ml/models/smplx/SMPLX_NEUTRAL.npz",
+  "source_motion": "outputs/experimental-motion.npz",
+  "attribution": "SMPL-X Body animation courtesy of the Max Planck Institute for Intelligent Systems.",
+  "codec": "H.264",
+  "resolution": [
+    768,
+    768
+  ],
+  "seconds": 4.8,
+  "model_sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992"
+}

@@ -1,0 +1,11 @@
+{
+  "repository": "Lanfrica/sign-to-speech-for-sign-language-understanding-a-case-study-of-nigerian-sign-language",
+  "revision": "32aa54e8cc40cd93cadfeb5c99c21f558c00190a",
+  "pinned_photo_checksums_verified": 4815,
+  "classes": 137,
+  "exact_pixel_duplicates_in_clean_manifest": 0,
+  "split_counts": {
+    "val": 966,
+    "train": 3849
+  }
+}

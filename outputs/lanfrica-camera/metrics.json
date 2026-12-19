@@ -1,0 +1,4458 @@
+{
+  "validation_scope": "deduplicated images; signer independence unknown",
+  "device": "mps",
+  "pretrained": true,
+  "seed": 2026,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "history": [
+    {
+      "accuracy": 0.13250517598343686,
+      "macro_recall": 0.10039593415505824,
+      "per_class": {
+        "A": {
+          "correct": 0,
+          "count": 6
+        },
+        "B": {
+          "correct": 0,
+          "count": 8
+        },
+        "C": {
+          "correct": 0,
+          "count": 10
+        },
+        "D": {
+          "correct": 0,
+          "count": 12
+        },
+        "E": {
+          "correct": 2,
+          "count": 10
+        },
+        "F": {
+          "correct": 4,
+          "count": 11
+        },
+        "G": {
+          "correct": 6,
+          "count": 12
+        },
+        "H": {
+          "correct": 6,
+          "count": 11
+        },
+        "I": {
+          "correct": 3,
+          "count": 10
+        },
+        "J": {
+          "correct": 0,
+          "count": 6
+        },
+        "K": {
+          "correct": 6,
+          "count": 11
+        },
+        "L": {
+          "correct": 2,
+          "count": 9
+        },
+        "M": {
+          "correct": 0,
+          "count": 8
+        },
+        "N": {
+          "correct": 0,
+          "count": 7
+        },
+        "O": {
+          "correct": 0,
+          "count": 9
+        },
+        "P": {
+          "correct": 0,
+          "count": 8
+        },
+        "Q": {
+          "correct": 0,
+          "count": 8
+        },
+        "R": {
+          "correct": 0,
+          "count": 9
+        },
+        "S": {
+          "correct": 0,
+          "count": 9
+        },
+        "T": {
+          "correct": 0,
+          "count": 11
+        },
+        "U": {
+          "correct": 0,
+          "count": 11
+        },
+        "V": {
+          "correct": 1,
+          "count": 12
+        },
+        "W": {
+          "correct": 5,
+          "count": 11
+        },
+        "X": {
+          "correct": 0,
+          "count": 12
+        },
+        "Y": {
+          "correct": 4,
+          "count": 12
+        },
+        "Z": {
+          "correct": 0,
+          "count": 5
+        },
+        "accept": {
+          "correct": 0,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 0,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 1,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 0,
+          "count": 2
+        },
+        "am": {
+          "correct": 2,
+          "count": 8
+        },
+        "and": {
+          "correct": 0,
+          "count": 4
+        },
+        "are": {
+          "correct": 0,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 0,
+          "count": 4
+        },
+        "back": {
+          "correct": 1,
+          "count": 7
+        },
+        "bath": {
+          "correct": 6,
+          "count": 8
+        },
+        "be": {
+          "correct": 5,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 4,
+          "count": 8
+        },
+        "big": {
+          "correct": 0,
+          "count": 6
+        },
+        "black": {
+          "correct": 1,
+          "count": 9
+        },
+        "blue": {
+          "correct": 0,
+          "count": 6
+        },
+        "brown": {
+          "correct": 0,
+          "count": 10
+        },
+        "but": {
+          "correct": 0,
+          "count": 5
+        },
+        "call": {
+          "correct": 0,
+          "count": 6
+        },
+        "color": {
+          "correct": 5,
+          "count": 8
+        },
+        "come": {
+          "correct": 0,
+          "count": 5
+        },
+        "cook": {
+          "correct": 1,
+          "count": 10
+        },
+        "day": {
+          "correct": 0,
+          "count": 7
+        },
+        "drink": {
+          "correct": 0,
+          "count": 8
+        },
+        "drive": {
+          "correct": 0,
+          "count": 8
+        },
+        "eat": {
+          "correct": 8,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 1,
+          "count": 6
+        },
+        "evening": {
+          "correct": 0,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 0,
+          "count": 3
+        },
+        "form": {
+          "correct": 0,
+          "count": 2
+        },
+        "get": {
+          "correct": 0,
+          "count": 6
+        },
+        "go": {
+          "correct": 2,
+          "count": 10
+        },
+        "good": {
+          "correct": 2,
+          "count": 6
+        },
+        "grace": {
+          "correct": 0,
+          "count": 3
+        },
+        "great": {
+          "correct": 0,
+          "count": 4
+        },
+        "green": {
+          "correct": 0,
+          "count": 8
+        },
+        "grow": {
+          "correct": 0,
+          "count": 5
+        },
+        "hand": {
+          "correct": 3,
+          "count": 9
+        },
+        "he": {
+          "correct": 0,
+          "count": 11
+        },
+        "hear": {
+          "correct": 0,
+          "count": 7
+        },
+        "hello": {
+          "correct": 0,
+          "count": 7
+        },
+        "her": {
+          "correct": 0,
+          "count": 10
+        },
+        "here": {
+          "correct": 0,
+          "count": 6
+        },
+        "hide": {
+          "correct": 1,
+          "count": 6
+        },
+        "high": {
+          "correct": 0,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 0,
+          "count": 4
+        },
+        "how": {
+          "correct": 0,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 0,
+          "count": 5
+        },
+        "in": {
+          "correct": 0,
+          "count": 9
+        },
+        "is": {
+          "correct": 1,
+          "count": 10
+        },
+        "it": {
+          "correct": 0,
+          "count": 7
+        },
+        "journey": {
+          "correct": 0,
+          "count": 3
+        },
+        "language": {
+          "correct": 2,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 0,
+          "count": 6
+        },
+        "love": {
+          "correct": 0,
+          "count": 1
+        },
+        "low": {
+          "correct": 0,
+          "count": 4
+        },
+        "manage": {
+          "correct": 0,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 0,
+          "count": 6
+        },
+        "morning": {
+          "correct": 0,
+          "count": 5
+        },
+        "name": {
+          "correct": 0,
+          "count": 7
+        },
+        "nice": {
+          "correct": 0,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 0,
+          "count": 2
+        },
+        "night": {
+          "correct": 0,
+          "count": 5
+        },
+        "of": {
+          "correct": 0,
+          "count": 6
+        },
+        "on": {
+          "correct": 0,
+          "count": 6
+        },
+        "out": {
+          "correct": 0,
+          "count": 4
+        },
+        "pass": {
+          "correct": 0,
+          "count": 7
+        },
+        "pink": {
+          "correct": 0,
+          "count": 7
+        },
+        "please": {
+          "correct": 0,
+          "count": 9
+        },
+        "red": {
+          "correct": 0,
+          "count": 7
+        },
+        "regular": {
+          "correct": 1,
+          "count": 6
+        },
+        "run": {
+          "correct": 0,
+          "count": 7
+        },
+        "she": {
+          "correct": 4,
+          "count": 9
+        },
+        "show": {
+          "correct": 0,
+          "count": 7
+        },
+        "sign": {
+          "correct": 0,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 1,
+          "count": 8
+        },
+        "slow": {
+          "correct": 0,
+          "count": 5
+        },
+        "smell": {
+          "correct": 0,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 7,
+          "count": 13
+        },
+        "speak": {
+          "correct": 0,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 0,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 0,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 0,
+          "count": 4
+        },
+        "take": {
+          "correct": 0,
+          "count": 3
+        },
+        "tall": {
+          "correct": 2,
+          "count": 7
+        },
+        "thank": {
+          "correct": 7,
+          "count": 9
+        },
+        "the": {
+          "correct": 0,
+          "count": 7
+        },
+        "their": {
+          "correct": 0,
+          "count": 6
+        },
+        "them": {
+          "correct": 0,
+          "count": 4
+        },
+        "then": {
+          "correct": 0,
+          "count": 4
+        },
+        "there": {
+          "correct": 0,
+          "count": 5
+        },
+        "they": {
+          "correct": 0,
+          "count": 6
+        },
+        "think": {
+          "correct": 6,
+          "count": 9
+        },
+        "to": {
+          "correct": 1,
+          "count": 8
+        },
+        "us": {
+          "correct": 0,
+          "count": 7
+        },
+        "wait": {
+          "correct": 0,
+          "count": 7
+        },
+        "walk": {
+          "correct": 0,
+          "count": 4
+        },
+        "want": {
+          "correct": 0,
+          "count": 9
+        },
+        "wash": {
+          "correct": 2,
+          "count": 9
+        },
+        "watch": {
+          "correct": 0,
+          "count": 6
+        },
+        "we": {
+          "correct": 1,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 0,
+          "count": 5
+        },
+        "what": {
+          "correct": 0,
+          "count": 7
+        },
+        "when": {
+          "correct": 1,
+          "count": 6
+        },
+        "where": {
+          "correct": 0,
+          "count": 7
+        },
+        "white": {
+          "correct": 0,
+          "count": 10
+        },
+        "who": {
+          "correct": 0,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 1,
+          "count": 7
+        },
+        "will": {
+          "correct": 5,
+          "count": 8
+        },
+        "words": {
+          "correct": 3,
+          "count": 8
+        },
+        "work": {
+          "correct": 1,
+          "count": 7
+        },
+        "you": {
+          "correct": 0,
+          "count": 2
+        }
+      },
+      "epoch": 1,
+      "train_loss": 4.617080093328288
+    },
+    {
+      "accuracy": 0.3830227743271222,
+      "macro_recall": 0.36947699502444015,
+      "per_class": {
+        "A": {
+          "correct": 1,
+          "count": 6
+        },
+        "B": {
+          "correct": 0,
+          "count": 8
+        },
+        "C": {
+          "correct": 1,
+          "count": 10
+        },
+        "D": {
+          "correct": 0,
+          "count": 12
+        },
+        "E": {
+          "correct": 5,
+          "count": 10
+        },
+        "F": {
+          "correct": 4,
+          "count": 11
+        },
+        "G": {
+          "correct": 9,
+          "count": 12
+        },
+        "H": {
+          "correct": 4,
+          "count": 11
+        },
+        "I": {
+          "correct": 7,
+          "count": 10
+        },
+        "J": {
+          "correct": 4,
+          "count": 6
+        },
+        "K": {
+          "correct": 4,
+          "count": 11
+        },
+        "L": {
+          "correct": 3,
+          "count": 9
+        },
+        "M": {
+          "correct": 1,
+          "count": 8
+        },
+        "N": {
+          "correct": 0,
+          "count": 7
+        },
+        "O": {
+          "correct": 3,
+          "count": 9
+        },
+        "P": {
+          "correct": 3,
+          "count": 8
+        },
+        "Q": {
+          "correct": 5,
+          "count": 8
+        },
+        "R": {
+          "correct": 1,
+          "count": 9
+        },
+        "S": {
+          "correct": 1,
+          "count": 9
+        },
+        "T": {
+          "correct": 4,
+          "count": 11
+        },
+        "U": {
+          "correct": 2,
+          "count": 11
+        },
+        "V": {
+          "correct": 9,
+          "count": 12
+        },
+        "W": {
+          "correct": 4,
+          "count": 11
+        },
+        "X": {
+          "correct": 4,
+          "count": 12
+        },
+        "Y": {
+          "correct": 1,
+          "count": 12
+        },
+        "Z": {
+          "correct": 0,
+          "count": 5
+        },
+        "accept": {
+          "correct": 1,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 0,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 5,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 1,
+          "count": 2
+        },
+        "am": {
+          "correct": 8,
+          "count": 8
+        },
+        "and": {
+          "correct": 0,
+          "count": 4
+        },
+        "are": {
+          "correct": 5,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 0,
+          "count": 4
+        },
+        "back": {
+          "correct": 1,
+          "count": 7
+        },
+        "bath": {
+          "correct": 7,
+          "count": 8
+        },
+        "be": {
+          "correct": 4,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 4,
+          "count": 8
+        },
+        "big": {
+          "correct": 0,
+          "count": 6
+        },
+        "black": {
+          "correct": 5,
+          "count": 9
+        },
+        "blue": {
+          "correct": 2,
+          "count": 6
+        },
+        "brown": {
+          "correct": 4,
+          "count": 10
+        },
+        "but": {
+          "correct": 2,
+          "count": 5
+        },
+        "call": {
+          "correct": 3,
+          "count": 6
+        },
+        "color": {
+          "correct": 6,
+          "count": 8
+        },
+        "come": {
+          "correct": 1,
+          "count": 5
+        },
+        "cook": {
+          "correct": 4,
+          "count": 10
+        },
+        "day": {
+          "correct": 7,
+          "count": 7
+        },
+        "drink": {
+          "correct": 1,
+          "count": 8
+        },
+        "drive": {
+          "correct": 5,
+          "count": 8
+        },
+        "eat": {
+          "correct": 5,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 3,
+          "count": 6
+        },
+        "evening": {
+          "correct": 4,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 0,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 1,
+          "count": 6
+        },
+        "go": {
+          "correct": 7,
+          "count": 10
+        },
+        "good": {
+          "correct": 3,
+          "count": 6
+        },
+        "grace": {
+          "correct": 0,
+          "count": 3
+        },
+        "great": {
+          "correct": 1,
+          "count": 4
+        },
+        "green": {
+          "correct": 3,
+          "count": 8
+        },
+        "grow": {
+          "correct": 3,
+          "count": 5
+        },
+        "hand": {
+          "correct": 8,
+          "count": 9
+        },
+        "he": {
+          "correct": 3,
+          "count": 11
+        },
+        "hear": {
+          "correct": 1,
+          "count": 7
+        },
+        "hello": {
+          "correct": 0,
+          "count": 7
+        },
+        "her": {
+          "correct": 3,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 0,
+          "count": 6
+        },
+        "high": {
+          "correct": 1,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 1,
+          "count": 4
+        },
+        "how": {
+          "correct": 3,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 0,
+          "count": 5
+        },
+        "in": {
+          "correct": 4,
+          "count": 9
+        },
+        "is": {
+          "correct": 0,
+          "count": 10
+        },
+        "it": {
+          "correct": 1,
+          "count": 7
+        },
+        "journey": {
+          "correct": 0,
+          "count": 3
+        },
+        "language": {
+          "correct": 2,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 6,
+          "count": 6
+        },
+        "love": {
+          "correct": 0,
+          "count": 1
+        },
+        "low": {
+          "correct": 1,
+          "count": 4
+        },
+        "manage": {
+          "correct": 2,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 1,
+          "count": 6
+        },
+        "morning": {
+          "correct": 4,
+          "count": 5
+        },
+        "name": {
+          "correct": 2,
+          "count": 7
+        },
+        "nice": {
+          "correct": 0,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 0,
+          "count": 5
+        },
+        "of": {
+          "correct": 0,
+          "count": 6
+        },
+        "on": {
+          "correct": 0,
+          "count": 6
+        },
+        "out": {
+          "correct": 3,
+          "count": 4
+        },
+        "pass": {
+          "correct": 1,
+          "count": 7
+        },
+        "pink": {
+          "correct": 0,
+          "count": 7
+        },
+        "please": {
+          "correct": 0,
+          "count": 9
+        },
+        "red": {
+          "correct": 2,
+          "count": 7
+        },
+        "regular": {
+          "correct": 4,
+          "count": 6
+        },
+        "run": {
+          "correct": 4,
+          "count": 7
+        },
+        "she": {
+          "correct": 3,
+          "count": 9
+        },
+        "show": {
+          "correct": 3,
+          "count": 7
+        },
+        "sign": {
+          "correct": 1,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 3,
+          "count": 8
+        },
+        "slow": {
+          "correct": 0,
+          "count": 5
+        },
+        "smell": {
+          "correct": 0,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 10,
+          "count": 13
+        },
+        "speak": {
+          "correct": 1,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 3,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 2,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 0,
+          "count": 4
+        },
+        "take": {
+          "correct": 0,
+          "count": 3
+        },
+        "tall": {
+          "correct": 3,
+          "count": 7
+        },
+        "thank": {
+          "correct": 8,
+          "count": 9
+        },
+        "the": {
+          "correct": 0,
+          "count": 7
+        },
+        "their": {
+          "correct": 0,
+          "count": 6
+        },
+        "them": {
+          "correct": 1,
+          "count": 4
+        },
+        "then": {
+          "correct": 2,
+          "count": 4
+        },
+        "there": {
+          "correct": 2,
+          "count": 5
+        },
+        "they": {
+          "correct": 0,
+          "count": 6
+        },
+        "think": {
+          "correct": 7,
+          "count": 9
+        },
+        "to": {
+          "correct": 3,
+          "count": 8
+        },
+        "us": {
+          "correct": 4,
+          "count": 7
+        },
+        "wait": {
+          "correct": 5,
+          "count": 7
+        },
+        "walk": {
+          "correct": 1,
+          "count": 4
+        },
+        "want": {
+          "correct": 7,
+          "count": 9
+        },
+        "wash": {
+          "correct": 4,
+          "count": 9
+        },
+        "watch": {
+          "correct": 3,
+          "count": 6
+        },
+        "we": {
+          "correct": 3,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 2,
+          "count": 5
+        },
+        "what": {
+          "correct": 0,
+          "count": 7
+        },
+        "when": {
+          "correct": 0,
+          "count": 6
+        },
+        "where": {
+          "correct": 3,
+          "count": 7
+        },
+        "white": {
+          "correct": 6,
+          "count": 10
+        },
+        "who": {
+          "correct": 4,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 2,
+          "count": 7
+        },
+        "will": {
+          "correct": 8,
+          "count": 8
+        },
+        "words": {
+          "correct": 5,
+          "count": 8
+        },
+        "work": {
+          "correct": 6,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 2,
+      "train_loss": 2.8546033569607494
+    },
+    {
+      "accuracy": 0.567287784679089,
+      "macro_recall": 0.5506558121521623,
+      "per_class": {
+        "A": {
+          "correct": 4,
+          "count": 6
+        },
+        "B": {
+          "correct": 8,
+          "count": 8
+        },
+        "C": {
+          "correct": 5,
+          "count": 10
+        },
+        "D": {
+          "correct": 5,
+          "count": 12
+        },
+        "E": {
+          "correct": 8,
+          "count": 10
+        },
+        "F": {
+          "correct": 4,
+          "count": 11
+        },
+        "G": {
+          "correct": 11,
+          "count": 12
+        },
+        "H": {
+          "correct": 4,
+          "count": 11
+        },
+        "I": {
+          "correct": 10,
+          "count": 10
+        },
+        "J": {
+          "correct": 4,
+          "count": 6
+        },
+        "K": {
+          "correct": 6,
+          "count": 11
+        },
+        "L": {
+          "correct": 0,
+          "count": 9
+        },
+        "M": {
+          "correct": 3,
+          "count": 8
+        },
+        "N": {
+          "correct": 1,
+          "count": 7
+        },
+        "O": {
+          "correct": 5,
+          "count": 9
+        },
+        "P": {
+          "correct": 3,
+          "count": 8
+        },
+        "Q": {
+          "correct": 6,
+          "count": 8
+        },
+        "R": {
+          "correct": 3,
+          "count": 9
+        },
+        "S": {
+          "correct": 2,
+          "count": 9
+        },
+        "T": {
+          "correct": 5,
+          "count": 11
+        },
+        "U": {
+          "correct": 1,
+          "count": 11
+        },
+        "V": {
+          "correct": 11,
+          "count": 12
+        },
+        "W": {
+          "correct": 1,
+          "count": 11
+        },
+        "X": {
+          "correct": 8,
+          "count": 12
+        },
+        "Y": {
+          "correct": 9,
+          "count": 12
+        },
+        "Z": {
+          "correct": 2,
+          "count": 5
+        },
+        "accept": {
+          "correct": 2,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 0,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 5,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 2,
+          "count": 2
+        },
+        "am": {
+          "correct": 5,
+          "count": 8
+        },
+        "and": {
+          "correct": 1,
+          "count": 4
+        },
+        "are": {
+          "correct": 5,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 0,
+          "count": 4
+        },
+        "back": {
+          "correct": 7,
+          "count": 7
+        },
+        "bath": {
+          "correct": 8,
+          "count": 8
+        },
+        "be": {
+          "correct": 7,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 1,
+          "count": 8
+        },
+        "big": {
+          "correct": 4,
+          "count": 6
+        },
+        "black": {
+          "correct": 6,
+          "count": 9
+        },
+        "blue": {
+          "correct": 5,
+          "count": 6
+        },
+        "brown": {
+          "correct": 8,
+          "count": 10
+        },
+        "but": {
+          "correct": 4,
+          "count": 5
+        },
+        "call": {
+          "correct": 4,
+          "count": 6
+        },
+        "color": {
+          "correct": 3,
+          "count": 8
+        },
+        "come": {
+          "correct": 2,
+          "count": 5
+        },
+        "cook": {
+          "correct": 6,
+          "count": 10
+        },
+        "day": {
+          "correct": 6,
+          "count": 7
+        },
+        "drink": {
+          "correct": 5,
+          "count": 8
+        },
+        "drive": {
+          "correct": 6,
+          "count": 8
+        },
+        "eat": {
+          "correct": 12,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 4,
+          "count": 6
+        },
+        "evening": {
+          "correct": 2,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 0,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 2,
+          "count": 6
+        },
+        "go": {
+          "correct": 8,
+          "count": 10
+        },
+        "good": {
+          "correct": 3,
+          "count": 6
+        },
+        "grace": {
+          "correct": 0,
+          "count": 3
+        },
+        "great": {
+          "correct": 2,
+          "count": 4
+        },
+        "green": {
+          "correct": 2,
+          "count": 8
+        },
+        "grow": {
+          "correct": 4,
+          "count": 5
+        },
+        "hand": {
+          "correct": 7,
+          "count": 9
+        },
+        "he": {
+          "correct": 7,
+          "count": 11
+        },
+        "hear": {
+          "correct": 2,
+          "count": 7
+        },
+        "hello": {
+          "correct": 0,
+          "count": 7
+        },
+        "her": {
+          "correct": 7,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 1,
+          "count": 6
+        },
+        "high": {
+          "correct": 4,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 2,
+          "count": 4
+        },
+        "how": {
+          "correct": 5,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 3,
+          "count": 5
+        },
+        "in": {
+          "correct": 6,
+          "count": 9
+        },
+        "is": {
+          "correct": 5,
+          "count": 10
+        },
+        "it": {
+          "correct": 1,
+          "count": 7
+        },
+        "journey": {
+          "correct": 0,
+          "count": 3
+        },
+        "language": {
+          "correct": 4,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 6,
+          "count": 6
+        },
+        "love": {
+          "correct": 0,
+          "count": 1
+        },
+        "low": {
+          "correct": 1,
+          "count": 4
+        },
+        "manage": {
+          "correct": 2,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 1,
+          "count": 6
+        },
+        "morning": {
+          "correct": 2,
+          "count": 5
+        },
+        "name": {
+          "correct": 1,
+          "count": 7
+        },
+        "nice": {
+          "correct": 3,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 3,
+          "count": 5
+        },
+        "of": {
+          "correct": 0,
+          "count": 6
+        },
+        "on": {
+          "correct": 2,
+          "count": 6
+        },
+        "out": {
+          "correct": 3,
+          "count": 4
+        },
+        "pass": {
+          "correct": 2,
+          "count": 7
+        },
+        "pink": {
+          "correct": 5,
+          "count": 7
+        },
+        "please": {
+          "correct": 6,
+          "count": 9
+        },
+        "red": {
+          "correct": 4,
+          "count": 7
+        },
+        "regular": {
+          "correct": 1,
+          "count": 6
+        },
+        "run": {
+          "correct": 4,
+          "count": 7
+        },
+        "she": {
+          "correct": 4,
+          "count": 9
+        },
+        "show": {
+          "correct": 4,
+          "count": 7
+        },
+        "sign": {
+          "correct": 4,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 4,
+          "count": 8
+        },
+        "slow": {
+          "correct": 0,
+          "count": 5
+        },
+        "smell": {
+          "correct": 3,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 6,
+          "count": 13
+        },
+        "speak": {
+          "correct": 2,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 5,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 0,
+          "count": 4
+        },
+        "take": {
+          "correct": 1,
+          "count": 3
+        },
+        "tall": {
+          "correct": 6,
+          "count": 7
+        },
+        "thank": {
+          "correct": 8,
+          "count": 9
+        },
+        "the": {
+          "correct": 7,
+          "count": 7
+        },
+        "their": {
+          "correct": 0,
+          "count": 6
+        },
+        "them": {
+          "correct": 1,
+          "count": 4
+        },
+        "then": {
+          "correct": 2,
+          "count": 4
+        },
+        "there": {
+          "correct": 4,
+          "count": 5
+        },
+        "they": {
+          "correct": 0,
+          "count": 6
+        },
+        "think": {
+          "correct": 9,
+          "count": 9
+        },
+        "to": {
+          "correct": 8,
+          "count": 8
+        },
+        "us": {
+          "correct": 5,
+          "count": 7
+        },
+        "wait": {
+          "correct": 7,
+          "count": 7
+        },
+        "walk": {
+          "correct": 3,
+          "count": 4
+        },
+        "want": {
+          "correct": 9,
+          "count": 9
+        },
+        "wash": {
+          "correct": 9,
+          "count": 9
+        },
+        "watch": {
+          "correct": 2,
+          "count": 6
+        },
+        "we": {
+          "correct": 7,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 4,
+          "count": 5
+        },
+        "what": {
+          "correct": 4,
+          "count": 7
+        },
+        "when": {
+          "correct": 2,
+          "count": 6
+        },
+        "where": {
+          "correct": 5,
+          "count": 7
+        },
+        "white": {
+          "correct": 2,
+          "count": 10
+        },
+        "who": {
+          "correct": 2,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 4,
+          "count": 7
+        },
+        "will": {
+          "correct": 8,
+          "count": 8
+        },
+        "words": {
+          "correct": 5,
+          "count": 8
+        },
+        "work": {
+          "correct": 6,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 3,
+      "train_loss": 1.4010969947052794
+    },
+    {
+      "accuracy": 0.6708074534161491,
+      "macro_recall": 0.6621092411238397,
+      "per_class": {
+        "A": {
+          "correct": 6,
+          "count": 6
+        },
+        "B": {
+          "correct": 8,
+          "count": 8
+        },
+        "C": {
+          "correct": 9,
+          "count": 10
+        },
+        "D": {
+          "correct": 9,
+          "count": 12
+        },
+        "E": {
+          "correct": 8,
+          "count": 10
+        },
+        "F": {
+          "correct": 4,
+          "count": 11
+        },
+        "G": {
+          "correct": 9,
+          "count": 12
+        },
+        "H": {
+          "correct": 11,
+          "count": 11
+        },
+        "I": {
+          "correct": 10,
+          "count": 10
+        },
+        "J": {
+          "correct": 6,
+          "count": 6
+        },
+        "K": {
+          "correct": 8,
+          "count": 11
+        },
+        "L": {
+          "correct": 2,
+          "count": 9
+        },
+        "M": {
+          "correct": 5,
+          "count": 8
+        },
+        "N": {
+          "correct": 1,
+          "count": 7
+        },
+        "O": {
+          "correct": 1,
+          "count": 9
+        },
+        "P": {
+          "correct": 7,
+          "count": 8
+        },
+        "Q": {
+          "correct": 7,
+          "count": 8
+        },
+        "R": {
+          "correct": 9,
+          "count": 9
+        },
+        "S": {
+          "correct": 6,
+          "count": 9
+        },
+        "T": {
+          "correct": 7,
+          "count": 11
+        },
+        "U": {
+          "correct": 7,
+          "count": 11
+        },
+        "V": {
+          "correct": 11,
+          "count": 12
+        },
+        "W": {
+          "correct": 3,
+          "count": 11
+        },
+        "X": {
+          "correct": 12,
+          "count": 12
+        },
+        "Y": {
+          "correct": 8,
+          "count": 12
+        },
+        "Z": {
+          "correct": 3,
+          "count": 5
+        },
+        "accept": {
+          "correct": 2,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 0,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 6,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 2,
+          "count": 2
+        },
+        "am": {
+          "correct": 5,
+          "count": 8
+        },
+        "and": {
+          "correct": 3,
+          "count": 4
+        },
+        "are": {
+          "correct": 6,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 1,
+          "count": 4
+        },
+        "back": {
+          "correct": 4,
+          "count": 7
+        },
+        "bath": {
+          "correct": 8,
+          "count": 8
+        },
+        "be": {
+          "correct": 6,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 6,
+          "count": 8
+        },
+        "big": {
+          "correct": 6,
+          "count": 6
+        },
+        "black": {
+          "correct": 5,
+          "count": 9
+        },
+        "blue": {
+          "correct": 4,
+          "count": 6
+        },
+        "brown": {
+          "correct": 5,
+          "count": 10
+        },
+        "but": {
+          "correct": 4,
+          "count": 5
+        },
+        "call": {
+          "correct": 2,
+          "count": 6
+        },
+        "color": {
+          "correct": 5,
+          "count": 8
+        },
+        "come": {
+          "correct": 3,
+          "count": 5
+        },
+        "cook": {
+          "correct": 6,
+          "count": 10
+        },
+        "day": {
+          "correct": 7,
+          "count": 7
+        },
+        "drink": {
+          "correct": 6,
+          "count": 8
+        },
+        "drive": {
+          "correct": 6,
+          "count": 8
+        },
+        "eat": {
+          "correct": 11,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 5,
+          "count": 6
+        },
+        "evening": {
+          "correct": 1,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 1,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 3,
+          "count": 6
+        },
+        "go": {
+          "correct": 10,
+          "count": 10
+        },
+        "good": {
+          "correct": 5,
+          "count": 6
+        },
+        "grace": {
+          "correct": 2,
+          "count": 3
+        },
+        "great": {
+          "correct": 1,
+          "count": 4
+        },
+        "green": {
+          "correct": 4,
+          "count": 8
+        },
+        "grow": {
+          "correct": 4,
+          "count": 5
+        },
+        "hand": {
+          "correct": 9,
+          "count": 9
+        },
+        "he": {
+          "correct": 11,
+          "count": 11
+        },
+        "hear": {
+          "correct": 6,
+          "count": 7
+        },
+        "hello": {
+          "correct": 2,
+          "count": 7
+        },
+        "her": {
+          "correct": 6,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 2,
+          "count": 6
+        },
+        "high": {
+          "correct": 2,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 4,
+          "count": 4
+        },
+        "how": {
+          "correct": 3,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 3,
+          "count": 5
+        },
+        "in": {
+          "correct": 4,
+          "count": 9
+        },
+        "is": {
+          "correct": 5,
+          "count": 10
+        },
+        "it": {
+          "correct": 1,
+          "count": 7
+        },
+        "journey": {
+          "correct": 1,
+          "count": 3
+        },
+        "language": {
+          "correct": 6,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 5,
+          "count": 6
+        },
+        "love": {
+          "correct": 1,
+          "count": 1
+        },
+        "low": {
+          "correct": 2,
+          "count": 4
+        },
+        "manage": {
+          "correct": 5,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 1,
+          "count": 6
+        },
+        "morning": {
+          "correct": 4,
+          "count": 5
+        },
+        "name": {
+          "correct": 3,
+          "count": 7
+        },
+        "nice": {
+          "correct": 2,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 3,
+          "count": 5
+        },
+        "of": {
+          "correct": 1,
+          "count": 6
+        },
+        "on": {
+          "correct": 5,
+          "count": 6
+        },
+        "out": {
+          "correct": 4,
+          "count": 4
+        },
+        "pass": {
+          "correct": 2,
+          "count": 7
+        },
+        "pink": {
+          "correct": 5,
+          "count": 7
+        },
+        "please": {
+          "correct": 4,
+          "count": 9
+        },
+        "red": {
+          "correct": 5,
+          "count": 7
+        },
+        "regular": {
+          "correct": 5,
+          "count": 6
+        },
+        "run": {
+          "correct": 5,
+          "count": 7
+        },
+        "she": {
+          "correct": 6,
+          "count": 9
+        },
+        "show": {
+          "correct": 3,
+          "count": 7
+        },
+        "sign": {
+          "correct": 2,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 5,
+          "count": 8
+        },
+        "slow": {
+          "correct": 2,
+          "count": 5
+        },
+        "smell": {
+          "correct": 2,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 7,
+          "count": 13
+        },
+        "speak": {
+          "correct": 1,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 5,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 0,
+          "count": 4
+        },
+        "take": {
+          "correct": 3,
+          "count": 3
+        },
+        "tall": {
+          "correct": 4,
+          "count": 7
+        },
+        "thank": {
+          "correct": 6,
+          "count": 9
+        },
+        "the": {
+          "correct": 4,
+          "count": 7
+        },
+        "their": {
+          "correct": 2,
+          "count": 6
+        },
+        "them": {
+          "correct": 3,
+          "count": 4
+        },
+        "then": {
+          "correct": 2,
+          "count": 4
+        },
+        "there": {
+          "correct": 4,
+          "count": 5
+        },
+        "they": {
+          "correct": 2,
+          "count": 6
+        },
+        "think": {
+          "correct": 8,
+          "count": 9
+        },
+        "to": {
+          "correct": 8,
+          "count": 8
+        },
+        "us": {
+          "correct": 4,
+          "count": 7
+        },
+        "wait": {
+          "correct": 7,
+          "count": 7
+        },
+        "walk": {
+          "correct": 3,
+          "count": 4
+        },
+        "want": {
+          "correct": 9,
+          "count": 9
+        },
+        "wash": {
+          "correct": 9,
+          "count": 9
+        },
+        "watch": {
+          "correct": 4,
+          "count": 6
+        },
+        "we": {
+          "correct": 8,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 5,
+          "count": 5
+        },
+        "what": {
+          "correct": 6,
+          "count": 7
+        },
+        "when": {
+          "correct": 4,
+          "count": 6
+        },
+        "where": {
+          "correct": 5,
+          "count": 7
+        },
+        "white": {
+          "correct": 7,
+          "count": 10
+        },
+        "who": {
+          "correct": 4,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 4,
+          "count": 7
+        },
+        "will": {
+          "correct": 7,
+          "count": 8
+        },
+        "words": {
+          "correct": 2,
+          "count": 8
+        },
+        "work": {
+          "correct": 6,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 4,
+      "train_loss": 0.6904279764099969
+    },
+    {
+      "accuracy": 0.7660455486542443,
+      "macro_recall": 0.760247882693138,
+      "per_class": {
+        "A": {
+          "correct": 5,
+          "count": 6
+        },
+        "B": {
+          "correct": 7,
+          "count": 8
+        },
+        "C": {
+          "correct": 5,
+          "count": 10
+        },
+        "D": {
+          "correct": 12,
+          "count": 12
+        },
+        "E": {
+          "correct": 10,
+          "count": 10
+        },
+        "F": {
+          "correct": 8,
+          "count": 11
+        },
+        "G": {
+          "correct": 11,
+          "count": 12
+        },
+        "H": {
+          "correct": 9,
+          "count": 11
+        },
+        "I": {
+          "correct": 10,
+          "count": 10
+        },
+        "J": {
+          "correct": 6,
+          "count": 6
+        },
+        "K": {
+          "correct": 9,
+          "count": 11
+        },
+        "L": {
+          "correct": 4,
+          "count": 9
+        },
+        "M": {
+          "correct": 4,
+          "count": 8
+        },
+        "N": {
+          "correct": 1,
+          "count": 7
+        },
+        "O": {
+          "correct": 9,
+          "count": 9
+        },
+        "P": {
+          "correct": 8,
+          "count": 8
+        },
+        "Q": {
+          "correct": 8,
+          "count": 8
+        },
+        "R": {
+          "correct": 8,
+          "count": 9
+        },
+        "S": {
+          "correct": 6,
+          "count": 9
+        },
+        "T": {
+          "correct": 4,
+          "count": 11
+        },
+        "U": {
+          "correct": 4,
+          "count": 11
+        },
+        "V": {
+          "correct": 8,
+          "count": 12
+        },
+        "W": {
+          "correct": 11,
+          "count": 11
+        },
+        "X": {
+          "correct": 10,
+          "count": 12
+        },
+        "Y": {
+          "correct": 12,
+          "count": 12
+        },
+        "Z": {
+          "correct": 3,
+          "count": 5
+        },
+        "accept": {
+          "correct": 3,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 0,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 6,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 2,
+          "count": 2
+        },
+        "am": {
+          "correct": 5,
+          "count": 8
+        },
+        "and": {
+          "correct": 3,
+          "count": 4
+        },
+        "are": {
+          "correct": 9,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 0,
+          "count": 4
+        },
+        "back": {
+          "correct": 7,
+          "count": 7
+        },
+        "bath": {
+          "correct": 8,
+          "count": 8
+        },
+        "be": {
+          "correct": 9,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 4,
+          "count": 8
+        },
+        "big": {
+          "correct": 6,
+          "count": 6
+        },
+        "black": {
+          "correct": 7,
+          "count": 9
+        },
+        "blue": {
+          "correct": 3,
+          "count": 6
+        },
+        "brown": {
+          "correct": 7,
+          "count": 10
+        },
+        "but": {
+          "correct": 4,
+          "count": 5
+        },
+        "call": {
+          "correct": 6,
+          "count": 6
+        },
+        "color": {
+          "correct": 7,
+          "count": 8
+        },
+        "come": {
+          "correct": 3,
+          "count": 5
+        },
+        "cook": {
+          "correct": 9,
+          "count": 10
+        },
+        "day": {
+          "correct": 7,
+          "count": 7
+        },
+        "drink": {
+          "correct": 7,
+          "count": 8
+        },
+        "drive": {
+          "correct": 7,
+          "count": 8
+        },
+        "eat": {
+          "correct": 13,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 6,
+          "count": 6
+        },
+        "evening": {
+          "correct": 2,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 3,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 3,
+          "count": 6
+        },
+        "go": {
+          "correct": 10,
+          "count": 10
+        },
+        "good": {
+          "correct": 5,
+          "count": 6
+        },
+        "grace": {
+          "correct": 2,
+          "count": 3
+        },
+        "great": {
+          "correct": 4,
+          "count": 4
+        },
+        "green": {
+          "correct": 7,
+          "count": 8
+        },
+        "grow": {
+          "correct": 4,
+          "count": 5
+        },
+        "hand": {
+          "correct": 7,
+          "count": 9
+        },
+        "he": {
+          "correct": 8,
+          "count": 11
+        },
+        "hear": {
+          "correct": 4,
+          "count": 7
+        },
+        "hello": {
+          "correct": 4,
+          "count": 7
+        },
+        "her": {
+          "correct": 4,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 4,
+          "count": 6
+        },
+        "high": {
+          "correct": 3,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 4,
+          "count": 4
+        },
+        "how": {
+          "correct": 3,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 3,
+          "count": 5
+        },
+        "in": {
+          "correct": 8,
+          "count": 9
+        },
+        "is": {
+          "correct": 8,
+          "count": 10
+        },
+        "it": {
+          "correct": 2,
+          "count": 7
+        },
+        "journey": {
+          "correct": 1,
+          "count": 3
+        },
+        "language": {
+          "correct": 6,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 6,
+          "count": 6
+        },
+        "love": {
+          "correct": 1,
+          "count": 1
+        },
+        "low": {
+          "correct": 3,
+          "count": 4
+        },
+        "manage": {
+          "correct": 3,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 5,
+          "count": 6
+        },
+        "morning": {
+          "correct": 1,
+          "count": 5
+        },
+        "name": {
+          "correct": 2,
+          "count": 7
+        },
+        "nice": {
+          "correct": 4,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 4,
+          "count": 5
+        },
+        "of": {
+          "correct": 3,
+          "count": 6
+        },
+        "on": {
+          "correct": 3,
+          "count": 6
+        },
+        "out": {
+          "correct": 4,
+          "count": 4
+        },
+        "pass": {
+          "correct": 3,
+          "count": 7
+        },
+        "pink": {
+          "correct": 6,
+          "count": 7
+        },
+        "please": {
+          "correct": 4,
+          "count": 9
+        },
+        "red": {
+          "correct": 5,
+          "count": 7
+        },
+        "regular": {
+          "correct": 5,
+          "count": 6
+        },
+        "run": {
+          "correct": 5,
+          "count": 7
+        },
+        "she": {
+          "correct": 9,
+          "count": 9
+        },
+        "show": {
+          "correct": 6,
+          "count": 7
+        },
+        "sign": {
+          "correct": 3,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 5,
+          "count": 8
+        },
+        "slow": {
+          "correct": 5,
+          "count": 5
+        },
+        "smell": {
+          "correct": 3,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 9,
+          "count": 13
+        },
+        "speak": {
+          "correct": 2,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 5,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 2,
+          "count": 4
+        },
+        "take": {
+          "correct": 3,
+          "count": 3
+        },
+        "tall": {
+          "correct": 7,
+          "count": 7
+        },
+        "thank": {
+          "correct": 8,
+          "count": 9
+        },
+        "the": {
+          "correct": 5,
+          "count": 7
+        },
+        "their": {
+          "correct": 3,
+          "count": 6
+        },
+        "them": {
+          "correct": 4,
+          "count": 4
+        },
+        "then": {
+          "correct": 3,
+          "count": 4
+        },
+        "there": {
+          "correct": 3,
+          "count": 5
+        },
+        "they": {
+          "correct": 3,
+          "count": 6
+        },
+        "think": {
+          "correct": 9,
+          "count": 9
+        },
+        "to": {
+          "correct": 8,
+          "count": 8
+        },
+        "us": {
+          "correct": 6,
+          "count": 7
+        },
+        "wait": {
+          "correct": 7,
+          "count": 7
+        },
+        "walk": {
+          "correct": 3,
+          "count": 4
+        },
+        "want": {
+          "correct": 9,
+          "count": 9
+        },
+        "wash": {
+          "correct": 9,
+          "count": 9
+        },
+        "watch": {
+          "correct": 4,
+          "count": 6
+        },
+        "we": {
+          "correct": 6,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 5,
+          "count": 5
+        },
+        "what": {
+          "correct": 6,
+          "count": 7
+        },
+        "when": {
+          "correct": 5,
+          "count": 6
+        },
+        "where": {
+          "correct": 6,
+          "count": 7
+        },
+        "white": {
+          "correct": 7,
+          "count": 10
+        },
+        "who": {
+          "correct": 4,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 5,
+          "count": 7
+        },
+        "will": {
+          "correct": 8,
+          "count": 8
+        },
+        "words": {
+          "correct": 6,
+          "count": 8
+        },
+        "work": {
+          "correct": 7,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 5,
+      "train_loss": 0.34404275170485055
+    },
+    {
+      "accuracy": 0.7888198757763976,
+      "macro_recall": 0.7793290650954883,
+      "per_class": {
+        "A": {
+          "correct": 6,
+          "count": 6
+        },
+        "B": {
+          "correct": 7,
+          "count": 8
+        },
+        "C": {
+          "correct": 8,
+          "count": 10
+        },
+        "D": {
+          "correct": 10,
+          "count": 12
+        },
+        "E": {
+          "correct": 10,
+          "count": 10
+        },
+        "F": {
+          "correct": 10,
+          "count": 11
+        },
+        "G": {
+          "correct": 11,
+          "count": 12
+        },
+        "H": {
+          "correct": 11,
+          "count": 11
+        },
+        "I": {
+          "correct": 9,
+          "count": 10
+        },
+        "J": {
+          "correct": 5,
+          "count": 6
+        },
+        "K": {
+          "correct": 11,
+          "count": 11
+        },
+        "L": {
+          "correct": 4,
+          "count": 9
+        },
+        "M": {
+          "correct": 8,
+          "count": 8
+        },
+        "N": {
+          "correct": 2,
+          "count": 7
+        },
+        "O": {
+          "correct": 8,
+          "count": 9
+        },
+        "P": {
+          "correct": 6,
+          "count": 8
+        },
+        "Q": {
+          "correct": 8,
+          "count": 8
+        },
+        "R": {
+          "correct": 8,
+          "count": 9
+        },
+        "S": {
+          "correct": 3,
+          "count": 9
+        },
+        "T": {
+          "correct": 9,
+          "count": 11
+        },
+        "U": {
+          "correct": 11,
+          "count": 11
+        },
+        "V": {
+          "correct": 10,
+          "count": 12
+        },
+        "W": {
+          "correct": 10,
+          "count": 11
+        },
+        "X": {
+          "correct": 9,
+          "count": 12
+        },
+        "Y": {
+          "correct": 12,
+          "count": 12
+        },
+        "Z": {
+          "correct": 3,
+          "count": 5
+        },
+        "accept": {
+          "correct": 3,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 1,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 6,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 2,
+          "count": 2
+        },
+        "am": {
+          "correct": 6,
+          "count": 8
+        },
+        "and": {
+          "correct": 3,
+          "count": 4
+        },
+        "are": {
+          "correct": 8,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 1,
+          "count": 4
+        },
+        "back": {
+          "correct": 6,
+          "count": 7
+        },
+        "bath": {
+          "correct": 6,
+          "count": 8
+        },
+        "be": {
+          "correct": 8,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 5,
+          "count": 8
+        },
+        "big": {
+          "correct": 5,
+          "count": 6
+        },
+        "black": {
+          "correct": 7,
+          "count": 9
+        },
+        "blue": {
+          "correct": 4,
+          "count": 6
+        },
+        "brown": {
+          "correct": 7,
+          "count": 10
+        },
+        "but": {
+          "correct": 4,
+          "count": 5
+        },
+        "call": {
+          "correct": 5,
+          "count": 6
+        },
+        "color": {
+          "correct": 7,
+          "count": 8
+        },
+        "come": {
+          "correct": 3,
+          "count": 5
+        },
+        "cook": {
+          "correct": 8,
+          "count": 10
+        },
+        "day": {
+          "correct": 7,
+          "count": 7
+        },
+        "drink": {
+          "correct": 7,
+          "count": 8
+        },
+        "drive": {
+          "correct": 7,
+          "count": 8
+        },
+        "eat": {
+          "correct": 9,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 6,
+          "count": 6
+        },
+        "evening": {
+          "correct": 2,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 3,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 3,
+          "count": 6
+        },
+        "go": {
+          "correct": 10,
+          "count": 10
+        },
+        "good": {
+          "correct": 5,
+          "count": 6
+        },
+        "grace": {
+          "correct": 2,
+          "count": 3
+        },
+        "great": {
+          "correct": 4,
+          "count": 4
+        },
+        "green": {
+          "correct": 7,
+          "count": 8
+        },
+        "grow": {
+          "correct": 4,
+          "count": 5
+        },
+        "hand": {
+          "correct": 9,
+          "count": 9
+        },
+        "he": {
+          "correct": 11,
+          "count": 11
+        },
+        "hear": {
+          "correct": 6,
+          "count": 7
+        },
+        "hello": {
+          "correct": 5,
+          "count": 7
+        },
+        "her": {
+          "correct": 7,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 3,
+          "count": 6
+        },
+        "high": {
+          "correct": 4,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 4,
+          "count": 4
+        },
+        "how": {
+          "correct": 4,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 3,
+          "count": 5
+        },
+        "in": {
+          "correct": 9,
+          "count": 9
+        },
+        "is": {
+          "correct": 8,
+          "count": 10
+        },
+        "it": {
+          "correct": 2,
+          "count": 7
+        },
+        "journey": {
+          "correct": 1,
+          "count": 3
+        },
+        "language": {
+          "correct": 7,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 6,
+          "count": 6
+        },
+        "love": {
+          "correct": 1,
+          "count": 1
+        },
+        "low": {
+          "correct": 3,
+          "count": 4
+        },
+        "manage": {
+          "correct": 5,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 4,
+          "count": 6
+        },
+        "morning": {
+          "correct": 2,
+          "count": 5
+        },
+        "name": {
+          "correct": 1,
+          "count": 7
+        },
+        "nice": {
+          "correct": 4,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 4,
+          "count": 5
+        },
+        "of": {
+          "correct": 3,
+          "count": 6
+        },
+        "on": {
+          "correct": 5,
+          "count": 6
+        },
+        "out": {
+          "correct": 4,
+          "count": 4
+        },
+        "pass": {
+          "correct": 3,
+          "count": 7
+        },
+        "pink": {
+          "correct": 4,
+          "count": 7
+        },
+        "please": {
+          "correct": 6,
+          "count": 9
+        },
+        "red": {
+          "correct": 6,
+          "count": 7
+        },
+        "regular": {
+          "correct": 5,
+          "count": 6
+        },
+        "run": {
+          "correct": 6,
+          "count": 7
+        },
+        "she": {
+          "correct": 8,
+          "count": 9
+        },
+        "show": {
+          "correct": 4,
+          "count": 7
+        },
+        "sign": {
+          "correct": 4,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 5,
+          "count": 8
+        },
+        "slow": {
+          "correct": 4,
+          "count": 5
+        },
+        "smell": {
+          "correct": 2,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 8,
+          "count": 13
+        },
+        "speak": {
+          "correct": 2,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 2,
+          "count": 4
+        },
+        "take": {
+          "correct": 3,
+          "count": 3
+        },
+        "tall": {
+          "correct": 5,
+          "count": 7
+        },
+        "thank": {
+          "correct": 8,
+          "count": 9
+        },
+        "the": {
+          "correct": 7,
+          "count": 7
+        },
+        "their": {
+          "correct": 3,
+          "count": 6
+        },
+        "them": {
+          "correct": 4,
+          "count": 4
+        },
+        "then": {
+          "correct": 3,
+          "count": 4
+        },
+        "there": {
+          "correct": 4,
+          "count": 5
+        },
+        "they": {
+          "correct": 3,
+          "count": 6
+        },
+        "think": {
+          "correct": 8,
+          "count": 9
+        },
+        "to": {
+          "correct": 8,
+          "count": 8
+        },
+        "us": {
+          "correct": 6,
+          "count": 7
+        },
+        "wait": {
+          "correct": 7,
+          "count": 7
+        },
+        "walk": {
+          "correct": 3,
+          "count": 4
+        },
+        "want": {
+          "correct": 9,
+          "count": 9
+        },
+        "wash": {
+          "correct": 9,
+          "count": 9
+        },
+        "watch": {
+          "correct": 4,
+          "count": 6
+        },
+        "we": {
+          "correct": 6,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 5,
+          "count": 5
+        },
+        "what": {
+          "correct": 6,
+          "count": 7
+        },
+        "when": {
+          "correct": 5,
+          "count": 6
+        },
+        "where": {
+          "correct": 6,
+          "count": 7
+        },
+        "white": {
+          "correct": 8,
+          "count": 10
+        },
+        "who": {
+          "correct": 2,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 5,
+          "count": 7
+        },
+        "will": {
+          "correct": 7,
+          "count": 8
+        },
+        "words": {
+          "correct": 7,
+          "count": 8
+        },
+        "work": {
+          "correct": 7,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 6,
+      "train_loss": 0.1715292535251876
+    },
+    {
+      "accuracy": 0.8033126293995859,
+      "macro_recall": 0.7896294702864044,
+      "per_class": {
+        "A": {
+          "correct": 6,
+          "count": 6
+        },
+        "B": {
+          "correct": 8,
+          "count": 8
+        },
+        "C": {
+          "correct": 10,
+          "count": 10
+        },
+        "D": {
+          "correct": 12,
+          "count": 12
+        },
+        "E": {
+          "correct": 9,
+          "count": 10
+        },
+        "F": {
+          "correct": 8,
+          "count": 11
+        },
+        "G": {
+          "correct": 11,
+          "count": 12
+        },
+        "H": {
+          "correct": 10,
+          "count": 11
+        },
+        "I": {
+          "correct": 10,
+          "count": 10
+        },
+        "J": {
+          "correct": 4,
+          "count": 6
+        },
+        "K": {
+          "correct": 10,
+          "count": 11
+        },
+        "L": {
+          "correct": 5,
+          "count": 9
+        },
+        "M": {
+          "correct": 4,
+          "count": 8
+        },
+        "N": {
+          "correct": 3,
+          "count": 7
+        },
+        "O": {
+          "correct": 9,
+          "count": 9
+        },
+        "P": {
+          "correct": 5,
+          "count": 8
+        },
+        "Q": {
+          "correct": 8,
+          "count": 8
+        },
+        "R": {
+          "correct": 4,
+          "count": 9
+        },
+        "S": {
+          "correct": 5,
+          "count": 9
+        },
+        "T": {
+          "correct": 10,
+          "count": 11
+        },
+        "U": {
+          "correct": 11,
+          "count": 11
+        },
+        "V": {
+          "correct": 11,
+          "count": 12
+        },
+        "W": {
+          "correct": 10,
+          "count": 11
+        },
+        "X": {
+          "correct": 8,
+          "count": 12
+        },
+        "Y": {
+          "correct": 12,
+          "count": 12
+        },
+        "Z": {
+          "correct": 3,
+          "count": 5
+        },
+        "accept": {
+          "correct": 2,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 1,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 6,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 2,
+          "count": 2
+        },
+        "am": {
+          "correct": 6,
+          "count": 8
+        },
+        "and": {
+          "correct": 3,
+          "count": 4
+        },
+        "are": {
+          "correct": 9,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 1,
+          "count": 4
+        },
+        "back": {
+          "correct": 7,
+          "count": 7
+        },
+        "bath": {
+          "correct": 8,
+          "count": 8
+        },
+        "be": {
+          "correct": 9,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 6,
+          "count": 8
+        },
+        "big": {
+          "correct": 6,
+          "count": 6
+        },
+        "black": {
+          "correct": 9,
+          "count": 9
+        },
+        "blue": {
+          "correct": 1,
+          "count": 6
+        },
+        "brown": {
+          "correct": 8,
+          "count": 10
+        },
+        "but": {
+          "correct": 4,
+          "count": 5
+        },
+        "call": {
+          "correct": 5,
+          "count": 6
+        },
+        "color": {
+          "correct": 6,
+          "count": 8
+        },
+        "come": {
+          "correct": 3,
+          "count": 5
+        },
+        "cook": {
+          "correct": 10,
+          "count": 10
+        },
+        "day": {
+          "correct": 7,
+          "count": 7
+        },
+        "drink": {
+          "correct": 7,
+          "count": 8
+        },
+        "drive": {
+          "correct": 7,
+          "count": 8
+        },
+        "eat": {
+          "correct": 13,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 6,
+          "count": 6
+        },
+        "evening": {
+          "correct": 2,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 2,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 3,
+          "count": 6
+        },
+        "go": {
+          "correct": 10,
+          "count": 10
+        },
+        "good": {
+          "correct": 5,
+          "count": 6
+        },
+        "grace": {
+          "correct": 2,
+          "count": 3
+        },
+        "great": {
+          "correct": 3,
+          "count": 4
+        },
+        "green": {
+          "correct": 6,
+          "count": 8
+        },
+        "grow": {
+          "correct": 4,
+          "count": 5
+        },
+        "hand": {
+          "correct": 7,
+          "count": 9
+        },
+        "he": {
+          "correct": 11,
+          "count": 11
+        },
+        "hear": {
+          "correct": 7,
+          "count": 7
+        },
+        "hello": {
+          "correct": 5,
+          "count": 7
+        },
+        "her": {
+          "correct": 6,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 4,
+          "count": 6
+        },
+        "high": {
+          "correct": 4,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 4,
+          "count": 4
+        },
+        "how": {
+          "correct": 4,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 3,
+          "count": 5
+        },
+        "in": {
+          "correct": 9,
+          "count": 9
+        },
+        "is": {
+          "correct": 7,
+          "count": 10
+        },
+        "it": {
+          "correct": 2,
+          "count": 7
+        },
+        "journey": {
+          "correct": 1,
+          "count": 3
+        },
+        "language": {
+          "correct": 8,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 6,
+          "count": 6
+        },
+        "love": {
+          "correct": 1,
+          "count": 1
+        },
+        "low": {
+          "correct": 3,
+          "count": 4
+        },
+        "manage": {
+          "correct": 5,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 6,
+          "count": 6
+        },
+        "morning": {
+          "correct": 4,
+          "count": 5
+        },
+        "name": {
+          "correct": 2,
+          "count": 7
+        },
+        "nice": {
+          "correct": 4,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 4,
+          "count": 5
+        },
+        "of": {
+          "correct": 3,
+          "count": 6
+        },
+        "on": {
+          "correct": 5,
+          "count": 6
+        },
+        "out": {
+          "correct": 4,
+          "count": 4
+        },
+        "pass": {
+          "correct": 3,
+          "count": 7
+        },
+        "pink": {
+          "correct": 5,
+          "count": 7
+        },
+        "please": {
+          "correct": 5,
+          "count": 9
+        },
+        "red": {
+          "correct": 6,
+          "count": 7
+        },
+        "regular": {
+          "correct": 6,
+          "count": 6
+        },
+        "run": {
+          "correct": 6,
+          "count": 7
+        },
+        "she": {
+          "correct": 8,
+          "count": 9
+        },
+        "show": {
+          "correct": 6,
+          "count": 7
+        },
+        "sign": {
+          "correct": 4,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 4,
+          "count": 8
+        },
+        "slow": {
+          "correct": 4,
+          "count": 5
+        },
+        "smell": {
+          "correct": 3,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 8,
+          "count": 13
+        },
+        "speak": {
+          "correct": 1,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 5,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 2,
+          "count": 4
+        },
+        "take": {
+          "correct": 3,
+          "count": 3
+        },
+        "tall": {
+          "correct": 5,
+          "count": 7
+        },
+        "thank": {
+          "correct": 9,
+          "count": 9
+        },
+        "the": {
+          "correct": 7,
+          "count": 7
+        },
+        "their": {
+          "correct": 3,
+          "count": 6
+        },
+        "them": {
+          "correct": 4,
+          "count": 4
+        },
+        "then": {
+          "correct": 3,
+          "count": 4
+        },
+        "there": {
+          "correct": 4,
+          "count": 5
+        },
+        "they": {
+          "correct": 2,
+          "count": 6
+        },
+        "think": {
+          "correct": 8,
+          "count": 9
+        },
+        "to": {
+          "correct": 8,
+          "count": 8
+        },
+        "us": {
+          "correct": 6,
+          "count": 7
+        },
+        "wait": {
+          "correct": 7,
+          "count": 7
+        },
+        "walk": {
+          "correct": 3,
+          "count": 4
+        },
+        "want": {
+          "correct": 9,
+          "count": 9
+        },
+        "wash": {
+          "correct": 9,
+          "count": 9
+        },
+        "watch": {
+          "correct": 4,
+          "count": 6
+        },
+        "we": {
+          "correct": 6,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 5,
+          "count": 5
+        },
+        "what": {
+          "correct": 6,
+          "count": 7
+        },
+        "when": {
+          "correct": 5,
+          "count": 6
+        },
+        "where": {
+          "correct": 6,
+          "count": 7
+        },
+        "white": {
+          "correct": 8,
+          "count": 10
+        },
+        "who": {
+          "correct": 3,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 5,
+          "count": 7
+        },
+        "will": {
+          "correct": 8,
+          "count": 8
+        },
+        "words": {
+          "correct": 7,
+          "count": 8
+        },
+        "work": {
+          "correct": 7,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 7,
+      "train_loss": 0.12680856465991364
+    },
+    {
+      "accuracy": 0.7950310559006211,
+      "macro_recall": 0.7816505675994724,
+      "per_class": {
+        "A": {
+          "correct": 6,
+          "count": 6
+        },
+        "B": {
+          "correct": 8,
+          "count": 8
+        },
+        "C": {
+          "correct": 8,
+          "count": 10
+        },
+        "D": {
+          "correct": 12,
+          "count": 12
+        },
+        "E": {
+          "correct": 8,
+          "count": 10
+        },
+        "F": {
+          "correct": 5,
+          "count": 11
+        },
+        "G": {
+          "correct": 11,
+          "count": 12
+        },
+        "H": {
+          "correct": 10,
+          "count": 11
+        },
+        "I": {
+          "correct": 9,
+          "count": 10
+        },
+        "J": {
+          "correct": 5,
+          "count": 6
+        },
+        "K": {
+          "correct": 8,
+          "count": 11
+        },
+        "L": {
+          "correct": 4,
+          "count": 9
+        },
+        "M": {
+          "correct": 8,
+          "count": 8
+        },
+        "N": {
+          "correct": 0,
+          "count": 7
+        },
+        "O": {
+          "correct": 7,
+          "count": 9
+        },
+        "P": {
+          "correct": 6,
+          "count": 8
+        },
+        "Q": {
+          "correct": 7,
+          "count": 8
+        },
+        "R": {
+          "correct": 8,
+          "count": 9
+        },
+        "S": {
+          "correct": 6,
+          "count": 9
+        },
+        "T": {
+          "correct": 7,
+          "count": 11
+        },
+        "U": {
+          "correct": 11,
+          "count": 11
+        },
+        "V": {
+          "correct": 11,
+          "count": 12
+        },
+        "W": {
+          "correct": 11,
+          "count": 11
+        },
+        "X": {
+          "correct": 10,
+          "count": 12
+        },
+        "Y": {
+          "correct": 10,
+          "count": 12
+        },
+        "Z": {
+          "correct": 3,
+          "count": 5
+        },
+        "accept": {
+          "correct": 3,
+          "count": 5
+        },
+        "act__drama": {
+          "correct": 0,
+          "count": 3
+        },
+        "afternoon": {
+          "correct": 6,
+          "count": 6
+        },
+        "alphabet": {
+          "correct": 2,
+          "count": 2
+        },
+        "am": {
+          "correct": 6,
+          "count": 8
+        },
+        "and": {
+          "correct": 4,
+          "count": 4
+        },
+        "are": {
+          "correct": 10,
+          "count": 10
+        },
+        "arrive": {
+          "correct": 2,
+          "count": 4
+        },
+        "back": {
+          "correct": 7,
+          "count": 7
+        },
+        "bath": {
+          "correct": 7,
+          "count": 8
+        },
+        "be": {
+          "correct": 9,
+          "count": 10
+        },
+        "beautiful": {
+          "correct": 5,
+          "count": 8
+        },
+        "big": {
+          "correct": 5,
+          "count": 6
+        },
+        "black": {
+          "correct": 8,
+          "count": 9
+        },
+        "blue": {
+          "correct": 3,
+          "count": 6
+        },
+        "brown": {
+          "correct": 7,
+          "count": 10
+        },
+        "but": {
+          "correct": 4,
+          "count": 5
+        },
+        "call": {
+          "correct": 6,
+          "count": 6
+        },
+        "color": {
+          "correct": 6,
+          "count": 8
+        },
+        "come": {
+          "correct": 2,
+          "count": 5
+        },
+        "cook": {
+          "correct": 8,
+          "count": 10
+        },
+        "day": {
+          "correct": 7,
+          "count": 7
+        },
+        "drink": {
+          "correct": 6,
+          "count": 8
+        },
+        "drive": {
+          "correct": 7,
+          "count": 8
+        },
+        "eat": {
+          "correct": 13,
+          "count": 13
+        },
+        "enjoy": {
+          "correct": 6,
+          "count": 6
+        },
+        "evening": {
+          "correct": 2,
+          "count": 4
+        },
+        "firstly": {
+          "correct": 2,
+          "count": 3
+        },
+        "form": {
+          "correct": 2,
+          "count": 2
+        },
+        "get": {
+          "correct": 3,
+          "count": 6
+        },
+        "go": {
+          "correct": 10,
+          "count": 10
+        },
+        "good": {
+          "correct": 5,
+          "count": 6
+        },
+        "grace": {
+          "correct": 2,
+          "count": 3
+        },
+        "great": {
+          "correct": 4,
+          "count": 4
+        },
+        "green": {
+          "correct": 6,
+          "count": 8
+        },
+        "grow": {
+          "correct": 4,
+          "count": 5
+        },
+        "hand": {
+          "correct": 7,
+          "count": 9
+        },
+        "he": {
+          "correct": 11,
+          "count": 11
+        },
+        "hear": {
+          "correct": 7,
+          "count": 7
+        },
+        "hello": {
+          "correct": 5,
+          "count": 7
+        },
+        "her": {
+          "correct": 9,
+          "count": 10
+        },
+        "here": {
+          "correct": 6,
+          "count": 6
+        },
+        "hide": {
+          "correct": 4,
+          "count": 6
+        },
+        "high": {
+          "correct": 3,
+          "count": 5
+        },
+        "honor__adore": {
+          "correct": 4,
+          "count": 4
+        },
+        "how": {
+          "correct": 4,
+          "count": 6
+        },
+        "i_love_you": {
+          "correct": 3,
+          "count": 5
+        },
+        "in": {
+          "correct": 9,
+          "count": 9
+        },
+        "is": {
+          "correct": 8,
+          "count": 10
+        },
+        "it": {
+          "correct": 2,
+          "count": 7
+        },
+        "journey": {
+          "correct": 1,
+          "count": 3
+        },
+        "language": {
+          "correct": 6,
+          "count": 8
+        },
+        "laugh__smile": {
+          "correct": 6,
+          "count": 6
+        },
+        "love": {
+          "correct": 0,
+          "count": 1
+        },
+        "low": {
+          "correct": 3,
+          "count": 4
+        },
+        "manage": {
+          "correct": 6,
+          "count": 7
+        },
+        "mine__my": {
+          "correct": 5,
+          "count": 6
+        },
+        "morning": {
+          "correct": 4,
+          "count": 5
+        },
+        "name": {
+          "correct": 3,
+          "count": 7
+        },
+        "nice": {
+          "correct": 4,
+          "count": 5
+        },
+        "nice to meet you": {
+          "correct": 2,
+          "count": 2
+        },
+        "night": {
+          "correct": 5,
+          "count": 5
+        },
+        "of": {
+          "correct": 3,
+          "count": 6
+        },
+        "on": {
+          "correct": 5,
+          "count": 6
+        },
+        "out": {
+          "correct": 4,
+          "count": 4
+        },
+        "pass": {
+          "correct": 3,
+          "count": 7
+        },
+        "pink": {
+          "correct": 5,
+          "count": 7
+        },
+        "please": {
+          "correct": 5,
+          "count": 9
+        },
+        "red": {
+          "correct": 6,
+          "count": 7
+        },
+        "regular": {
+          "correct": 6,
+          "count": 6
+        },
+        "run": {
+          "correct": 5,
+          "count": 7
+        },
+        "she": {
+          "correct": 6,
+          "count": 9
+        },
+        "show": {
+          "correct": 5,
+          "count": 7
+        },
+        "sign": {
+          "correct": 3,
+          "count": 6
+        },
+        "sleep": {
+          "correct": 5,
+          "count": 8
+        },
+        "slow": {
+          "correct": 5,
+          "count": 5
+        },
+        "smell": {
+          "correct": 3,
+          "count": 4
+        },
+        "sorry": {
+          "correct": 8,
+          "count": 13
+        },
+        "speak": {
+          "correct": 2,
+          "count": 4
+        },
+        "surprise__amazing": {
+          "correct": 5,
+          "count": 5
+        },
+        "sweat": {
+          "correct": 4,
+          "count": 5
+        },
+        "sweet": {
+          "correct": 3,
+          "count": 4
+        },
+        "take": {
+          "correct": 3,
+          "count": 3
+        },
+        "tall": {
+          "correct": 6,
+          "count": 7
+        },
+        "thank": {
+          "correct": 8,
+          "count": 9
+        },
+        "the": {
+          "correct": 7,
+          "count": 7
+        },
+        "their": {
+          "correct": 4,
+          "count": 6
+        },
+        "them": {
+          "correct": 3,
+          "count": 4
+        },
+        "then": {
+          "correct": 3,
+          "count": 4
+        },
+        "there": {
+          "correct": 3,
+          "count": 5
+        },
+        "they": {
+          "correct": 3,
+          "count": 6
+        },
+        "think": {
+          "correct": 8,
+          "count": 9
+        },
+        "to": {
+          "correct": 8,
+          "count": 8
+        },
+        "us": {
+          "correct": 6,
+          "count": 7
+        },
+        "wait": {
+          "correct": 7,
+          "count": 7
+        },
+        "walk": {
+          "correct": 3,
+          "count": 4
+        },
+        "want": {
+          "correct": 9,
+          "count": 9
+        },
+        "wash": {
+          "correct": 9,
+          "count": 9
+        },
+        "watch": {
+          "correct": 5,
+          "count": 6
+        },
+        "we": {
+          "correct": 6,
+          "count": 11
+        },
+        "welcome": {
+          "correct": 5,
+          "count": 5
+        },
+        "what": {
+          "correct": 6,
+          "count": 7
+        },
+        "when": {
+          "correct": 5,
+          "count": 6
+        },
+        "where": {
+          "correct": 6,
+          "count": 7
+        },
+        "white": {
+          "correct": 7,
+          "count": 10
+        },
+        "who": {
+          "correct": 4,
+          "count": 7
+        },
+        "why__while": {
+          "correct": 5,
+          "count": 7
+        },
+        "will": {
+          "correct": 8,
+          "count": 8
+        },
+        "words": {
+          "correct": 6,
+          "count": 8
+        },
+        "work": {
+          "correct": 7,
+          "count": 7
+        },
+        "you": {
+          "correct": 2,
+          "count": 2
+        }
+      },
+      "epoch": 8,
+      "train_loss": 0.07303661957410255
+    }
+  ]
+}
