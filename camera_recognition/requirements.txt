@@ -1,0 +1,6 @@
+torch==2.10.0
+torchvision==0.25.0
+numpy==2.2.6
+pillow==13.0.0
+opencv-python==4.14.0.94
+huggingface_hub==0.36.2

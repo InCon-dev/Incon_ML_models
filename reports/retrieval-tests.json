@@ -1,0 +1,8 @@
+{
+  "checked_at_utc": "2026-12-17T04:19:52.635849+00:00",
+  "command": ".venv-generation/bin/python -m pytest -q vendor/SignSparK_Retrieval/tests",
+  "passed": 21,
+  "failed": 0,
+  "warnings": 24,
+  "warning_detail": "Runtime warnings from numpy matmul in upstream dictionary distance calculations on synthetic fixtures; tests passed. Real NSL dictionary data still needs validation."
+}

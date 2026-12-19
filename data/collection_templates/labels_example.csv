@@ -1,0 +1,3 @@
+sample_id,file_path,media_type,label,signer_id,session_id,view,signing_hand,take,requires_motion,mirrored,start_seconds,end_seconds,variant_id,review_status,reviewer_id,consent_ref,notes
+EXAMPLE_IMAGE,media/S001/session01/A/S001_A_FRONT_R_T01.jpg,image,A,S001,session01,FRONT,R,1,,false,,,,pending,,,Illustration only; requires_motion must be confirmed by NSL reviewer
+EXAMPLE_VIDEO,media/S001/session01/A/S001_A_FRONT_R_T01.mp4,video,A,S001,session01,FRONT,R,1,,false,,,,pending,,,Illustration only; full single-sign clip; requires_motion must be confirmed

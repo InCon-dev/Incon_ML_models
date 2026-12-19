@@ -1,0 +1,519 @@
+{
+  "selected_on": "2026-12-16",
+  "selection": "Uni-Sign recognition, Whisper speech transcription, SignSparK motion generation, and required text backbones",
+  "dataset_task_confirmed": true,
+  "upstream_code": {
+    "url": "https://github.com/ZechengLi19/Uni-Sign",
+    "commit": "eed438bcb49e30405cd6ccdfcccca330c134e830"
+  },
+  "files": [
+    {
+      "path": "models/uni-sign/csl_stage1_weight.pth",
+      "repository": "ZechengLi19/Uni-Sign",
+      "revision": "eab251b7fe7e8521afc0e67be98add670ea40a0d",
+      "url": "https://huggingface.co/ZechengLi19/Uni-Sign/resolve/eab251b7fe7e8521afc0e67be98add670ea40a0d/csl_stage1_weight.pth",
+      "size": 1186924418,
+      "hash_algorithm": "sha256",
+      "hash": "3c81cf4a087e9e81581e57a2f33f8f0acf87b518a1ada540a660a76cdb144ced"
+    },
+    {
+      "path": "models/mt5-base/pytorch_model.bin",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/pytorch_model.bin",
+      "size": 2329735129,
+      "hash_algorithm": "sha256",
+      "hash": "180573b534144580f04af026da62bf71bc976ee1b7eb311b8945e2fefde8d614"
+    },
+    {
+      "path": "models/mt5-base/README.md",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/README.md",
+      "size": 2827,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "f1fd4afc0ad6bfae88cc2a1af9b2e03e26080ffc"
+    },
+    {
+      "path": "models/mt5-base/config.json",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/config.json",
+      "size": 702,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "c95011e03b3db1efed3065a7b90884f77f98fc10"
+    },
+    {
+      "path": "models/mt5-base/generation_config.json",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/generation_config.json",
+      "size": 147,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "d52815623b46b7db1c4b957b5a83a8ad30b0146a"
+    },
+    {
+      "path": "models/mt5-base/special_tokens_map.json",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/special_tokens_map.json",
+      "size": 65,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "6dc4d430ddbd24171268d73da061ce9f0b092911"
+    },
+    {
+      "path": "models/mt5-base/spiece.model",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/spiece.model",
+      "size": 4309802,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "26a2a78808e998e45d2e0c184265897e6695b914"
+    },
+    {
+      "path": "models/mt5-base/tokenizer_config.json",
+      "repository": "google/mt5-base",
+      "revision": "2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f",
+      "url": "https://huggingface.co/google/mt5-base/resolve/2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f/tokenizer_config.json",
+      "size": 376,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "712e82c8fde9e07d534178c2dfbdd063572d00c4"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/README.md",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/README.md",
+      "size": 21196,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "0bbe30273338d7e19f779c1343808e32617e64d1"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/added_tokens.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/added_tokens.json",
+      "size": 34648,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "1b33526d33aaa60d79f78ae8651dae50b730185a"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/config.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/config.json",
+      "size": 1256,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "ad2f44ff1ed66e12765b2392dc041469db91a462"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/generation_config.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/generation_config.json",
+      "size": 3772,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "cbe752958dc3e4671b0e0220aa1c545423a6d5f5"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/merges.txt",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/merges.txt",
+      "size": 493869,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "6038932a2a1f09a66991b1c2adae0d14066fa29e"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/model.safetensors",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/model.safetensors",
+      "size": 1617824864,
+      "hash_algorithm": "sha256",
+      "hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/normalizer.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/normalizer.json",
+      "size": 52666,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/preprocessor_config.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/preprocessor_config.json",
+      "size": 340,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "931c77a740890c46365c7ae0c9d350ba3cca908f"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/special_tokens_map.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/special_tokens_map.json",
+      "size": 2186,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "312bc106291bb51bf2cc1648df070bef963a0639"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/tokenizer.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/tokenizer.json",
+      "size": 2710337,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "17456db595adc78a973f97d69d8cb50bc87c0b1c"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/tokenizer_config.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/tokenizer_config.json",
+      "size": 282843,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "06ffdc8308eae6bb7bd1fdd81e94b0a881a539ab"
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/vocab.json",
+      "repository": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo/resolve/41f01f3fe87f28c78e2fbf8b568835947dd65ed9/vocab.json",
+      "size": 1036558,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "0f3456460629e21d559c6daa23ab6ce3644e8271"
+    },
+    {
+      "path": "models/signspark/README.md",
+      "repository": "LionelLow/SignSparK",
+      "revision": "b907f25f9bb9f5a0adcaf131a23a155dc471d9a8",
+      "url": "https://huggingface.co/LionelLow/SignSparK/resolve/b907f25f9bb9f5a0adcaf131a23a155dc471d9a8/README.md",
+      "size": 1729,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "97caf22a2825d2feb3e1d16e53cbda62c73201c3"
+    },
+    {
+      "path": "models/signspark/body/ema_0.9999_200000.pt",
+      "repository": "LionelLow/SignSparK",
+      "revision": "b907f25f9bb9f5a0adcaf131a23a155dc471d9a8",
+      "url": "https://huggingface.co/LionelLow/SignSparK/resolve/b907f25f9bb9f5a0adcaf131a23a155dc471d9a8/body/ema_0.9999_200000.pt",
+      "size": 5580532361,
+      "hash_algorithm": "sha256",
+      "hash": "bf95bb02802b1c46f40afb4424f8f521be6c8641ad8acfe406a666b463e3a380"
+    },
+    {
+      "path": "models/signspark/face/ema_0.9999_200000.pt",
+      "repository": "LionelLow/SignSparK",
+      "revision": "b907f25f9bb9f5a0adcaf131a23a155dc471d9a8",
+      "url": "https://huggingface.co/LionelLow/SignSparK/resolve/b907f25f9bb9f5a0adcaf131a23a155dc471d9a8/face/ema_0.9999_200000.pt",
+      "size": 5580376713,
+      "hash_algorithm": "sha256",
+      "hash": "841e6ce5c929b142ad8ea3cc152fa67f57e7a8841954bf068df42a5d986ead53"
+    },
+    {
+      "path": "models/signspark/hand/ema_0.9999_200000.pt",
+      "repository": "LionelLow/SignSparK",
+      "revision": "b907f25f9bb9f5a0adcaf131a23a155dc471d9a8",
+      "url": "https://huggingface.co/LionelLow/SignSparK/resolve/b907f25f9bb9f5a0adcaf131a23a155dc471d9a8/hand/ema_0.9999_200000.pt",
+      "size": 5581699849,
+      "hash_algorithm": "sha256",
+      "hash": "5bb8e407ba2c106a22c3b0c16fd1b0fc0f412a58d235143325fdb67efe5916c2"
+    },
+    {
+      "path": "models/signspark-retrieval/README.md",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/README.md",
+      "size": 2882,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "bb03dbb0730b6645fd24b9a63fa833ff8b08405a"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/config.json",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/config.json",
+      "size": 1333,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "7aec3380d0fdff018ea962aac0e3a0212b36512e"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/generation_config.json",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/generation_config.json",
+      "size": 200,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "b7f2a85946a210ab5335bfa1d3913f4c8ac6ac78"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/model.safetensors",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/model.safetensors",
+      "size": 1444104872,
+      "hash_algorithm": "sha256",
+      "hash": "93ef6db7b706a6d0f6906fbd1bcfad8b46878918b8cb21fc600193f3630aa2be"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/sentencepiece.bpe.model",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/sentencepiece.bpe.model",
+      "size": 324576,
+      "hash_algorithm": "sha256",
+      "hash": "338a6df5c468c6ab568a441bc8a38684c79e8ccad080720bd1490a24fcb53881"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/signspark_t2g.json",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/signspark_t2g.json",
+      "size": 104,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "a13bda364cde533e309497f582ba2e4685144d1b"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/special_tokens_map.json",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/special_tokens_map.json",
+      "size": 641,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "48644b59c8079de691864a27a5d359109c187b3a"
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/tokenizer_config.json",
+      "repository": "LionelLow/SignSparK_Retrieval",
+      "revision": "a883bc2d13a5d7f85e64591b32bae4cb48950b97",
+      "url": "https://huggingface.co/LionelLow/SignSparK_Retrieval/resolve/a883bc2d13a5d7f85e64591b32bae4cb48950b97/t2g/CSL-Daily/tokenizer_config.json",
+      "size": 5853,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "9df6f594f7376189da8a1ba11708ee367c1cafd6"
+    },
+    {
+      "path": "models/mclip/README.md",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/README.md",
+      "size": 3924,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "c5b592dd4d90f2f04c6f576a51d04429fed26bcb"
+    },
+    {
+      "path": "models/mclip/config.json",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/config.json",
+      "size": 221,
+      "hash_algorithm": "sha256",
+      "hash": "b625462a1abc30f25c77e9bed26663ab9bde5698c44740ed2bad18cdc135a022"
+    },
+    {
+      "path": "models/mclip/pytorch_model.bin",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/pytorch_model.bin",
+      "size": 2242347565,
+      "hash_algorithm": "sha256",
+      "hash": "a7124266439dd6bce544c23b57249a2ca764dbcd38e8eab16ce272c28c27b049"
+    },
+    {
+      "path": "models/mclip/sentencepiece.bpe.model",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/sentencepiece.bpe.model",
+      "size": 5069051,
+      "hash_algorithm": "sha256",
+      "hash": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+    },
+    {
+      "path": "models/mclip/special_tokens_map.json",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/special_tokens_map.json",
+      "size": 239,
+      "hash_algorithm": "sha256",
+      "hash": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d"
+    },
+    {
+      "path": "models/mclip/tokenizer.json",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/tokenizer.json",
+      "size": 9081351,
+      "hash_algorithm": "sha256",
+      "hash": "2a0d7366dd7780ea36cc42431dd74cd79289b783ab01acd33013fcc96865a8e9"
+    },
+    {
+      "path": "models/mclip/tokenizer_config.json",
+      "repository": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+      "revision": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+      "url": "https://huggingface.co/M-CLIP/XLM-Roberta-Large-Vit-B-16Plus/resolve/15c3aee9b9e96fd7de1c1d488810a604bab98e78/tokenizer_config.json",
+      "size": 399,
+      "hash_algorithm": "sha256",
+      "hash": "dfbf28b57f58ceb96d5a2e384b00c8768a902742e5cacd90f769e350ada9afb1"
+    },
+    {
+      "path": "models/xlm-roberta-large/README.md",
+      "repository": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/README.md",
+      "size": 5241,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "353e24dd8962783166f4ffc9841b57c62c3a9849"
+    },
+    {
+      "path": "models/xlm-roberta-large/config.json",
+      "repository": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/config.json",
+      "size": 616,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "8e5fb14e1352fd8fc678a7b293b63cfb5cf091f6"
+    },
+    {
+      "path": "models/xlm-roberta-large/model.safetensors",
+      "repository": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/model.safetensors",
+      "size": 2244817354,
+      "hash_algorithm": "sha256",
+      "hash": "2dfa19f172412917cab174da04b46e2134811b723666965fd0aabd97caa6e23b"
+    },
+    {
+      "path": "models/xlm-roberta-large/sentencepiece.bpe.model",
+      "repository": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/sentencepiece.bpe.model",
+      "size": 5069051,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "db9af13bf09fd3028ca32be90d3fb66d5e470399"
+    },
+    {
+      "path": "models/xlm-roberta-large/tokenizer.json",
+      "repository": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer.json",
+      "size": 9096718,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "463f3414782c1c9405828c9b31bfa36dda1f45c5"
+    },
+    {
+      "path": "models/xlm-roberta-large/tokenizer_config.json",
+      "repository": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "url": "https://huggingface.co/FacebookAI/xlm-roberta-large/resolve/c23d21b0620b635a76227c604d44e43a9f0ee389/tokenizer_config.json",
+      "size": 25,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "34ddbd64a4cd3f2d9d8a9120d3662d0bf91baead"
+    },
+    {
+      "path": "models/mbart-large-cc25/README.md",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/README.md",
+      "size": 699,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "62b7585bf36bd0828d2dc47a481e02bb8f2167fd"
+    },
+    {
+      "path": "models/mbart-large-cc25/config.json",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/config.json",
+      "size": 1185,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "c6574d14047e589800769dab51ee7f3e4562a016"
+    },
+    {
+      "path": "models/mbart-large-cc25/generation_config.json",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/generation_config.json",
+      "size": 205,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "7d18f200d942e4030da50da035b9dca8af171286"
+    },
+    {
+      "path": "models/mbart-large-cc25/generation_config_for_translation_en_to_ro.json",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/generation_config_for_translation_en_to_ro.json",
+      "size": 241,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "f80c922a7920e35a437d4c931ff723bca5985ade"
+    },
+    {
+      "path": "models/mbart-large-cc25/sentence.bpe.model",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/sentence.bpe.model",
+      "size": 5069051,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "db9af13bf09fd3028ca32be90d3fb66d5e470399"
+    },
+    {
+      "path": "models/mbart-large-cc25/sentencepiece.bpe.model",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/sentencepiece.bpe.model",
+      "size": 5069051,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "db9af13bf09fd3028ca32be90d3fb66d5e470399"
+    },
+    {
+      "path": "models/mbart-large-cc25/tokenizer.json",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/tokenizer.json",
+      "size": 9099897,
+      "hash_algorithm": "git-blob-sha1",
+      "hash": "de0d54dca61869ac2d1656d8ed9c07b408ffe057"
+    },
+    {
+      "path": "models/mbart-large-cc25/pytorch_model.bin",
+      "repository": "facebook/mbart-large-cc25",
+      "revision": "f417e5563320b2cc8aabe4329d986b238809067f",
+      "url": "https://huggingface.co/facebook/mbart-large-cc25/resolve/f417e5563320b2cc8aabe4329d986b238809067f/pytorch_model.bin",
+      "size": 2444517405,
+      "hash_algorithm": "sha256",
+      "hash": "6e55bd7b105d99e6e25fafd4125cd5acb956ad2daef209b74fc4fb72113dcf84"
+    }
+  ],
+  "dataset_collection_in_progress": true,
+  "product_features": [
+    "text-to-sign",
+    "speech-to-sign",
+    "camera recognition",
+    "sign recognition",
+    "sign dictionary"
+  ],
+  "generation_model_selected": true,
+  "generation_model": {
+    "name": "SignSparK",
+    "output": "3D hand/body/face motion",
+    "source_repositories": [
+      {
+        "url": "https://github.com/JianHe0628/SignSparK",
+        "commit": "916402d0ecd6322fb4a9e5f513229a94a57bf4b6"
+      },
+      {
+        "url": "https://github.com/JianHe0628/SignSparK_Retrieval",
+        "commit": "b1ed92705cafd2c9ff0c72a89df14b0a9ee62258"
+      }
+    ],
+    "nsl_finetuned": false,
+    "rendering_assets_obtained": true,
+    "selected_on": "2026-12-17",
+    "output_preference": "accurate signing, primarily 3D avatar",
+    "local_environment": ".venv-generation",
+    "local_forward_checks_passed": true,
+    "experimental_motion_export_passed": true,
+    "research_avatar_preview_rendered": true
+  }
+}

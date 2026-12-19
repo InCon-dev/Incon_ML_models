@@ -1,0 +1,327 @@
+{
+  "checked_at_utc": "2026-12-16T21:47:22.720582+00:00",
+  "all_files_verified": true,
+  "weights_loaded": false,
+  "inference_tested": false,
+  "training_started": false,
+  "files": [
+    {
+      "path": "models/uni-sign/csl_stage1_weight.pth",
+      "ok": true,
+      "actual_hash": "3c81cf4a087e9e81581e57a2f33f8f0acf87b518a1ada540a660a76cdb144ced",
+      "size": 1186924418
+    },
+    {
+      "path": "models/mt5-base/pytorch_model.bin",
+      "ok": true,
+      "actual_hash": "180573b534144580f04af026da62bf71bc976ee1b7eb311b8945e2fefde8d614",
+      "size": 2329735129
+    },
+    {
+      "path": "models/mt5-base/README.md",
+      "ok": true,
+      "actual_hash": "f1fd4afc0ad6bfae88cc2a1af9b2e03e26080ffc",
+      "size": 2827
+    },
+    {
+      "path": "models/mt5-base/config.json",
+      "ok": true,
+      "actual_hash": "c95011e03b3db1efed3065a7b90884f77f98fc10",
+      "size": 702
+    },
+    {
+      "path": "models/mt5-base/generation_config.json",
+      "ok": true,
+      "actual_hash": "d52815623b46b7db1c4b957b5a83a8ad30b0146a",
+      "size": 147
+    },
+    {
+      "path": "models/mt5-base/special_tokens_map.json",
+      "ok": true,
+      "actual_hash": "6dc4d430ddbd24171268d73da061ce9f0b092911",
+      "size": 65
+    },
+    {
+      "path": "models/mt5-base/spiece.model",
+      "ok": true,
+      "actual_hash": "26a2a78808e998e45d2e0c184265897e6695b914",
+      "size": 4309802
+    },
+    {
+      "path": "models/mt5-base/tokenizer_config.json",
+      "ok": true,
+      "actual_hash": "712e82c8fde9e07d534178c2dfbdd063572d00c4",
+      "size": 376
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/README.md",
+      "ok": true,
+      "actual_hash": "0bbe30273338d7e19f779c1343808e32617e64d1",
+      "size": 21196
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/added_tokens.json",
+      "ok": true,
+      "actual_hash": "1b33526d33aaa60d79f78ae8651dae50b730185a",
+      "size": 34648
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/config.json",
+      "ok": true,
+      "actual_hash": "ad2f44ff1ed66e12765b2392dc041469db91a462",
+      "size": 1256
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/generation_config.json",
+      "ok": true,
+      "actual_hash": "cbe752958dc3e4671b0e0220aa1c545423a6d5f5",
+      "size": 3772
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/merges.txt",
+      "ok": true,
+      "actual_hash": "6038932a2a1f09a66991b1c2adae0d14066fa29e",
+      "size": 493869
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/model.safetensors",
+      "ok": true,
+      "actual_hash": "542566a422ae4f3fd23f1ba11add198fca01bbf82e66e6a2857b3f608b1eb9d1",
+      "size": 1617824864
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/normalizer.json",
+      "ok": true,
+      "actual_hash": "dd6ae819ad738ac1a546e9f9282ef325c33b9ea0",
+      "size": 52666
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/preprocessor_config.json",
+      "ok": true,
+      "actual_hash": "931c77a740890c46365c7ae0c9d350ba3cca908f",
+      "size": 340
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/special_tokens_map.json",
+      "ok": true,
+      "actual_hash": "312bc106291bb51bf2cc1648df070bef963a0639",
+      "size": 2186
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/tokenizer.json",
+      "ok": true,
+      "actual_hash": "17456db595adc78a973f97d69d8cb50bc87c0b1c",
+      "size": 2710337
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/tokenizer_config.json",
+      "ok": true,
+      "actual_hash": "06ffdc8308eae6bb7bd1fdd81e94b0a881a539ab",
+      "size": 282843
+    },
+    {
+      "path": "models/whisper-large-v3-turbo/vocab.json",
+      "ok": true,
+      "actual_hash": "0f3456460629e21d559c6daa23ab6ce3644e8271",
+      "size": 1036558
+    },
+    {
+      "path": "models/signspark/README.md",
+      "ok": true,
+      "actual_hash": "97caf22a2825d2feb3e1d16e53cbda62c73201c3",
+      "size": 1729
+    },
+    {
+      "path": "models/signspark/body/ema_0.9999_200000.pt",
+      "ok": true,
+      "actual_hash": "bf95bb02802b1c46f40afb4424f8f521be6c8641ad8acfe406a666b463e3a380",
+      "size": 5580532361
+    },
+    {
+      "path": "models/signspark/face/ema_0.9999_200000.pt",
+      "ok": true,
+      "actual_hash": "841e6ce5c929b142ad8ea3cc152fa67f57e7a8841954bf068df42a5d986ead53",
+      "size": 5580376713
+    },
+    {
+      "path": "models/signspark/hand/ema_0.9999_200000.pt",
+      "ok": true,
+      "actual_hash": "5bb8e407ba2c106a22c3b0c16fd1b0fc0f412a58d235143325fdb67efe5916c2",
+      "size": 5581699849
+    },
+    {
+      "path": "models/signspark-retrieval/README.md",
+      "ok": true,
+      "actual_hash": "bb03dbb0730b6645fd24b9a63fa833ff8b08405a",
+      "size": 2882
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/config.json",
+      "ok": true,
+      "actual_hash": "7aec3380d0fdff018ea962aac0e3a0212b36512e",
+      "size": 1333
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/generation_config.json",
+      "ok": true,
+      "actual_hash": "b7f2a85946a210ab5335bfa1d3913f4c8ac6ac78",
+      "size": 200
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/model.safetensors",
+      "ok": true,
+      "actual_hash": "93ef6db7b706a6d0f6906fbd1bcfad8b46878918b8cb21fc600193f3630aa2be",
+      "size": 1444104872
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/sentencepiece.bpe.model",
+      "ok": true,
+      "actual_hash": "338a6df5c468c6ab568a441bc8a38684c79e8ccad080720bd1490a24fcb53881",
+      "size": 324576
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/signspark_t2g.json",
+      "ok": true,
+      "actual_hash": "a13bda364cde533e309497f582ba2e4685144d1b",
+      "size": 104
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/special_tokens_map.json",
+      "ok": true,
+      "actual_hash": "48644b59c8079de691864a27a5d359109c187b3a",
+      "size": 641
+    },
+    {
+      "path": "models/signspark-retrieval/t2g/CSL-Daily/tokenizer_config.json",
+      "ok": true,
+      "actual_hash": "9df6f594f7376189da8a1ba11708ee367c1cafd6",
+      "size": 5853
+    },
+    {
+      "path": "models/mclip/README.md",
+      "ok": true,
+      "actual_hash": "c5b592dd4d90f2f04c6f576a51d04429fed26bcb",
+      "size": 3924
+    },
+    {
+      "path": "models/mclip/config.json",
+      "ok": true,
+      "actual_hash": "b625462a1abc30f25c77e9bed26663ab9bde5698c44740ed2bad18cdc135a022",
+      "size": 221
+    },
+    {
+      "path": "models/mclip/pytorch_model.bin",
+      "ok": true,
+      "actual_hash": "a7124266439dd6bce544c23b57249a2ca764dbcd38e8eab16ce272c28c27b049",
+      "size": 2242347565
+    },
+    {
+      "path": "models/mclip/sentencepiece.bpe.model",
+      "ok": true,
+      "actual_hash": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "size": 5069051
+    },
+    {
+      "path": "models/mclip/special_tokens_map.json",
+      "ok": true,
+      "actual_hash": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+      "size": 239
+    },
+    {
+      "path": "models/mclip/tokenizer.json",
+      "ok": true,
+      "actual_hash": "2a0d7366dd7780ea36cc42431dd74cd79289b783ab01acd33013fcc96865a8e9",
+      "size": 9081351
+    },
+    {
+      "path": "models/mclip/tokenizer_config.json",
+      "ok": true,
+      "actual_hash": "dfbf28b57f58ceb96d5a2e384b00c8768a902742e5cacd90f769e350ada9afb1",
+      "size": 399
+    },
+    {
+      "path": "models/xlm-roberta-large/README.md",
+      "ok": true,
+      "actual_hash": "353e24dd8962783166f4ffc9841b57c62c3a9849",
+      "size": 5241
+    },
+    {
+      "path": "models/xlm-roberta-large/config.json",
+      "ok": true,
+      "actual_hash": "8e5fb14e1352fd8fc678a7b293b63cfb5cf091f6",
+      "size": 616
+    },
+    {
+      "path": "models/xlm-roberta-large/model.safetensors",
+      "ok": true,
+      "actual_hash": "2dfa19f172412917cab174da04b46e2134811b723666965fd0aabd97caa6e23b",
+      "size": 2244817354
+    },
+    {
+      "path": "models/xlm-roberta-large/sentencepiece.bpe.model",
+      "ok": true,
+      "actual_hash": "db9af13bf09fd3028ca32be90d3fb66d5e470399",
+      "size": 5069051
+    },
+    {
+      "path": "models/xlm-roberta-large/tokenizer.json",
+      "ok": true,
+      "actual_hash": "463f3414782c1c9405828c9b31bfa36dda1f45c5",
+      "size": 9096718
+    },
+    {
+      "path": "models/xlm-roberta-large/tokenizer_config.json",
+      "ok": true,
+      "actual_hash": "34ddbd64a4cd3f2d9d8a9120d3662d0bf91baead",
+      "size": 25
+    },
+    {
+      "path": "models/mbart-large-cc25/README.md",
+      "ok": true,
+      "actual_hash": "62b7585bf36bd0828d2dc47a481e02bb8f2167fd",
+      "size": 699
+    },
+    {
+      "path": "models/mbart-large-cc25/config.json",
+      "ok": true,
+      "actual_hash": "c6574d14047e589800769dab51ee7f3e4562a016",
+      "size": 1185
+    },
+    {
+      "path": "models/mbart-large-cc25/generation_config.json",
+      "ok": true,
+      "actual_hash": "7d18f200d942e4030da50da035b9dca8af171286",
+      "size": 205
+    },
+    {
+      "path": "models/mbart-large-cc25/generation_config_for_translation_en_to_ro.json",
+      "ok": true,
+      "actual_hash": "f80c922a7920e35a437d4c931ff723bca5985ade",
+      "size": 241
+    },
+    {
+      "path": "models/mbart-large-cc25/sentence.bpe.model",
+      "ok": true,
+      "actual_hash": "db9af13bf09fd3028ca32be90d3fb66d5e470399",
+      "size": 5069051
+    },
+    {
+      "path": "models/mbart-large-cc25/sentencepiece.bpe.model",
+      "ok": true,
+      "actual_hash": "db9af13bf09fd3028ca32be90d3fb66d5e470399",
+      "size": 5069051
+    },
+    {
+      "path": "models/mbart-large-cc25/tokenizer.json",
+      "ok": true,
+      "actual_hash": "de0d54dca61869ac2d1656d8ed9c07b408ffe057",
+      "size": 9099897
+    },
+    {
+      "path": "models/mbart-large-cc25/pytorch_model.bin",
+      "ok": true,
+      "actual_hash": "6e55bd7b105d99e6e25fafd4125cd5acb956ad2daef209b74fc4fb72113dcf84",
+      "size": 2444517405
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+models/
+vendor/
+data/raw/
+data/processed/
+outputs/
+.venv/
+.venv-generation/
+.venv-camera/
+.runtime/
+.tools/
+__pycache__/
+.DS_Store
+.build/

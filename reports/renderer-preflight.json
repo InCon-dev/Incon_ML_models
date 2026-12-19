@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-12-18T21:09:08.325041+00:00",
+  "native_offscreen_rendering_passed": true,
+  "backend_test_mesh": "synthetic icosphere",
+  "motion_conversion_passed": true,
+  "converted_frames": 96,
+  "model_asset_present": true,
+  "model_license_confirmation_pending": false,
+  "avatar_rendered": true,
+  "research_download_authorized": true,
+  "download_status": "SMPL-X v1.1 archive supplied by the user. Neutral member extracted and ZIP CRC checks passed.",
+  "model_asset": "models/smplx/SMPLX_NEUTRAL.npz",
+  "model_sha256": "376021446ddc86e99acacd795182bbef903e61d33b76b9d8b359c2b0865bd992",
+  "archive_member": "models/smplx/SMPLX_NEUTRAL.npz",
+  "preview": "outputs/avatar-preview.mp4",
+  "preview_codec": "H.264",
+  "rendered_frames": 96,
+  "decoded_frames": 96,
+  "fps": 20,
+  "resolution": [
+    768,
+    768
+  ],
+  "duration_seconds": 4.8,
+  "signing_quality_validated": false
+}

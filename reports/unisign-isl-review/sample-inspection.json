@@ -1,0 +1,26 @@
+{
+  "sample_file": "skeletons/aba/aba_var01_p01_t01_R.json",
+  "sample_frame_count": 56,
+  "frames_with_left_hand": 45,
+  "frames_with_right_hand": 0,
+  "frames_with_either_hand": 45,
+  "sample_landmark_counts": {
+    "pose": 14,
+    "face": 13,
+    "hand": 21
+  },
+  "sample_notes": {
+    "handsIncludeFingers": true,
+    "faceUsesBasicSubset": true,
+    "poseUsesUpperBodySubset": true,
+    "zDroppedForTraining": true
+  },
+  "video_extensions": {
+    ".mp4": 984,
+    ".mov": 854
+  },
+  "videos_per_class_min": 15,
+  "videos_per_class_max": 30,
+  "videos_without_stem_match": 0,
+  "skeletons_without_stem_match": 0
+}

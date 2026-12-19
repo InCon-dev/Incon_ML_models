@@ -1,0 +1,23 @@
+# Native macOS/CPU environment for inspecting and testing generation assets.
+# GPU training uses the CUDA environment supplied by vendor/SignSparK instead.
+torch==2.10.0
+torchvision==0.25.0
+numpy==2.2.6
+torchdiffeq==0.2.5
+accelerate==1.10.1
+transformers==4.56.1
+huggingface_hub>=0.34,<1.0
+sentence-transformers==5.1.2
+multilingual-clip==1.0.10
+hydra-core==1.3.2
+omegaconf==2.3.0
+einops==0.8.1
+lmdb==2.2.0
+scipy==1.15.3
+blobfile==3.0.0
+wandb==0.21.3
+sentencepiece==0.2.1
+sacrebleu>=2,<3
+protobuf>=4,<7
+matplotlib
+pytest>=8,<9

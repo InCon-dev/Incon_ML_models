@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-12-17T04:21:18.110001+00:00",
+  "passed": true,
+  "output": "outputs/generation-smoke.npz",
+  "stream_shapes": {
+    "hand": [
+      2,
+      90,
+      32
+    ],
+    "body": [
+      1,
+      60,
+      32
+    ],
+    "face": [
+      1,
+      56,
+      32
+    ]
+  },
+  "finite_outputs": true,
+  "steps": 2,
+  "frames": 32,
+  "device": "mps",
+  "offline": true,
+  "nsl_quality_evaluated": false,
+  "avatar_rendered": false
+}

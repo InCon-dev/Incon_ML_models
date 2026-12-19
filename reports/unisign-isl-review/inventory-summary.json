@@ -1,0 +1,37 @@
+{
+  "repository": "tal1569/unisign-isl",
+  "revision": "946998183e2b9cef331b6e13428fdc8045142982",
+  "files": 3679,
+  "total_bytes": 15748446709,
+  "groups": {
+    ".gitattributes": {
+      "files": 1,
+      "bytes": 65637
+    },
+    "README.md": {
+      "files": 1,
+      "bytes": 4119
+    },
+    "skeletons": {
+      "files": 1838,
+      "bytes": 898203512
+    },
+    "videos": {
+      "files": 1838,
+      "bytes": 14850158708
+    },
+    "words.xlsx": {
+      "files": 1,
+      "bytes": 14733
+    }
+  },
+  "video_class_folders": 115,
+  "skeleton_class_folders": 115,
+  "video_participant_codes": {
+    "01": 861,
+    "02": 854,
+    "03": 122,
+    "not_encoded": 1
+  },
+  "checkpoint_files": []
+}
