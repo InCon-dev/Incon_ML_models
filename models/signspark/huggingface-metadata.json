@@ -1,0 +1,89 @@
+{
+  "_id": "6a3ea539948a10df8bde2078",
+  "id": "LionelLow/SignSparK",
+  "private": false,
+  "tags": [
+    "sign-language",
+    "sign-language-production",
+    "pose",
+    "smpl-x",
+    "flow-matching",
+    "zh",
+    "en",
+    "arxiv:2603.10446",
+    "license:other",
+    "region:us"
+  ],
+  "downloads": 0,
+  "likes": 0,
+  "modelId": "LionelLow/SignSparK",
+  "author": "LionelLow",
+  "sha": "b907f25f9bb9f5a0adcaf131a23a155dc471d9a8",
+  "lastModified": "2026-09-19T16:02:54.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "pretty_name": "SignSparK checkpoints",
+    "license": "other",
+    "language": [
+      "zh",
+      "en"
+    ],
+    "tags": [
+      "sign-language",
+      "sign-language-production",
+      "pose",
+      "smpl-x",
+      "flow-matching"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "97caf22a2825d2feb3e1d16e53cbda62c73201c3",
+      "size": 1729
+    },
+    {
+      "rfilename": "body/ema_0.9999_200000.pt",
+      "blobId": "e142d45daec628400184fdd0e9c81d579942dedd",
+      "size": 5580532361,
+      "lfs": {
+        "sha256": "bf95bb02802b1c46f40afb4424f8f521be6c8641ad8acfe406a666b463e3a380",
+        "size": 5580532361,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "face/ema_0.9999_200000.pt",
+      "blobId": "5e9d406e9a4a817fac3f9ef9064c8988950a752f",
+      "size": 5580376713,
+      "lfs": {
+        "sha256": "841e6ce5c929b142ad8ea3cc152fa67f57e7a8841954bf068df42a5d986ead53",
+        "size": 5580376713,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "hand/ema_0.9999_200000.pt",
+      "blobId": "ae712f62469e1d12bd48b200e7ecc6175e7e2e7a",
+      "size": 5581699849,
+      "lfs": {
+        "sha256": "5bb8e407ba2c106a22c3b0c16fd1b0fc0f412a58d235143325fdb67efe5916c2",
+        "size": 5581699849,
+        "pointerSize": 135
+      }
+    }
+  ],
+  "spaces": [],
+  "createdAt": "2026-06-26T16:13:45.000Z",
+  "usedStorage": 16742608923,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

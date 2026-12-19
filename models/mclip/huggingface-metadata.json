@@ -1,0 +1,219 @@
+{
+  "_id": "6295381aa1e875b26e95fa99",
+  "id": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+  "private": false,
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "pytorch",
+    "tf",
+    "multilingual",
+    "af",
+    "sq",
+    "am",
+    "ar",
+    "az",
+    "bn",
+    "bs",
+    "bg",
+    "ca",
+    "zh",
+    "hr",
+    "cs",
+    "da",
+    "nl",
+    "en",
+    "et",
+    "fr",
+    "de",
+    "el",
+    "hi",
+    "hu",
+    "is",
+    "id",
+    "it",
+    "ja",
+    "mk",
+    "ml",
+    "mr",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sr",
+    "sl",
+    "es",
+    "sw",
+    "sv",
+    "tl",
+    "te",
+    "tr",
+    "tk",
+    "uk",
+    "ur",
+    "ug",
+    "uz",
+    "vi",
+    "xh",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 78285,
+  "likes": 34,
+  "modelId": "M-CLIP/XLM-Roberta-Large-Vit-B-16Plus",
+  "author": "M-CLIP",
+  "sha": "15c3aee9b9e96fd7de1c1d488810a604bab98e78",
+  "lastModified": "2022-09-15T10:45:56.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "language": [
+      "multilingual",
+      "af",
+      "sq",
+      "am",
+      "ar",
+      "az",
+      "bn",
+      "bs",
+      "bg",
+      "ca",
+      "zh",
+      "hr",
+      "cs",
+      "da",
+      "nl",
+      "en",
+      "et",
+      "fr",
+      "de",
+      "el",
+      "hi",
+      "hu",
+      "is",
+      "id",
+      "it",
+      "ja",
+      "mk",
+      "ml",
+      "mr",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sr",
+      "sl",
+      "es",
+      "sw",
+      "sv",
+      "tl",
+      "te",
+      "tr",
+      "tk",
+      "uk",
+      "ur",
+      "ug",
+      "uz",
+      "vi",
+      "xh"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModel"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "ae04ecd0e6991e7c01f6c2bae702ddb21e580f82",
+      "size": 1552
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "c5b592dd4d90f2f04c6f576a51d04429fed26bcb",
+      "size": 3924
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "6476ee31b8011d6a1fbeb2162f61630b8406bd0d",
+      "size": 221,
+      "lfs": {
+        "sha256": "b625462a1abc30f25c77e9bed26663ab9bde5698c44740ed2bad18cdc135a022",
+        "size": 221,
+        "pointerSize": 128
+      }
+    },
+    {
+      "rfilename": "pytorch_model.bin",
+      "blobId": "241c11633decf97ac24474e26e83c4a505226317",
+      "size": 2242347565,
+      "lfs": {
+        "sha256": "a7124266439dd6bce544c23b57249a2ca764dbcd38e8eab16ce272c28c27b049",
+        "size": 2242347565,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "sentencepiece.bpe.model",
+      "blobId": "7a3f40a75f870bc1f21700cd414dc2acc431583c",
+      "size": 5069051,
+      "lfs": {
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "size": 5069051,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "b1650435b544827c64d83d5c907e0cbbf1e065e4",
+      "size": 239,
+      "lfs": {
+        "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+        "size": 239,
+        "pointerSize": 128
+      }
+    },
+    {
+      "rfilename": "tf_model.h5",
+      "blobId": "6fcc0f07d397a0d2ca0aa18c98ec2807b7624f23",
+      "size": 2242695088,
+      "lfs": {
+        "sha256": "30603b458c555d20b78dcd42045b708f9094998cfd88f0ff1d472f5e03ce58c8",
+        "size": 2242695088,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "289357716211e7ca090385c6fd3a7755a37ac9fb",
+      "size": 9081351,
+      "lfs": {
+        "sha256": "2a0d7366dd7780ea36cc42431dd74cd79289b783ab01acd33013fcc96865a8e9",
+        "size": 9081351,
+        "pointerSize": 132
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "e23b520f07d0bebfbeed04c35f8f258bbd6abd7b",
+      "size": 399,
+      "lfs": {
+        "sha256": "dfbf28b57f58ceb96d5a2e384b00c8768a902742e5cacd90f769e350ada9afb1",
+        "size": 399,
+        "pointerSize": 128
+      }
+    }
+  ],
+  "spaces": [
+    "Arabic-Clip/AraCLIP",
+    "broadwell/ma-images",
+    "broadwell/samla-photos",
+    "Fariddwi/text-similarity",
+    "broadwell/guldalder-images"
+  ],
+  "createdAt": "2022-05-30T21:33:14.000Z",
+  "usedStorage": 6741434186,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}

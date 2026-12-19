@@ -1,5 +1,10 @@
-models/
-vendor/
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.pt
+models/**/*.pth
+models/smplx/SMPLX_NEUTRAL.npz
+vendor/Sign-to-Speech-for-Sign-Language-Understanding/.gitattributes
+vendor/Sign-to-Speech-for-Sign-Language-Understanding/savedmodels_configs/ssd_model/saved_model/variables/variables.data-00000-of-00001
 data/raw/
 data/processed/
 .venv/

@@ -1,0 +1,6 @@
+{
+  "dataset": "CSL-Daily",
+  "mbart_lang": "zh_CN",
+  "epoch": 57,
+  "dev_bleu4": 30.049257061678414
+}

@@ -1,0 +1,10 @@
+{
+  "architectures": [
+    "SentenceModelWithLinearTransformation"
+  ],
+  "modelBase": "xlm-roberta-large",
+  "model_type": "M-CLIP",
+  "numDims": 640,
+  "transformerDimensions": 1024,
+  "transformers_version": "4.8.1"
+}

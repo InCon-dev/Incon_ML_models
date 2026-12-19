@@ -1,0 +1,19 @@
+# Pip install (alternative to environment.yml), then `pip install -e .`
+# Targets CUDA 12.8 wheels — required for Blackwell / RTX 50-series (sm_120).
+# For a different CUDA version, change the index URL (e.g. .../whl/cu121) and
+# drop the +cu128 local tag.
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+numpy==2.2.6
+lmdb==2.2.0
+PyYAML==6.0.2
+tqdm==4.67.1
+transformers==4.56.1
+sentencepiece==0.2.0
+huggingface_hub<1.0   # transformers 4.56.1 requires <1.0
+accelerate==1.10.1
+sentence-transformers==5.1.2
+peft==0.17.1
+sacrebleu==2.5.1
+pytest==8.3.4

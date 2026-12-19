@@ -1,0 +1,29 @@
+# conda env create -f environment.yml && conda activate signspark-retrieval
+#
+# CUDA 12.8 wheels, needed for Blackwell / RTX 50-series. For another CUDA
+# version change the index URL and drop the +cu128 tag; CPU-only: .../whl/cpu.
+# Versions match SignSparK where the two overlap.
+name: signspark-retrieval
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu128
+    - torch==2.10.0+cu128
+    # numpy 2.x wrote the LMDB archives; older numpy works via a shim but is untested.
+    - numpy==2.2.6
+    - lmdb==2.2.0
+    - PyYAML==6.0.2
+    - tqdm==4.67.1
+    - transformers==4.56.1
+    - sentencepiece==0.2.0     # MBart tokenizer
+    - "huggingface_hub<1.0"    # transformers 4.56.1 requires <1.0
+    - accelerate==1.10.1
+    - sentence-transformers==5.1.2  # out-of-vocabulary gloss mapping
+    - peft==0.17.1             # LoRA fine-tuning of T2G (optional)
+    - sacrebleu==2.5.1         # T2G evaluation
+    - pytest==8.3.4
+    - -e .

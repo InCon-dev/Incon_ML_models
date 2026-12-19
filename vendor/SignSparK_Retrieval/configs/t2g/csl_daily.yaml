@@ -1,0 +1,25 @@
+# T2G fine-tuning on CSL-Daily.  signspark-retrieval t2g-train configs/t2g/csl_daily.yaml --out runs/t2g_csl_daily
+dataset: CSL-Daily
+# Vocabulary-trimmed mbart-large-cc25: python tools/download_models.py --base
+base_model: ${SIGNSPARK_T2G_DIR}/base/CSL-Daily
+
+training:
+  epochs: 80
+  batch_size: 256
+  lr: 2.0e-5
+  min_lr: 1.0e-8
+  weight_decay: 0.001
+  clip_grad: 1.0
+  label_smoothing: 0.2
+  gradient_checkpointing: true
+  num_workers: 4
+  eval_batch_size: 64
+  seed: 0
+  lora:
+    enabled: false   # r=8, alpha=16 when enabled; needs `pip install peft`
+    r: 8
+    alpha: 16
+
+generation:
+  num_beams: 4
+  max_new_tokens: 150

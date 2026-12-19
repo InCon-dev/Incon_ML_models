@@ -1,0 +1,199 @@
+{
+  "_id": "621ffdc136468d709f17ae06",
+  "id": "facebook/mbart-large-cc25",
+  "private": false,
+  "pipeline_tag": "translation",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "pytorch",
+    "tf",
+    "mbart",
+    "text2text-generation",
+    "translation",
+    "en",
+    "ar",
+    "cs",
+    "de",
+    "et",
+    "fi",
+    "fr",
+    "gu",
+    "hi",
+    "it",
+    "ja",
+    "kk",
+    "ko",
+    "lt",
+    "lv",
+    "my",
+    "ne",
+    "nl",
+    "ro",
+    "ru",
+    "si",
+    "tr",
+    "vi",
+    "zh",
+    "multilingual",
+    "endpoints_compatible",
+    "deploy:azure",
+    "region:us"
+  ],
+  "downloads": 11612,
+  "likes": 68,
+  "modelId": "facebook/mbart-large-cc25",
+  "author": "facebook",
+  "sha": "f417e5563320b2cc8aabe4329d986b238809067f",
+  "lastModified": "2023-03-28T09:36:03.000Z",
+  "gated": false,
+  "disabled": false,
+  "widgetData": [
+    {
+      "text": "My name is Wolfgang and I live in Berlin"
+    },
+    {
+      "text": "My name is Sarah and I live in London"
+    }
+  ],
+  "model-index": null,
+  "config": {
+    "architectures": [
+      "MBartForConditionalGeneration"
+    ],
+    "model_type": "mbart"
+  },
+  "cardData": {
+    "tags": [
+      "translation"
+    ],
+    "language": [
+      "en",
+      "ar",
+      "cs",
+      "de",
+      "et",
+      "fi",
+      "fr",
+      "gu",
+      "hi",
+      "it",
+      "ja",
+      "kk",
+      "ko",
+      "lt",
+      "lv",
+      "my",
+      "ne",
+      "nl",
+      "ro",
+      "ru",
+      "si",
+      "tr",
+      "vi",
+      "zh",
+      "multilingual"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModelForSeq2SeqLM",
+    "pipeline_tag": "text2text-generation",
+    "processor": "AutoTokenizer"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "dc08351d4dc0732d9c8af04070ced089b201ce2f",
+      "size": 345
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "62b7585bf36bd0828d2dc47a481e02bb8f2167fd",
+      "size": 699
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "c6574d14047e589800769dab51ee7f3e4562a016",
+      "size": 1185
+    },
+    {
+      "rfilename": "generation_config.json",
+      "blobId": "7d18f200d942e4030da50da035b9dca8af171286",
+      "size": 205
+    },
+    {
+      "rfilename": "generation_config_for_translation_en_to_ro.json",
+      "blobId": "f80c922a7920e35a437d4c931ff723bca5985ade",
+      "size": 241
+    },
+    {
+      "rfilename": "pytorch_model.bin",
+      "blobId": "c484a0905c1212d6f2f24ec8ceeb084636952c2b",
+      "size": 2444517405,
+      "lfs": {
+        "sha256": "6e55bd7b105d99e6e25fafd4125cd5acb956ad2daef209b74fc4fb72113dcf84",
+        "size": 2444517405,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "sentence.bpe.model",
+      "blobId": "db9af13bf09fd3028ca32be90d3fb66d5e470399",
+      "size": 5069051
+    },
+    {
+      "rfilename": "sentencepiece.bpe.model",
+      "blobId": "db9af13bf09fd3028ca32be90d3fb66d5e470399",
+      "size": 5069051
+    },
+    {
+      "rfilename": "tf_model.h5",
+      "blobId": "1e9864e56c44f8aa0396788fe8ab68ca77fd6608",
+      "size": 2444969988,
+      "lfs": {
+        "sha256": "33e27d6716582daf06b5e8dcd789208d5fcfe653fecbef8994e64d77cb1827f6",
+        "size": 2444969988,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "de0d54dca61869ac2d1656d8ed9c07b408ffe057",
+      "size": 9099897
+    }
+  ],
+  "spaces": [
+    "sonalkum/GAMA",
+    "opendatalab/UniMERNet-Demo",
+    "sonalkum/GAMA-IT",
+    "ghrua/repo-app",
+    "thomson99/Arabic_Article_Assistant",
+    "wufan/unimer_demo",
+    "xmadai/1bit_llama3_instruct_xmad_chatbot",
+    "xmadai/1bit_llama3_instruct_xmad_qa_batch",
+    "kennyhelsens/mlux-feedback-tally",
+    "vlinde/facebook-mbart-large-cc25",
+    "kitkatchoco/facebook-mbart-large-cc25",
+    "chendl/multimodal",
+    "techguytfs/voice_clone",
+    "techguytfs/voice_clone_v3",
+    "techguytfs/voice_clone_v2",
+    "techguytfs/voice_clone_v4",
+    "trishv/songy",
+    "Aytaj/project_news",
+    "Aston-xMAD/1bit_llama3_instruct_xmad_chatbot",
+    "georgeek/HF-LLM-Intent-Detection",
+    "JohnTitor22/Unimernet_gradio",
+    "marcosremar2/mineru2",
+    "TiberiuCristianLeon/FastAPIMT",
+    "Speedofmastery/orynxml-agents",
+    "DungVo-Qualgo/phomt-mt-leaderboard",
+    "WahyuA7/Indonesian_Legal_Comparator",
+    "070705gavrilovaanna/telegram-summarization-bot",
+    "talhaahmad211/signai-registry"
+  ],
+  "createdAt": "2022-03-02T23:29:05.000Z",
+  "usedStorage": 14610413732,
+  "hashAlgorithm": "sha1",
+  "storageVersion": 1
+}
