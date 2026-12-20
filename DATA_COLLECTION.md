@@ -2,6 +2,8 @@
 
 The product needs both directions: signing → text and text → signing. Collect complete video, rather than only alphabet images or extracted hand positions. Preserve original recordings so different pose extractors and visual encoders can be compared later.
 
+For the A–Z pilot on this Mac, use the [guided alphabet capture workflow](camera_recognition/README.md#collect-the-alphabet-from-the-revised-brief). It saves clean photos and videos plus a batch label sheet, with separate progress for both signers and each required camera angle.
+
 ## Collect three linked resources
 
 | Resource | What to record | What it supports |

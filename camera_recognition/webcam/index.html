@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSL Webcam Demo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <nav class="demo-nav"><a href="/collect">Guided alphabet collection →</a></nav>
+      <p class="eyebrow">Nigerian Sign Language · Research demo</p>
+      <h1>Test a sign on camera</h1>
+      <p>Hold one sign steady. Keep your hands, face and upper body in view.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel camera" aria-labelledby="camera-title">
+        <div class="panel-heading">
+          <h2 id="camera-title">Camera preview</h2>
+          <span id="status" role="status">Connecting to model…</span>
+        </div>
+        <div class="view">
+          <video id="video" muted autoplay playsinline hidden aria-label="Mirrored webcam preview"></video>
+          <p id="placeholder">Your preview will appear here</p>
+        </div>
+        <div class="controls">
+          <button type="button" id="start" disabled>Start camera</button>
+          <button type="button" id="stop" disabled>Stop camera</button>
+        </div>
+        <p id="note">Live frames stay on this Mac. Video is saved only when you choose Save clip. No microphone is used.</p>
+        <section class="recorder" aria-labelledby="record-title">
+          <h3 id="record-title">Record a test clip</h3>
+          <p>Choose the sign yourself. Use the same signer ID each time that person records.</p>
+          <form id="clip-form">
+            <fieldset id="clip-fields">
+              <label class="clip-label">Correct sign label
+                <select id="clip-label" required><option value="" selected disabled>Choose a sign</option></select>
+              </label>
+              <label>Signer ID
+                <input id="signer-id" maxlength="32" placeholder="S001" required autocomplete="off" spellcheck="false">
+              </label>
+              <label>Session ID
+                <input id="session-id" maxlength="32" placeholder="session01" required autocomplete="off" spellcheck="false">
+              </label>
+            </fieldset>
+            <div class="controls">
+              <button type="button" id="record" disabled>Record clip</button>
+              <span id="record-clock" hidden></span>
+            </div>
+            <div id="clip-review" hidden>
+              <video id="clip-playback" controls playsinline preload="metadata" aria-label="Unsaved clip preview"></video>
+              <p>Review the clip and label before saving.</p>
+              <div class="controls">
+                <button type="button" id="save-clip">Save clip</button>
+                <button type="button" id="discard-clip">Discard</button>
+              </div>
+            </div>
+            <p id="record-status" role="status">Start the camera and choose a label to record.</p>
+          </form>
+        </section>
+      </section>
+      <section class="panel result" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title">Model prediction</h2>
+          <span class="tag" id="model"></span>
+        </div>
+        <p class="prediction" id="prediction">Waiting for camera</p>
+        <p id="score">Scores will appear when the camera starts.</p>
+        <div class="threshold">
+          <label for="threshold">Minimum score</label>
+          <output for="threshold" id="threshold-value">60%</output>
+          <input type="range" id="threshold" min="20" max="95" step="5" value="60">
+        </div>
+        <h3>Top guesses</h3>
+        <ol id="guesses" aria-label="Top three model guesses"></ol>
+        <p class="fineprint">Scores are model guesses. This model can misread empty frames and signs that depend on movement.</p>
+      </section>
+    </div>
+    <details class="panel" id="vocabulary">
+      <summary>See the model’s sign labels</summary>
+      <ul id="labels"></ul>
+    </details>
+  </main>
+</body>
+</html>

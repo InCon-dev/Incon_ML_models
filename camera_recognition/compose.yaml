@@ -1,0 +1,32 @@
+services:
+  collector:
+    build: .
+    environment:
+      NSL_PUBLIC_ORIGIN: https://${NSL_DOMAIN:?Set the collection hostname}
+      NSL_ADMIN_TOKEN_SHA256: ${NSL_ADMIN_TOKEN_SHA256:?Set the coordinator token hash}
+    volumes:
+      - collection-data:/var/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+  https:
+    image: caddy:2
+    environment:
+      NSL_DOMAIN: ${NSL_DOMAIN:?Set the collection hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - https-data:/data
+      - https-config:/config
+    depends_on:
+      - collector
+    restart: unless-stopped
+volumes:
+  collection-data:
+  https-data:
+  https-config:

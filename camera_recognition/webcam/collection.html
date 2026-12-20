@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NSL Alphabet Collection</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/collection.css">
+  <script src="/collection.js" defer></script>
+</head>
+<body class="collection-page">
+<main class="collection">
+  <header>
+    <nav class="demo-nav"><a class="brand" href="/collect"><span class="brand-icon" aria-hidden="true">i</span>InCon <span>Collect</span></a><span class="nav-links"><a id="local-nav" href="/">Recognition demo</a><button type="button" class="secondary" id="sign-out" hidden>Sign out</button></span></nav>
+    <p class="eyebrow">Nigerian Sign Language · A–Z</p>
+    <h1>One sign. One good take.</h1>
+    <p class="intro">We’ll guide you through each letter and camera angle. Take your time. You can stop and return to your saved progress.</p>
+  </header>
+  <section class="panel" id="access-panel" hidden>
+    <p class="eyebrow">Welcome to the collection</p>
+    <h2>Start with your personal link</h2>
+    <p>Use the link your coordinator assigned to you. Each link belongs to one signer and one batch.</p>
+    <form class="setup-form" id="access-form">
+      <label>Private link or access code <input id="access-code" type="password" required autocomplete="off"></label>
+      <button>Join my collection <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+  <form class="panel batch-form" id="batch-form" hidden>
+    <label>Batch ID <input id="batch-id" value="batch01" maxlength="32" required></label>
+    <button>Open collection</button>
+    <span id="phase" class="tag"></span>
+    <a id="sheet" href="/api/collection/labels.csv?batch=batch01" hidden>Download sheet ↓</a>
+  </form>
+  <p id="page-status" role="status">Opening the local collection…</p>
+
+  <section class="panel" id="setup" hidden>
+    <p class="eyebrow">For the collection coordinator</p>
+    <h2>Prepare a small practice collection</h2>
+    <p>First, choose a few letters with your NSL reviewer. Check these trial captures before asking everyone to record the full alphabet.</p>
+    <form class="setup-form" id="setup-form">
+      <h3><span class="number">1</span> People taking part</h3>
+      <label>Signer codes <input name="signer_ids" value="S001, S002" maxlength="680" required><small>One code per person, separated by commas. Keep the same code in every session.</small></label>
+      <label>NSL reviewer code <input name="reviewer_id" maxlength="32" required placeholder="e.g. REV01"></label>
+      <h3><span class="number">2</span> Agree on the signs</h3>
+      <label>Alphabet reference <input name="reference" maxlength="160" required placeholder="Name or code of your team's agreed NSL reference"></label>
+      <label>Letters for the practice round <input name="pilot_letters" required placeholder="2–6 letters, separated by commas"><small>Include an easily confused handshape and at least one letter with movement.</small></label>
+      <label>Letters that need movement <input name="motion_letters" required placeholder="Enter the letters identified by the reviewer"></label>
+      <h3><span class="number">3</span> Plan the full collection</h3>
+      <label>Video coverage
+        <select name="video_plan"><option value="all">3 front-view clips for every letter (recommended)</option><option value="motion">3 front-view clips for movement letters only</option></select>
+      </label>
+      <label class="choice"><input name="motion_confirmed" type="checkbox" required> A fluent NSL reviewer confirmed the movement list.</label>
+      <button>Create practice round <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+
+  <div id="work" hidden>
+    <div class="collection-banner"><span id="participant-banner"></span><span class="tag" id="sync-state"></span></div>
+    <ol class="flow-steps" aria-label="Collection steps">
+      <li id="step-ready"><span>1</span>Get ready</li>
+      <li id="step-capture"><span>2</span>Make your sign</li>
+      <li id="step-check"><span>3</span>Check &amp; save</li>
+    </ol>
+    <section class="panel session-panel" id="session-panel" aria-labelledby="signer-title">
+      <div class="panel-heading"><div><p class="eyebrow">Before your first take</p><h2 id="signer-title">Let’s get you ready</h2></div></div>
+      <div class="session-layout">
+        <form id="session-form" class="session-form">
+          <fieldset id="capture-fields">
+            <label>Your signer code <select id="signer"><option>S001</option><option>S002</option></select><small>Your link assigns this for you.</small></label>
+            <label>Session code <input id="session" value="session01" maxlength="32" required><small>Use a new session code for a new recording day.</small></label>
+            <label>Permission code <input id="consent" maxlength="32" placeholder="e.g. CONSENT-S001" required><small>Use the code from your coordinator’s permission record.</small></label>
+            <label>Which hand(s) will you use? <select id="hand" required><option value="">Choose hand(s)</option><option value="L">Left</option><option value="R">Right</option><option value="BOTH">Both hands</option></select></label>
+            <details class="optional-fields"><summary>Other capture details (optional)</summary>
+              <label>Variant code <input id="variant" maxlength="32"></label>
+              <label class="choice"><input id="mirrored" type="checkbox"> The camera source flips left and right</label>
+            </details>
+          </fieldset>
+          <button type="submit" id="ready">I’m ready to begin <span aria-hidden="true">→</span></button>
+        </form>
+        <aside class="ready-guide">
+          <h3>A good place to record</h3>
+          <ul class="plain-checks"><li>Use bright, even light and a plain background.</li><li>Keep your face, upper body and all fingertips visible.</li><li>Wear clothing that makes your hands easy to see.</li><li>Ask a helper to move the camera between angles.</li></ul>
+          <p>Use your team’s NSL alphabet reference. The page guides the capture, not the handshape.</p>
+        </aside>
+      </div>
+    </section>
+    <div id="capture-work" hidden>
+      <div class="capture-toolbar"><p id="signer-progress"></p><button id="edit-session" type="button" class="text-button">Change session details</button></div>
+      <progress id="capture-progress" max="1" value="0" aria-label="Your collection progress"></progress>
+      <div class="workspace collection-work">
+      <section class="panel camera" aria-labelledby="camera-title">
+        <div class="panel-heading"><h2 id="camera-title">Your next take</h2><span id="camera-state" class="tag" role="status">Camera off</span></div>
+        <div class="task-hero"><span id="letter-mark" class="letter-mark" aria-hidden="true">A</span><div id="target" class="target" aria-live="polite" aria-atomic="true"></div></div>
+        <div class="view">
+          <video id="camera" autoplay muted playsinline hidden aria-label="Unmirrored live webcam"></video>
+          <img id="photo-review" alt="Photo awaiting your confirmation" hidden>
+          <video id="video-review" controls playsinline hidden aria-label="Video awaiting your confirmation"></video>
+          <div id="empty-view"><span class="camera-symbol" aria-hidden="true">◎</span><p>Your camera preview appears here</p><small>Choose Start camera to get into position.</small></div>
+        </div>
+        <div class="controls" id="capture-actions">
+          <label class="camera-choice">Camera <select id="camera-facing"><option value="user">Front</option><option value="environment">Rear</option></select></label>
+          <button type="button" id="start-camera">Start camera</button>
+          <button type="button" class="secondary" id="stop-camera" disabled>Stop camera</button>
+          <button type="button" id="capture" disabled>Take photo</button>
+          <input type="file" id="capture-file" hidden>
+          <span id="clock" hidden></span>
+        </div>
+        <div id="capture-review" hidden>
+          <h3>Is this a good take?</h3>
+          <ul class="quality-checks"><li>Correct sign and camera position</li><li>Clear fingers, hands and face</li><li>For video: the whole sign, from neutral to neutral</li></ul>
+          <div class="controls">
+            <button type="button" id="confirm">Use this photo <span aria-hidden="true">✓</span></button>
+            <button type="button" class="secondary" id="discard">Retake</button>
+          </div>
+          <details class="flag-option"><summary>Something is unclear or this angle hides the fingers</summary><label>Tell the reviewer what happened <input id="capture-notes" maxlength="400" placeholder="e.g. fingertips hidden at this angle"></label><button type="button" class="secondary" id="flag">Keep for reviewer · doesn’t count yet</button></details>
+        </div>
+        <p id="capture-status" role="status">Check the preview. Only takes you choose to keep are saved.</p>
+        <div class="camera-alternative" id="camera-alternative"><button type="button" class="text-button" id="phone-file" disabled>Use my phone camera or choose a file instead</button><small>Your photo or clip will still be shown for review before saving.</small></div>
+      </section>
+      <aside class="panel angle-panel" aria-labelledby="angle-title">
+        <p class="eyebrow">Set the camera here</p><h2 id="angle-title">Front · 0°</h2>
+        <svg id="angle-map" class="angle-map" viewBox="0 0 300 180" role="img" aria-labelledby="angle-map-title">
+          <title id="angle-map-title">Camera positions viewed from above. The signer faces the top of the diagram.</title>
+          <path class="orbit" d="M25 108 A125 90 0 0 1 275 108"/>
+          <g data-angle="FRONT" transform="translate(150 18)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+          <g data-angle="LEFT45" transform="translate(66 43)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+          <g data-angle="RIGHT45" transform="translate(234 43)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+          <g data-angle="LEFT90" transform="translate(25 108)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+          <g data-angle="RIGHT90" transform="translate(275 108)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+          <path class="facing-arrow" d="M150 91v-27m-6 7 6-7 6 7"/>
+          <circle class="signer-head" cx="150" cy="114" r="15"/><path class="signer-body" d="M120 144q30-26 60 0"/>
+          <text x="150" y="167" text-anchor="middle">YOU</text>
+          <text x="57" y="137" text-anchor="middle">Your left</text><text x="246" y="137" text-anchor="middle">Your right</text>
+          <g data-angle="ELEVATED" transform="translate(150 114)"><circle r="23"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+        </svg>
+        <p id="angle-explain">Place the camera directly in front of you.</p>
+        <p class="fineprint">Shown from above. Move the camera; keep your sign natural. The page logs the angle you confirm.</p>
+        <h3 class="angle-list-title">This letter’s checklist</h3>
+        <ul class="angle-checklist" id="angle-checklist"></ul>
+        <label class="letter-picker">Jump to another letter <select id="letter"></select></label>
+      </aside>
+      </div>
+    </div>
+
+    <details class="panel progress-panel" id="progress-panel">
+      <summary>Your saved takes &amp; remaining letters</summary>
+      <div class="panel-heading"><h2 id="progress-title">Your collection checklist</h2><span id="batch-totals" class="tag"></span></div>
+      <p>Counts below are saved, usable takes. Flagged or rejected takes don’t fill a slot. Reviewer approvals are shown separately in the angle checklist.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Letter</th><th>Front photo</th><th>Left 45°</th><th>Right 45°</th><th>Left 90°</th><th>Right 90°</th><th>Elevated</th><th>Front video</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="panel" id="team-panel">
+      <summary>Everyone’s progress in this batch</summary>
+          <p>These counts update automatically as your team saves takes.</p>
+      <ul class="team-progress" id="team-progress"></ul>
+    </details>
+
+    <details class="panel" id="invite-panel" hidden>
+      <summary>Give signers phone access</summary>
+      <p>Send each signer only their own link. Replacing or revoking a link signs out all devices using it. Signers can see counts but cannot open the batch’s files or review other signers.</p>
+      <form class="review-filters" id="invite-form">
+        <label>Signer ID <select id="invite-signer" required></select></label>
+        <button>Create or replace link</button>
+        <button type="button" class="secondary" id="revoke-invite">Revoke link</button>
+      </form>
+      <p id="invite-status" role="status"></p>
+      <div id="invite-result" hidden>
+        <label>Private signer link <input id="invite-link" readonly></label>
+        <button type="button" class="secondary" id="copy-invite">Copy link</button>
+      </div>
+    </details>
+    <details class="panel" id="review-panel">
+      <summary>NSL review and pilot sign-off</summary>
+      <p>Fluent NSL reviewers check handshape, orientation, location and movement against the agreed reference. Reviewer decisions are separate from the signer’s quality confirmation.</p>
+      <form class="review-filters" id="review-filters">
+        <label>Review queue <select id="review-filter"><option value="pending">Pending</option><option value="needs_review">Needs review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label>
+        <button class="secondary">Load review queue</button>
+      </form>
+      <p id="review-status" role="status"></p>
+      <ul id="review-list" class="review-list"></ul>
+      <button id="review-more" type="button" class="secondary" hidden>Load more</button>
+      <div id="review-detail" hidden>
+        <h3 id="review-name"></h3>
+        <p id="review-context"></p>
+        <div id="review-media"></div>
+        <form id="review-form" class="review-form">
+          <label>Reviewer ID <input name="reviewer_id" required maxlength="32"></label>
+          <label>Decision <select name="review_status"><option value="approved">Approved</option><option value="needs_review">Needs review</option><option value="rejected">Rejected</option></select></label>
+          <label>Review notes <input name="review_notes" maxlength="400"></label>
+          <button>Save review</button>
+        </form>
+      </div>
+      <form id="signoff" class="review-form">
+        <h3>Unlock full A–Z collection</h3>
+        <p>All assigned signers’ pilot takes must pass NSL review. The ML lead then checks framing, focus, angle visibility, filenames and labels.</p>
+        <label>NSL reviewer ID <input name="reviewer_id" maxlength="32" required></label>
+        <label>ML lead ID <input name="ml_lead" maxlength="32" required></label>
+        <label class="choice"><input name="confirmed" type="checkbox" required> Both pilot checks have passed.</label>
+        <button>Unlock full collection</button>
+      </form>
+    </details>
+  </div>
+</main>
+</body>
+</html>

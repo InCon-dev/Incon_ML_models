@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements-web.txt
+!alphabet_collection.py
+!phone_access.py
+!recordings.py
+!webcam_demo.py
+!webcam/
+!webcam/**

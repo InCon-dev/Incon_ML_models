@@ -6,6 +6,38 @@ The local smoke test exercised pixel deduplication (including conflicting labels
 
 The [Lanfrica release](https://huggingface.co/datasets/Lanfrica/sign-to-speech-for-sign-language-understanding-a-case-study-of-nigerian-sign-language) is gated and licensed CC BY-NC 4.0. Use this dataset and its trained checkpoint in the research track. Keep assets and reports local; use independently collected and appropriately consented data for the product.
 
+## Try the live webcam
+
+Open [the local demo](http://127.0.0.1:8765/) in Chrome. Select **Start camera**, allow camera access, and hold one isolated sign for a second or two. Use **Stop camera** when finished. The preview is mirrored, but the model receives the original frame. Everything stays on your Mac; video is written only after you select **Save clip**.
+
+If the page is offline, restart it from the workspace root with:
+
+```sh
+nsl_ml/.venv-camera/bin/python nsl_ml/camera_recognition/webcam_demo.py --open
+```
+
+The demo loads the saved Lanfrica checkpoint, displays its three strongest guesses, and labels low scores **Uncertain**. The score is a model estimate; the threshold does not reliably distinguish empty frames from signs. This is a quick camera trial for isolated signs. Use the separate video evaluation below to measure accuracy and false positives.
+
+To collect an evaluation clip, choose the correct label yourself and enter a coded signer ID (such as `S001`) and a session ID (such as `session01`). Keep a signer's ID consistent across their sessions. Select **Record clip**, perform one sign, then select **Stop recording**. Takes end automatically after 12 seconds. Review the clip, correct the label if needed, and select **Save clip**. Choose **No sign** for clips of ordinary movement without signing. The demo uses no microphone.
+
+Saved videos go to `nsl_ml/data/raw/own-nsl-test/webcam/`, with one row per saved video in `nsl_ml/data/raw/own-nsl-test/evaluation.csv`. The first save creates the folder and CSV. The evaluation command below reads these files directly.
+
+## Collect the alphabet from the revised brief
+
+Open [Guided alphabet collection](http://127.0.0.1:8765/collect) in Chrome. This is separate from quick webcam recognition and its held-out test clips. The collection page does not run recognizer predictions or use them as labels.
+
+The signer follows **Get ready → Make your sign → Check & save**. Session codes and permission references are entered before opening the camera. The capture screen shows one letter and angle, a camera-position diagram, remaining counts and a preview. **Use this photo/video** saves and advances; **Retake** discards. Photos are captured at the supplied camera resolution, and no label or guide is burned into the media.
+
+The [shared phone mode and deployment guide](WEB_DEPLOYMENT.md) describes separate signer links, automatic progress updates and persistent storage. It has been tested locally and has not been published.
+
+1. Open a batch (start with `batch01`). Enter the agreed NSL reference, the fluent reviewer’s ID, the movement-dependent letters they identified, and 2–6 representative pilot letters. Include a movement-dependent letter and an easily confused handshape. The pilot uses one photo at each of the six angles and one front video per chosen letter, per signer. These are app defaults for a small pilot, not quantities set by the brief.
+2. Select the assigned signer code, enter the session and separate permission record reference, and choose the signing hand(s). Follow the camera position shown for the active letter. The angle is logged from the guided step when the signer confirms it; the camera feed does not independently measure the angle. The capture station requests 1080p at 30 fps and preserves the actual camera frame dimensions; a lower resolution will be shown when the device supplies one.
+3. Take a photo or record the complete sign, review the preview, and confirm it for the sheet. No media is saved on discard. Use **Save as needs review** with a note when the angle obscures the sign or the sample is uncertain. It stays in the sheet without filling a quota. You can pick another letter from the progress table and return to missing takes later.
+4. In **NSL review and pilot sign-off**, review the saved media against the agreed reference. Approvals are separate from signers’ confirmations. The full phase opens after all assigned signers' pilots have reviewer approval and the project records NSL reviewer and ML lead sign-off.
+5. In the full phase, each signer has 5 photos × 6 angles per letter (780 photos). The recommended plan adds 3 front-view videos per letter (78 videos per signer); the setup also allows front videos only for the reviewer-identified movement letters. Pilot samples stay in the batch but do not reduce these full-stage counts.
+
+Each batch is stored under `nsl_ml/data/raw/nsl-alphabet/<batch-id>/`. **Download labels.csv** exports the UTF-8 sheet for Excel or Google Sheets; the app already keeps that same sheet updated on this Mac. It stores the sign label, relative media path, signer, session, angle, signing hand, take, motion requirement, mirror flag, permission reference, and separate review status. Keep permission documents outside the media folder and use their codes only. Do not edit the live CSV while capturing. Review and assign dataset splits by signer before using any samples for training or evaluation.
+
 ## Download, deduplicate and train
 
 From the workspace root, the local camera environment is already set up. To recreate it elsewhere, use Python 3.11 to make `nsl_ml/.venv-camera` and install [requirements.txt](requirements.txt).
