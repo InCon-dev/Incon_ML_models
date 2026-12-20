@@ -13,13 +13,13 @@
   <header>
     <nav class="demo-nav"><a class="brand" href="/collect"><span class="brand-icon" aria-hidden="true">i</span>InCon <span>Collect</span></a><span class="nav-links"><a id="local-nav" href="/">Recognition demo</a><button type="button" class="secondary" id="sign-out" hidden>Sign out</button></span></nav>
     <p class="eyebrow">Nigerian Sign Language · A–Z</p>
-    <h1>One sign. One good take.</h1>
-    <p class="intro">We’ll guide you through each letter and camera angle. Take your time. You can stop and return to your saved progress.</p>
+    <h1 id="page-title">One sign. One good take.</h1>
+    <p class="intro" id="page-intro">We’ll guide you through each letter and camera angle. Take your time. You can stop and return to your saved progress.</p>
   </header>
   <section class="panel" id="access-panel" hidden>
     <p class="eyebrow">Welcome to the collection</p>
     <h2>Start with your personal link</h2>
-    <p>Use the link your coordinator assigned to you. Each link belongs to one signer and one batch.</p>
+    <p>Use the signer or reviewer link your coordinator assigned to you.</p>
     <form class="setup-form" id="access-form">
       <label>Private link or access code <input id="access-code" type="password" required autocomplete="off"></label>
       <button>Join my collection <span aria-hidden="true">→</span></button>
@@ -49,18 +49,50 @@
       <label>Video coverage
         <select name="video_plan"><option value="all">3 front-view clips for every letter (recommended)</option><option value="motion">3 front-view clips for movement letters only</option></select>
       </label>
+      <div class="full-targets" id="setup-targets">
+        <h4>Full A–Z targets per signer</h4>
+        <p data-target-photos></p>
+        <p data-target-videos></p>
+        <small>Perform the sign again for every take. The practice round has its own smaller targets.</small>
+      </div>
       <label class="choice"><input name="motion_confirmed" type="checkbox" required> A fluent NSL reviewer confirmed the movement list.</label>
       <button>Create practice round <span aria-hidden="true">→</span></button>
+      <button type="submit" formnovalidate class="secondary" id="create-draft">Create batch and invite reviewers first</button>
     </form>
   </section>
 
   <div id="work" hidden>
+    <section class="panel" id="plan-panel" hidden>
+      <p class="eyebrow">A–Z collection setup</p>
+      <h2 id="plan-title">Waiting for the NSL reviewer</h2>
+      <p id="plan-message"></p>
+      <div class="full-targets" id="plan-targets">
+        <h4>Full A–Z targets per signer</h4>
+        <p data-target-photos></p>
+        <p data-target-videos></p>
+      </div>
+      <form class="setup-form" id="plan-form" hidden>
+        <label id="plan-reviewer-field">NSL reviewer code <input name="reviewer_id" maxlength="32" placeholder="e.g. REV01" required></label>
+        <label>Agreed NSL alphabet reference <input name="reference" maxlength="160" placeholder="Name or code of the agreed A–Z reference" required></label>
+        <label>Letters for the practice round <input name="pilot_letters" placeholder="2–6 letters, separated by commas" required><small>Include an easily confused handshape and at least one movement-dependent letter.</small></label>
+        <label>Letters that need movement <input name="motion_letters" placeholder="Enter the letters verified against the reference" required></label>
+        <label class="choice"><input name="motion_confirmed" type="checkbox" required> I confirm that the agreed reference and movement list have been reviewed by a fluent NSL reviewer.</label>
+        <button>Confirm plan and open practice round</button>
+      </form>
+      <p id="plan-status" role="status"></p>
+    </section>
+    <div id="capture-and-progress">
     <div class="collection-banner"><span id="participant-banner"></span><span class="tag" id="sync-state"></span></div>
     <ol class="flow-steps" aria-label="Collection steps">
       <li id="step-ready"><span>1</span>Get ready</li>
       <li id="step-capture"><span>2</span>Make your sign</li>
       <li id="step-check"><span>3</span>Check &amp; save</li>
     </ol>
+    <div class="practice-notice" id="practice-notice" hidden>
+      <h3>Practice round</h3>
+      <p id="practice-instructions"></p>
+      <p id="practice-full-targets"></p>
+    </div>
     <section class="panel session-panel" id="session-panel" aria-labelledby="signer-title">
       <div class="panel-heading"><div><p class="eyebrow">Before your first take</p><h2 id="signer-title">Let’s get you ready</h2></div></div>
       <div class="session-layout">
@@ -69,7 +101,6 @@
             <label>Your signer code <select id="signer"><option>S001</option><option>S002</option></select><small>Your link assigns this for you.</small></label>
             <label>Session code <input id="session" value="session01" maxlength="32" required><small>Use a new session code for a new recording day.</small></label>
             <label>Permission code <input id="consent" maxlength="32" placeholder="e.g. CONSENT-S001" required><small>Use the code from your coordinator’s permission record.</small></label>
-            <label>Which hand(s) will you use? <select id="hand" required><option value="">Choose hand(s)</option><option value="L">Left</option><option value="R">Right</option><option value="BOTH">Both hands</option></select></label>
             <details class="optional-fields"><summary>Other capture details (optional)</summary>
               <label>Variant code <input id="variant" maxlength="32"></label>
               <label class="choice"><input id="mirrored" type="checkbox"> The camera source flips left and right</label>
@@ -91,6 +122,15 @@
       <section class="panel camera" aria-labelledby="camera-title">
         <div class="panel-heading"><h2 id="camera-title">Your next take</h2><span id="camera-state" class="tag" role="status">Camera off</span></div>
         <div class="task-hero"><span id="letter-mark" class="letter-mark" aria-hidden="true">A</span><div id="target" class="target" aria-live="polite" aria-atomic="true"></div></div>
+        <label class="take-hand" for="hand">Which hand(s) will you use?
+          <select id="hand" aria-describedby="hand-help" required>
+            <option value="">Choose hand(s)</option>
+            <option value="L">Left</option>
+            <option value="R">Right</option>
+            <option value="BOTH">Both hands</option>
+          </select>
+        </label>
+        <small id="hand-help">This is saved with each take. Change it whenever you switch hands.</small>
         <div class="view">
           <video id="camera" autoplay muted playsinline hidden aria-label="Unmirrored live webcam"></video>
           <img id="photo-review" alt="Photo awaiting your confirmation" hidden>
@@ -135,7 +175,8 @@
         </svg>
         <p id="angle-explain">Place the camera directly in front of you.</p>
         <p class="fineprint">Shown from above. Move the camera; keep your sign natural. The page logs the angle you confirm.</p>
-        <h3 class="angle-list-title">This letter’s checklist</h3>
+        <h3 class="angle-list-title" id="angle-list-title">This letter’s checklist</h3>
+        <p id="letter-targets" class="fineprint"></p>
         <ul class="angle-checklist" id="angle-checklist"></ul>
         <label class="letter-picker">Jump to another letter <select id="letter"></select></label>
       </aside>
@@ -143,8 +184,14 @@
     </div>
 
     <details class="panel progress-panel" id="progress-panel">
-      <summary>Your saved takes &amp; remaining letters</summary>
+      <summary>Saved takes, remaining letters and full targets</summary>
       <div class="panel-heading"><h2 id="progress-title">Your collection checklist</h2><span id="batch-totals" class="tag"></span></div>
+      <div class="full-targets" id="progress-targets">
+        <h4>Full A–Z targets per signer</h4>
+        <p data-target-photos></p>
+        <p data-target-videos></p>
+        <small id="full-target-note"></small>
+      </div>
       <p>Counts below are saved, usable takes. Flagged or rejected takes don’t fill a slot. Reviewer approvals are shown separately in the angle checklist.</p>
       <div class="table-wrap">
         <table>
@@ -158,10 +205,16 @@
           <p>These counts update automatically as your team saves takes.</p>
       <ul class="team-progress" id="team-progress"></ul>
     </details>
+    </div>
 
     <details class="panel" id="invite-panel" hidden>
       <summary>Give signers phone access</summary>
       <p>Send each signer only their own link. Replacing or revoking a link signs out all devices using it. Signers can see counts but cannot open the batch’s files or review other signers.</p>
+      <p class="fineprint" id="active-signers"></p>
+      <form class="review-filters" id="add-signers-form" hidden>
+        <label>Additional signer codes <input name="signer_ids" placeholder="e.g. S003, S004" maxlength="680" required></label>
+        <button type="submit" class="secondary">Add signers to this batch</button>
+      </form>
       <form class="review-filters" id="invite-form">
         <label>Signer ID <select id="invite-signer" required></select></label>
         <button>Create or replace link</button>
@@ -173,34 +226,100 @@
         <button type="button" class="secondary" id="copy-invite">Copy link</button>
       </div>
     </details>
-    <details class="panel" id="review-panel">
-      <summary>NSL review and pilot sign-off</summary>
-      <p>Fluent NSL reviewers check handshape, orientation, location and movement against the agreed reference. Reviewer decisions are separate from the signer’s quality confirmation.</p>
-      <form class="review-filters" id="review-filters">
-        <label>Review queue <select id="review-filter"><option value="pending">Pending</option><option value="needs_review">Needs review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></label>
-        <button class="secondary">Load review queue</button>
+    <details class="panel" id="review-invite-panel" hidden>
+      <summary>Give a reviewer access</summary>
+      <p>Use a separate reviewer code for each person. Their link lets them check takes and record decisions for this batch.</p>
+      <p class="fineprint" id="active-reviewers"></p>
+      <form class="review-filters" id="review-invite-form">
+        <label>Reviewer code <input id="invite-reviewer" maxlength="32" placeholder="e.g. REV01" required></label>
+        <button>Create or replace link</button>
+        <button type="button" class="secondary" id="revoke-review-invite">Revoke link</button>
       </form>
-      <p id="review-status" role="status"></p>
-      <ul id="review-list" class="review-list"></ul>
-      <button id="review-more" type="button" class="secondary" hidden>Load more</button>
-      <div id="review-detail" hidden>
-        <h3 id="review-name"></h3>
-        <p id="review-context"></p>
-        <div id="review-media"></div>
-        <form id="review-form" class="review-form">
-          <label>Reviewer ID <input name="reviewer_id" required maxlength="32"></label>
-          <label>Decision <select name="review_status"><option value="approved">Approved</option><option value="needs_review">Needs review</option><option value="rejected">Rejected</option></select></label>
-          <label>Review notes <input name="review_notes" maxlength="400"></label>
-          <button>Save review</button>
-        </form>
+      <p id="review-invite-status" role="status"></p>
+      <div id="review-invite-result" hidden>
+        <label>Private reviewer link <input id="review-invite-link" readonly></label>
+        <button type="button" class="secondary" id="copy-review-invite">Copy link</button>
       </div>
-      <form id="signoff" class="review-form">
+    </details>
+    <details class="panel" id="review-panel">
+      <summary id="review-title">NSL review and pilot sign-off</summary>
+      <div class="review-heading">
+        <p>Check handshape, orientation, location and movement against the agreed NSL reference.</p>
+        <p id="review-reference" class="review-reference"></p>
+      </div>
+      <form id="review-filters" class="review-toolbar">
+        <input type="hidden" id="review-filter" value="pending">
+        <div class="review-tabs" role="group" aria-label="Filter review queue">
+          <button type="button" data-review-filter="pending" aria-pressed="true"><span class="status-dot" aria-hidden="true"></span>Pending</button>
+          <button type="button" data-review-filter="approved" aria-pressed="false"><span class="status-dot" aria-hidden="true"></span>Approved</button>
+          <button type="button" data-review-filter="rejected" aria-pressed="false"><span class="status-dot" aria-hidden="true"></span>Rejected</button>
+          <button type="button" data-review-filter="needs_review" aria-pressed="false"><span class="status-dot" aria-hidden="true"></span>Needs review</button>
+        </div>
+        <button class="secondary review-refresh" type="submit" aria-label="Refresh review queue">↻ <span>Refresh</span></button>
+      </form>
+      <div class="review-workspace" id="review-workspace">
+        <aside class="review-queue" aria-label="Review queue">
+          <div class="review-queue-heading"><h3 id="review-queue-title">Pending takes</h3></div>
+          <p id="review-status" class="review-queue-status" role="status"></p>
+          <ul id="review-list" class="review-list"></ul>
+          <button id="review-more" type="button" class="secondary" hidden>Load more</button>
+        </aside>
+        <div id="review-empty" class="review-empty">
+          <span class="empty-preview-icon" aria-hidden="true">✓</span>
+          <h3>Select a take to review</h3>
+          <p>Open a photo or video from the queue to check its label and choose a decision.</p>
+        </div>
+        <section id="review-detail" aria-labelledby="review-name" hidden>
+          <button type="button" class="text-button review-back" id="review-back">← Back to queue</button>
+          <div class="review-detail-heading">
+            <h3 id="review-name"></h3>
+            <span class="review-badge" id="review-current-status"></span>
+          </div>
+          <div id="review-media" class="review-media"></div>
+          <p id="review-context" class="review-context"></p>
+          <div id="review-history" class="review-history" hidden>
+            <strong>Previous review</strong>
+            <p id="review-history-note"></p>
+          </div>
+          <form id="review-form" class="review-form" novalidate hidden>
+            <label id="reviewer-field">Reviewer code <input name="reviewer_id" placeholder="e.g. REV01" required maxlength="32"></label>
+            <fieldset class="decision-options" id="decision-options">
+              <legend>Your decision</legend>
+              <label class="decision-option" data-decision="approved">
+                <input type="radio" name="review_status" value="approved" required>
+                <span class="decision-card"><span class="decision-icon" aria-hidden="true">✓</span><span class="decision-copy"><strong>Approve</strong><small>Correct sign and usable capture</small></span><span class="decision-mark" aria-hidden="true"></span></span>
+              </label>
+              <label class="decision-option" data-decision="rejected">
+                <input type="radio" name="review_status" value="rejected">
+                <span class="decision-card"><span class="decision-icon" aria-hidden="true">×</span><span class="decision-copy"><strong>Reject</strong><small>Request another take</small></span><span class="decision-mark" aria-hidden="true"></span></span>
+              </label>
+              <label class="decision-option" data-decision="needs_review">
+                <input type="radio" name="review_status" value="needs_review">
+                <span class="decision-card"><span class="decision-icon" aria-hidden="true">!</span><span class="decision-copy"><strong>Needs review</strong><small>Keep for another check</small></span><span class="decision-mark" aria-hidden="true"></span></span>
+              </label>
+            </fieldset>
+            <label class="review-note" for="review-notes">Review note <span id="review-note-requirement">Optional for approval</span>
+              <textarea name="review_notes" id="review-notes" maxlength="400" rows="3" placeholder="Add a short reason or observation…"></textarea>
+              <small id="review-note-help">A reason is required when you reject or flag a take.</small>
+            </label>
+            <button type="submit" id="review-submit" class="review-submit">Save decision</button>
+            <p id="review-action-status" class="review-action-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+      <form id="signoff" class="review-form" novalidate>
         <h3>Unlock full A–Z collection</h3>
-        <p>All assigned signers’ pilot takes must pass NSL review. The ML lead then checks framing, focus, angle visibility, filenames and labels.</p>
-        <label>NSL reviewer ID <input name="reviewer_id" maxlength="32" required></label>
-        <label>ML lead ID <input name="ml_lead" maxlength="32" required></label>
-        <label class="choice"><input name="confirmed" type="checkbox" required> Both pilot checks have passed.</label>
+        <div class="signoff-checklist" aria-label="Pilot approval progress">
+          <strong id="signoff-readiness"></strong>
+          <ul id="signoff-progress"></ul>
+          <small>Every assigned signer must complete the practice round and have their required takes approved before the full collection can open.</small>
+        </div>
+        <label>NSL reviewer code <input name="reviewer_id" maxlength="32" placeholder="e.g. REV01" list="signoff-reviewers" required autocomplete="off"><small>The code of the fluent Nigerian Sign Language reviewer who confirmed the signs. Use their assigned reviewer code.</small></label>
+        <datalist id="signoff-reviewers"></datalist>
+        <label>ML lead code <input name="ml_lead" maxlength="32" placeholder="e.g. ML01" required autocomplete="off"><small>The person responsible for technical checks on framing, focus, camera angles, filenames and labels. If that is you, you can use ML01 as your code.</small></label>
+        <label class="choice"><input name="confirmed" type="checkbox" required> I confirm the NSL and technical quality checks have both passed.</label>
         <button>Unlock full collection</button>
+        <p id="signoff-status" class="signoff-status" role="status" aria-live="polite"></p>
       </form>
     </details>
   </div>
