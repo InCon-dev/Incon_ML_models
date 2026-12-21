@@ -28,7 +28,7 @@ Open [Guided alphabet collection](http://127.0.0.1:8765/collect) in Chrome. This
 
 The signer follows **Get ready → Make your sign → Check & save**. Session codes and permission references are entered before opening the camera. The capture screen shows one letter and angle, a camera-position diagram, remaining counts and a preview. **Use this photo/video** saves and advances; **Retake** discards. Photos are captured at the supplied camera resolution, and no label or guide is burned into the media.
 
-The [shared phone mode and deployment guide](WEB_DEPLOYMENT.md) describes separate signer links, automatic progress updates and persistent storage. The production collector runs at [incon-nsl-collector.vercel.app](https://incon-nsl-collector.vercel.app/collect) and stores confirmed photos, videos and label sheets in the private Hugging Face collection dataset.
+The [shared phone mode and deployment guide](WEB_DEPLOYMENT.md) describes separate signer links, automatic progress updates and persistent storage. The production collector runs at [collector.inconnova.com](https://collector.inconnova.com/collect) and stores confirmed photos, videos and label sheets in the private Hugging Face collection dataset.
 
 To try a separate reviewer login on this Mac, open the coordinator page in Chrome at `http://127.0.0.1:8765/collect`, open a configured batch, and select **Give a reviewer access**. Create a link using a reviewer code and open it in Chrome. The link uses `localhost` and is reachable on this Mac only. The reviewer sees the queue and can check the label and media, then save an approval or a rejection with a reason. The act is recorded under the reviewer's assigned code. Local test links use a separate credential store from deployed links.
 

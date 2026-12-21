@@ -9,33 +9,65 @@
   <script src="/collection.js" defer></script>
 </head>
 <body class="collection-page">
-<main class="collection">
-  <header>
-    <nav class="demo-nav"><a class="brand" href="/collect"><span class="brand-icon" aria-hidden="true">i</span>InCon <span>Collect</span></a><span class="nav-links"><a id="local-nav" href="/">Recognition demo</a><button type="button" class="secondary" id="sign-out" hidden>Sign out</button></span></nav>
-    <p class="eyebrow">Nigerian Sign Language · A–Z</p>
-    <h1 id="page-title">One sign. One good take.</h1>
-    <p class="intro" id="page-intro">We’ll guide you through each letter and camera angle. Take your time. You can stop and return to your saved progress.</p>
+<div class="collection app-shell">
+  <aside class="app-rail" aria-label="Collection workspace">
+    <a class="brand" href="/collect"><span class="brand-icon" aria-hidden="true">IC</span><span>InCon <em>Collect</em></span></a>
+    <div class="rail-workspace" id="rail-workspace" hidden>
+      <span class="rail-label">Workspace</span>
+      <strong id="rail-batch"></strong>
+      <span id="rail-phase" class="rail-phase"></span>
+    </div>
+    <nav class="workspace-nav" id="workspace-nav" aria-label="Workspace sections" hidden>
+      <button type="button" data-workspace="overview"><span class="nav-symbol nav-overview" aria-hidden="true"></span>Overview</button>
+      <button type="button" data-workspace="setup"><span class="nav-symbol nav-overview" aria-hidden="true"></span>Batch setup</button>
+      <button type="button" data-workspace="plan"><span class="nav-symbol nav-review" aria-hidden="true"></span>Collection plan</button>
+      <button type="button" data-workspace="capture"><span class="nav-symbol nav-capture" aria-hidden="true"></span>Capture</button>
+      <button type="button" data-workspace="progress"><span class="nav-symbol nav-progress" aria-hidden="true"></span>Progress</button>
+      <button type="button" data-workspace="review"><span class="nav-symbol nav-review" aria-hidden="true"></span>Review queue</button>
+      <button type="button" data-workspace="access"><span class="nav-symbol nav-access" aria-hidden="true"></span>Access links</button>
+      <button type="button" data-workspace="signoff"><span class="nav-symbol nav-signoff" aria-hidden="true"></span>Pilot sign-off</button>
+    </nav>
+    <div class="rail-footer">
+      <div class="rail-account" id="rail-account" hidden><span class="account-icon" id="account-icon" aria-hidden="true"></span><div><strong id="account-name"></strong><span id="account-role"></span></div></div>
+      <a id="local-nav" href="/" hidden>Recognition demo</a>
+      <button type="button" class="secondary" id="sign-out" hidden>Sign out</button>
+    </div>
+  </aside>
+  <main class="app-main" id="main-content" tabindex="-1">
+  <header class="app-header" id="app-header" hidden>
+    <p class="eyebrow" id="app-eyebrow">Nigerian Sign Language · A–Z</p>
+    <h1 id="page-title" tabindex="-1">Collection workspace</h1>
+    <p class="intro" id="page-intro"></p>
   </header>
-  <section class="panel" id="access-panel" hidden>
-    <p class="eyebrow">Welcome to the collection</p>
-    <h2>Start with your personal link</h2>
-    <p>Use the signer or reviewer link your coordinator assigned to you.</p>
-    <form class="setup-form" id="access-form">
-      <label>Private link or access code <input id="access-code" type="password" required autocomplete="off"></label>
-      <button>Join my collection <span aria-hidden="true">→</span></button>
-    </form>
+  <section class="entry-panel" id="access-panel" hidden aria-labelledby="access-title">
+    <div class="entry-art">
+      <p class="entry-language">Nigerian Sign Language</p>
+      <div class="entry-letters" aria-hidden="true"><span>A</span><span class="entry-dash"></span><span>Z</span></div>
+      <p class="entry-caption">Alphabet collection</p>
+    </div>
+    <div class="entry-content">
+      <h1 id="access-title">Join your collection</h1>
+      <p>Use the private link or access code your coordinator sent you.</p>
+      <form class="entry-form" id="access-form">
+        <label for="access-code">Private link or access code</label>
+        <input id="access-code" type="password" required autocomplete="off" placeholder="Paste your link or code">
+        <button>Continue <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
   </section>
-  <form class="panel batch-form" id="batch-form" hidden>
-    <label>Batch ID <input id="batch-id" value="batch01" maxlength="32" required></label>
-    <button>Open collection</button>
-    <span id="phase" class="tag"></span>
-    <a id="sheet" href="/api/collection/labels.csv?batch=batch01" hidden>Download sheet ↓</a>
-  </form>
-  <p id="page-status" role="status">Opening the local collection…</p>
+  <div class="workspace-bar" id="workspace-bar" hidden>
+    <form class="batch-form" id="batch-form" hidden>
+      <label for="batch-id">Batch</label>
+      <input id="batch-id" value="batch01" maxlength="32" required>
+      <button class="secondary">Open batch</button>
+      <span id="phase" class="tag"></span>
+      <a id="sheet" class="secondary sheet-link" href="/api/collection/labels.csv?batch=batch01" hidden>Download CSV <span aria-hidden="true">↓</span></a>
+    </form>
+  </div>
+  <p id="page-status" role="status">Opening the collection…</p>
 
-  <section class="panel" id="setup" hidden>
-    <p class="eyebrow">For the collection coordinator</p>
-    <h2>Prepare a small practice collection</h2>
+  <section class="panel setup-panel" id="setup" data-workspace-page="setup" hidden>
+    <h2>Prepare the practice round</h2>
     <p>First, choose a few letters with your NSL reviewer. Check these trial captures before asking everyone to record the full alphabet.</p>
     <form class="setup-form" id="setup-form">
       <h3><span class="number">1</span> People taking part</h3>
@@ -62,8 +94,24 @@
   </section>
 
   <div id="work" hidden>
-    <section class="panel" id="plan-panel" hidden>
-      <p class="eyebrow">A–Z collection setup</p>
+    <div id="overview-page" data-workspace-page="overview" hidden>
+      <section class="overview-stage" aria-labelledby="overview-stage-title">
+        <div>
+          <span class="stage-label" id="overview-stage-label"></span>
+          <h2 id="overview-stage-title"></h2>
+          <p id="overview-stage-copy"></p>
+          <div class="overview-actions"><button type="button" id="overview-next"></button><button type="button" id="overview-access" class="secondary" data-workspace="access">Manage access</button></div>
+        </div>
+        <div class="stage-letters" aria-hidden="true">A–Z</div>
+      </section>
+      <div class="overview-stats" id="overview-stats"></div>
+      <section class="panel overview-roster" aria-labelledby="overview-team-title">
+        <div class="panel-heading"><div><h2 id="overview-team-title">Signer progress</h2><p id="overview-team-note"></p></div><button type="button" id="overview-progress" class="text-button" data-workspace="progress">View progress →</button></div>
+        <ul id="overview-team"></ul>
+      </section>
+    </div>
+    <div data-workspace-page="plan" hidden>
+    <section class="panel setup-panel" id="plan-panel" hidden>
       <h2 id="plan-title">Waiting for the NSL reviewer</h2>
       <p id="plan-message"></p>
       <div class="full-targets" id="plan-targets">
@@ -81,20 +129,22 @@
       </form>
       <p id="plan-status" role="status"></p>
     </section>
+    </div>
     <div id="capture-and-progress">
+    <div data-workspace-page="capture" hidden>
     <div class="collection-banner"><span id="participant-banner"></span><span class="tag" id="sync-state"></span></div>
     <ol class="flow-steps" aria-label="Collection steps">
       <li id="step-ready"><span>1</span>Get ready</li>
       <li id="step-capture"><span>2</span>Make your sign</li>
       <li id="step-check"><span>3</span>Check &amp; save</li>
     </ol>
-    <div class="practice-notice" id="practice-notice" hidden>
-      <h3>Practice round</h3>
+    <details class="practice-notice" id="practice-notice" hidden>
+      <summary>Practice round targets</summary>
       <p id="practice-instructions"></p>
       <p id="practice-full-targets"></p>
-    </div>
+    </details>
     <section class="panel session-panel" id="session-panel" aria-labelledby="signer-title">
-      <div class="panel-heading"><div><p class="eyebrow">Before your first take</p><h2 id="signer-title">Let’s get you ready</h2></div></div>
+      <div class="panel-heading"><div><h2 id="signer-title">Session details</h2></div></div>
       <div class="session-layout">
         <form id="session-form" class="session-form">
           <fieldset id="capture-fields">
@@ -106,7 +156,7 @@
               <label class="choice"><input id="mirrored" type="checkbox"> The camera source flips left and right</label>
             </details>
           </fieldset>
-          <button type="submit" id="ready">I’m ready to begin <span aria-hidden="true">→</span></button>
+          <button type="submit" id="ready">Continue to capture <span aria-hidden="true">→</span></button>
         </form>
         <aside class="ready-guide">
           <h3>A good place to record</h3>
@@ -116,7 +166,7 @@
       </div>
     </section>
     <div id="capture-work" hidden>
-      <div class="capture-toolbar"><p id="signer-progress"></p><button id="edit-session" type="button" class="text-button">Change session details</button></div>
+      <div class="capture-toolbar"><p id="signer-progress"></p><button id="edit-session" type="button" class="text-button">Edit session</button></div>
       <progress id="capture-progress" max="1" value="0" aria-label="Your collection progress"></progress>
       <div class="workspace collection-work">
       <section class="panel camera" aria-labelledby="camera-title">
@@ -138,9 +188,9 @@
           <div id="empty-view"><span class="camera-symbol" aria-hidden="true">◎</span><p>Your camera preview appears here</p><small>Choose Start camera to get into position.</small></div>
         </div>
         <div class="controls" id="capture-actions">
-          <label class="camera-choice">Camera <select id="camera-facing"><option value="user">Front</option><option value="environment">Rear</option></select></label>
+          <label class="camera-choice" id="camera-choice">Camera <select id="camera-facing"><option value="user">Front</option><option value="environment">Rear</option></select></label>
           <button type="button" id="start-camera">Start camera</button>
-          <button type="button" class="secondary" id="stop-camera" disabled>Stop camera</button>
+          <button type="button" class="secondary" id="stop-camera" hidden>Stop camera</button>
           <button type="button" id="capture" disabled>Take photo</button>
           <input type="file" id="capture-file" hidden>
           <span id="clock" hidden></span>
@@ -158,7 +208,7 @@
         <div class="camera-alternative" id="camera-alternative"><button type="button" class="text-button" id="phone-file" disabled>Use my phone camera or choose a file instead</button><small>Your photo or clip will still be shown for review before saving.</small></div>
       </section>
       <aside class="panel angle-panel" aria-labelledby="angle-title">
-        <p class="eyebrow">Set the camera here</p><h2 id="angle-title">Front · 0°</h2>
+        <p class="eyebrow">Camera position</p><h2 id="angle-title">Front · 0°</h2>
         <svg id="angle-map" class="angle-map" viewBox="0 0 300 180" role="img" aria-labelledby="angle-map-title">
           <title id="angle-map-title">Camera positions viewed from above. The signer faces the top of the diagram.</title>
           <path class="orbit" d="M25 108 A125 90 0 0 1 275 108"/>
@@ -183,32 +233,35 @@
       </div>
     </div>
 
-    <details class="panel progress-panel" id="progress-panel">
-      <summary>Saved takes, remaining letters and full targets</summary>
-      <div class="panel-heading"><h2 id="progress-title">Your collection checklist</h2><span id="batch-totals" class="tag"></span></div>
+    </div>
+    <div data-workspace-page="progress" hidden>
+    <section class="panel progress-panel" id="progress-panel">
+      <div class="panel-heading"><h2 id="progress-title">Letter and angle checklist</h2><span id="batch-totals" class="tag"></span></div>
+      <label id="progress-signer-field" hidden>Signer <select id="progress-signer"></select></label>
       <div class="full-targets" id="progress-targets">
         <h4>Full A–Z targets per signer</h4>
         <p data-target-photos></p>
         <p data-target-videos></p>
         <small id="full-target-note"></small>
       </div>
-      <p>Counts below are saved, usable takes. Flagged or rejected takes don’t fill a slot. Reviewer approvals are shown separately in the angle checklist.</p>
-      <div class="table-wrap">
+      <p class="fineprint" id="progress-help">Each cell shows saved takes toward the target. Select a letter to open it in Capture.</p>
+      <div class="table-wrap" role="region" aria-label="Saved takes by letter and angle" tabindex="0">
         <table>
           <thead><tr><th>Letter</th><th>Front photo</th><th>Left 45°</th><th>Right 45°</th><th>Left 90°</th><th>Right 90°</th><th>Elevated</th><th>Front video</th></tr></thead>
           <tbody id="matrix"></tbody>
         </table>
       </div>
-    </details>
-    <details class="panel" id="team-panel">
-      <summary>Everyone’s progress in this batch</summary>
-          <p>These counts update automatically as your team saves takes.</p>
+    </section>
+    <section class="panel" id="team-panel">
+      <div class="panel-heading"><h2>Team progress</h2></div>
       <ul class="team-progress" id="team-progress"></ul>
-    </details>
+    </section>
+    </div>
     </div>
 
-    <details class="panel" id="invite-panel" hidden>
-      <summary>Give signers phone access</summary>
+    <div class="access-grid" data-workspace-page="access" hidden>
+    <section class="panel" id="invite-panel" hidden>
+      <div class="panel-heading"><h2>Signer links</h2></div>
       <p>Send each signer only their own link. Replacing or revoking a link signs out all devices using it. Signers can see counts but cannot open the batch’s files or review other signers.</p>
       <p class="fineprint" id="active-signers"></p>
       <form class="review-filters" id="add-signers-form" hidden>
@@ -225,9 +278,9 @@
         <label>Private signer link <input id="invite-link" readonly></label>
         <button type="button" class="secondary" id="copy-invite">Copy link</button>
       </div>
-    </details>
-    <details class="panel" id="review-invite-panel" hidden>
-      <summary>Give a reviewer access</summary>
+    </section>
+    <section class="panel" id="review-invite-panel" hidden>
+      <div class="panel-heading"><h2>Reviewer links</h2></div>
       <p>Use a separate reviewer code for each person. Their link lets them check takes and record decisions for this batch.</p>
       <p class="fineprint" id="active-reviewers"></p>
       <form class="review-filters" id="review-invite-form">
@@ -240,9 +293,11 @@
         <label>Private reviewer link <input id="review-invite-link" readonly></label>
         <button type="button" class="secondary" id="copy-review-invite">Copy link</button>
       </div>
-    </details>
-    <details class="panel" id="review-panel">
-      <summary id="review-title">NSL review and pilot sign-off</summary>
+    </section>
+    </div>
+    <div data-workspace-page="review" hidden>
+    <section class="panel" id="review-panel" aria-labelledby="review-title">
+      <h2 id="review-title" class="sr-only">Review queue</h2>
       <div class="review-heading">
         <p>Check handshape, orientation, location and movement against the agreed NSL reference.</p>
         <p id="review-reference" class="review-reference"></p>
@@ -307,8 +362,11 @@
           </form>
         </section>
       </div>
+    </section>
+    </div>
+    <section class="panel signoff-panel" data-workspace-page="signoff" hidden>
       <form id="signoff" class="review-form" novalidate>
-        <h3>Unlock full A–Z collection</h3>
+        <h2>Unlock full A–Z collection</h2>
         <div class="signoff-checklist" aria-label="Pilot approval progress">
           <strong id="signoff-readiness"></strong>
           <ul id="signoff-progress"></ul>
@@ -321,8 +379,9 @@
         <button>Unlock full collection</button>
         <p id="signoff-status" class="signoff-status" role="status" aria-live="polite"></p>
       </form>
-    </details>
+    </section>
   </div>
-</main>
+  </main>
+</div>
 </body>
 </html>

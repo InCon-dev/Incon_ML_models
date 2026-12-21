@@ -1,6 +1,6 @@
 # Shared phone collection
 
-The public collection website is hosted on [Vercel](https://incon-nsl-collector.vercel.app/collect). The local collector is available at [the collection page](http://127.0.0.1:8765/collect). The local mode trusts the coordinator on this Mac, so keep that server on loopback.
+The public collection website is hosted on Vercel at [collector.inconnova.com](https://collector.inconnova.com/collect). The local collector is available at [the collection page](http://127.0.0.1:8765/collect). The local mode trusts the coordinator on this Mac, so keep that server on loopback.
 
 The shared web mode uses HTTPS and private access links. The coordinator can configure 2–20 coded signer IDs in a batch and create or revoke their links. A signer link allows collecting under its assigned signer ID and batch. Signers can see the team's aggregate counts and their own detailed angles. A reviewer link opens the review queue and media for one batch. Reviewers can approve, reject, or flag outstanding takes, and the sheet records the code from their login. The coordinator manages batch setup, invitations, CSV export and pilot sign-off.
 

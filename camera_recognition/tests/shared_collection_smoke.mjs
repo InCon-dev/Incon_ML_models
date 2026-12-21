@@ -106,6 +106,14 @@ try {
     return tab;
   }
   const owner = await page(false);
+  await owner.call("Emulation.setDeviceMetricsOverride", {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
+  await owner.call("Page.navigate", {url: origin + "/collect"});
+  await until(() => owner.ev('document.querySelector("#access-panel")?.hidden === false'), "Private entry did not open");
+  if (process.env.NSL_UI_SCREENSHOTS) {
+    await mkdir(process.env.NSL_UI_SCREENSHOTS, {recursive: true});
+    const shot = await owner.call("Page.captureScreenshot", {format: "png", captureBeyondViewport: false});
+    await writeFile(join(process.env.NSL_UI_SCREENSHOTS, "collector-entry.png"), Buffer.from(shot.data, "base64"));
+  }
   await owner.call("Page.navigate", { url: origin + "/collect?batch=smoke#invite=" + admin });
   await until(() => owner.ev('document.querySelector("#setup")?.hidden === false'), "Coordinator did not sign in");
   if (process.env.NSL_UI_SCREENSHOTS) {
@@ -119,8 +127,19 @@ try {
     form.elements.motion_confirmed.checked=true;form.requestSubmit();`);
   await until(() => owner.ev('!document.querySelector("#work").hidden && document.querySelector("#invite-signer").options.length === 2'),
     "Pilot creation did not finish");
+  assert.equal(await owner.ev('document.querySelector("#workspace-nav [aria-current=page]").dataset.workspace'), "overview");
+  assert.equal(await owner.ev('document.querySelectorAll("#overview-team li").length'), 2);
+  if (process.env.NSL_UI_SCREENSHOTS) {
+    const shot = await owner.call("Page.captureScreenshot", {format: "png", captureBeyondViewport: false});
+    await writeFile(join(process.env.NSL_UI_SCREENSHOTS, "coordinator-overview.png"), Buffer.from(shot.data, "base64"));
+  }
+  await owner.ev('document.querySelector("#workspace-nav [data-workspace=progress]").click();document.querySelector("#progress-signer").value="S002";document.querySelector("#progress-signer").dispatchEvent(new Event("change"))');
+  assert.equal(await owner.ev('document.querySelector("#signer").value'), "S002");
+  assert.equal(await owner.ev('document.querySelector("[data-workspace-page=progress]").hidden'), false);
+  await owner.ev('document.querySelector("#matrix button").click()');
+  assert.equal(await owner.ev('document.querySelector("[data-workspace-page=capture]").hidden'), false);
   async function invite(signer) {
-    await owner.ev('document.querySelector("#invite-panel").open=true;document.querySelector("#invite-signer").value=' +
+    await owner.ev('document.querySelector("#workspace-nav [data-workspace=access]").click();document.querySelector("#invite-signer").value=' +
       JSON.stringify(signer) + ';document.querySelector("#invite-status").textContent="";document.querySelector("#invite-form").requestSubmit()');
     return until(async () => {
       const status = await owner.ev('document.querySelector("#invite-status").textContent');
@@ -139,6 +158,7 @@ try {
     assert.equal(await tab.ev('document.querySelector("#review-panel").hidden'), true);
     assert.equal(await tab.ev('location.hash'), "");
     assert.equal(await tab.ev('document.documentElement.scrollWidth <= innerWidth+1'), true);
+    assert.deepEqual(await tab.ev('Array.from(document.querySelectorAll("#workspace-nav button:not([hidden])"), button=>button.dataset.workspace)'), ["capture", "progress"]);
     assert.equal(await tab.ev('document.querySelector("#practice-notice").getBoundingClientRect().height>0'), true);
     await tab.ev('document.querySelector("#consent").value="PERM-TEST"');
     await tab.ev('document.querySelector("#session-form").requestSubmit()');
@@ -152,6 +172,8 @@ try {
   }
   await a.ev('document.querySelector("#start-camera").click()');
   await until(() => a.ev('document.querySelector("#camera-state").textContent.startsWith("Live")'), "Simulated phone camera did not open");
+  assert.equal(await a.ev('document.querySelector("#start-camera").hidden'), true);
+  assert.equal(await a.ev('document.querySelector("#stop-camera").disabled'), false);
   await a.ev('document.querySelector("#capture").click()');
   assert.equal(await a.ev('!document.querySelector("#hand").validity.valid && document.querySelector("#capture-review").hidden'), true);
   await a.ev('document.querySelector("#hand").value="R";document.querySelector("#capture").click()');
@@ -213,7 +235,7 @@ try {
   assert.match(await a.ev('document.querySelector("#target").textContent'), /B · Front/);
   assert.match(await a.ev('document.querySelector("#signer-progress").textContent'), /1\/2 letters/);
 
-  await owner.ev(`document.querySelector("#review-invite-panel").open=true;
+  await owner.ev(`document.querySelector("#workspace-nav [data-workspace=access]").click();
     document.querySelector("#invite-reviewer").value="REV-TEST";
     document.querySelector("#review-invite-form").requestSubmit();`);
   const reviewLink = await until(() => owner.ev('document.querySelector("#review-invite-link").value'), "Reviewer invitation was not generated");
@@ -229,6 +251,7 @@ try {
   assert.equal(await reviewer.ev('document.querySelector("#capture-and-progress").hidden'), true);
   assert.equal(await reviewer.ev('document.querySelector("#signoff").hidden'), true);
   assert.equal(await reviewer.ev('document.querySelector("#review-invite-panel").hidden'), true);
+  assert.deepEqual(await reviewer.ev('Array.from(document.querySelectorAll("#workspace-nav button:not([hidden])"), button=>button.dataset.workspace)'), ["review"]);
   assert.equal(await reviewer.ev('location.hash'), "");
   const reviewerRole = await reviewer.ev('fetch("/api/phone/me").then(response=>response.json()).then(data=>data.role)');
   assert.equal(reviewerRole, "reviewer");
@@ -252,7 +275,7 @@ try {
   await reviewer.ev('Array.from(document.querySelectorAll("#review-list button")).find(button=>button.textContent.includes("Front video")).click()');
   await until(() => reviewer.ev('document.querySelector("#review-media video")?.readyState>=1'), "Reviewer could not play the clip");
   assert.match(await reviewer.ev('document.querySelector("#review-context").textContent'), /Signing hand: Both/);
-  assert.match(await reviewer.ev('document.querySelector("#review-name").textContent'), /Letter A.*Video.*Front video/);
+  assert.match(await reviewer.ev('document.querySelector("#review-name").textContent'), /Letter A.*Front video/);
   await reviewer.ev(`const reviewForm=document.querySelector("#review-form");
     document.querySelector("[data-decision=approved]").click();`);
   assert.equal(await reviewer.ev('reviewForm.elements.review_status.value'), "approved");
@@ -300,7 +323,7 @@ try {
   const submitSignOff = `{const signoff=document.querySelector("#signoff");
     signoff.elements.reviewer_id.value="REV-TEST"; signoff.elements.ml_lead.value="ML-TEST";
     signoff.elements.confirmed.checked=true; signoff.requestSubmit();}`;
-  await owner.ev('document.querySelector("#review-panel").open=true');
+  await owner.ev('document.querySelector("#workspace-nav [data-workspace=signoff]").click()');
   await owner.ev(submitSignOff);
   await until(() => owner.ev('document.querySelector("#signoff-status").textContent.includes("Full collection is still locked")'),
     "Incomplete practice round was not blocked");
@@ -371,8 +394,8 @@ for item in pending[1:]:
   await reviewer.ev('document.querySelector("#review-filters").requestSubmit()');
   await until(() => reviewer.ev('document.querySelectorAll("#review-list li").length===1'), "Final pilot review did not appear");
   await reviewer.ev('document.querySelector("#review-list button").click()');
-  await until(() => reviewer.ev('!document.querySelector("#review-detail").hidden'), "Final pilot take did not open");
-  await reviewer.ev('reviewForm.elements.review_status.value="approved";reviewForm.requestSubmit()');
+  await until(() => reviewer.ev('!document.querySelector("#review-form").hidden'), "Final pilot take did not open");
+  await reviewer.ev('document.querySelector("[data-decision=approved]").click();reviewForm.requestSubmit()');
   await until(() => reviewer.ev('document.querySelector("#review-status").textContent.startsWith("Decision saved.")'),
     "Final pilot approval was not saved");
   await until(() => owner.ev('document.querySelector("#signoff-readiness").hasAttribute("data-complete")'),
@@ -390,7 +413,7 @@ for item in pending[1:]:
   assert.match(await a.ev('document.querySelector("#angle-checklist").textContent'), /0\/5 saved.*0\/3 saved/);
   assert.match(await a.ev('document.querySelector("#signer-progress").textContent'), /0\/780 photos · 0\/78 videos/);
 
-  await owner.ev('document.querySelector("#revoke-review-invite").click()');
+  await owner.ev('document.querySelector("#workspace-nav [data-workspace=access]").click();document.querySelector("#revoke-review-invite").click()');
   await until(() => reviewer.ev('!document.querySelector("#access-panel").hidden'), "Revocation did not end the reviewer session");
   const sheet = await readFile(join(temp, "data", "smoke", "labels.csv"), "utf8");
   assert.match(sheet, /S001_A_FRONT_R_T01\.jpg,image,A,S001,session01,FRONT,R,/);
@@ -405,7 +428,7 @@ for item in pending[1:]:
   await owner.ev('document.querySelector("#create-draft").click()');
   await until(() => owner.ev('!document.querySelector("#plan-panel").hidden'), "Invite-first batch was not created");
   assert.equal(await owner.ev('document.querySelector("#capture-and-progress").hidden'), true);
-  await owner.ev('document.querySelector("#invite-panel").open=true;document.querySelector("#add-signers-form").elements.signer_ids.value="S003";document.querySelector("#add-signers-form").requestSubmit()');
+  await owner.ev('document.querySelector("#workspace-nav [data-workspace=access]").click();document.querySelector("#add-signers-form").elements.signer_ids.value="S003";document.querySelector("#add-signers-form").requestSubmit()');
   await until(() => owner.ev('document.querySelector("#invite-signer").options.length === 3'), "Additional signer was not assigned");
   const planningSigner = await page(true);
   await planningSigner.call("Page.navigate", {url: await invite("S003")});
@@ -413,7 +436,7 @@ for item in pending[1:]:
   assert.equal(await planningSigner.ev('document.querySelector("#plan-form").hidden'), true);
   assert.equal(await planningSigner.ev('document.querySelector("#capture-and-progress").hidden'), true);
   assert.equal(await planningSigner.ev('fetch("/api/collection/confirm-plan?batch=planning-smoke",{method:"POST"}).then(r=>r.status)'), 403);
-  await owner.ev('document.querySelector("#review-invite-panel").open=true;document.querySelector("#invite-reviewer").value="REV-PLANNER";document.querySelector("#review-invite-form").requestSubmit()');
+  await owner.ev('document.querySelector("#workspace-nav [data-workspace=access]").click();document.querySelector("#invite-reviewer").value="REV-PLANNER";document.querySelector("#review-invite-form").requestSubmit()');
   const plannerLink = await until(() => owner.ev('document.querySelector("#review-invite-link").value'), "Planning reviewer link was not generated");
   const planner = await page(true);
   await planner.call("Page.navigate", {url: plannerLink});
