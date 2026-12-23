@@ -28,7 +28,7 @@ from huggingface_hub.utils import hf_raise_for_status
 from alphabet_collection import AlphabetCollection, MEDIA, MAX_PHOTO, MAX_VIDEO, signer_ids, valid_id
 from phone_access import PhoneAccess
 from recordings import CLIP_ID
-from webcam_demo import DemoHandler, DemoServer, ROOT, STATIC
+from webcam_demo import COLLECTION_PAGES, CONTENT_SECURITY_POLICY, DemoHandler, DemoServer, ROOT, STATIC
 
 CHUNK_BYTES = 3 * 1024 * 1024
 INDEX = ".collector-index.json"
@@ -47,9 +47,7 @@ def response(body, mime, status=200, *, download=None, cookie=None):
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "no-referrer", "Cross-Origin-Resource-Policy": "same-origin",
         "Permissions-Policy": "camera=(self), microphone=()",
-        "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; "
-        "connect-src 'self'; img-src 'self' blob:; media-src 'self' blob:; "
-        "frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+        "Content-Security-Policy": CONTENT_SECURITY_POLICY,
     })
     if download:
         reply.headers["Content-Disposition"] = f'attachment; filename="{download}"'
@@ -217,7 +215,7 @@ class CloudHandler(DemoHandler):
         if config.get("plan_pending"):
             raise ValueError("Wait for the reviewer to confirm the collection plan before capturing.")
         if identity["role"] != "coordinator" and (identity["role"] != "signer" or
-                (identity["batch"], identity["signer_id"]) != (batch, signer)):
+                batch not in identity.get("batches", [identity["batch"]]) or identity["signer_id"] != signer):
             raise PermissionError("This link cannot upload for that signer.")
         parts = int(data.get("parts", "0"))
         if not 2 <= parts <= (MAX_VIDEO + CHUNK_BYTES - 1) // CHUNK_BYTES:
@@ -283,7 +281,7 @@ def dispatch(path):
         return response(b'{"status":"ok"}', "application/json")
     if request.host != urlsplit(origin).netloc:
         return error("Open the collector at its published address.", 403)
-    if request.method == "GET" and target in {"/", "/collect", "/style.css", "/collection.js", "/collection.css"}:
+    if request.method == "GET" and target in COLLECTION_PAGES and target != "/favicon.ico":
         return response(*ASSETS["/collect" if target == "/" else target])
     if request.method == "GET" and target == "/favicon.ico":
         return response(b"", "image/x-icon", 204)

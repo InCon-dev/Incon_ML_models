@@ -29,6 +29,25 @@ class PhoneAccess:
     def read(self):
         return json.loads(self.path.read_text(encoding="utf-8")) if self.path.is_file() else {}
 
+    def write(self, invites):
+        self.path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.path.parent, delete=False) as file:
+            draft = Path(file.name)
+            try:
+                json.dump(invites, file)
+                file.flush()
+                draft.replace(self.path)
+            finally:
+                draft.unlink(missing_ok=True)
+
+    def copy_assignments(self, source, destination, selected=None):
+        with self.lock:
+            invites = self.read()
+            source_team = invites.get(source, {})
+            invites[destination] = {person: digest for person, digest in source_team.items()
+                                    if selected is None or person in selected}
+            self.write(invites)
+
     def invite(self, batch, participant, *, revoke=False):
         config = self.collection.config(batch)
         if not config:
@@ -40,19 +59,16 @@ class PhoneAccess:
         with self.lock:
             invites = self.read()
             team = invites.setdefault(batch, {})
-            if revoke:
-                team.pop(participant, None)
-            else:
-                team[participant] = self.digest(token)
-            self.path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
-            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.path.parent, delete=False) as file:
-                draft = Path(file.name)
-                try:
-                    json.dump(invites, file)
-                    file.flush()
-                    draft.replace(self.path)
-                finally:
-                    draft.unlink(missing_ok=True)
+            previous = team.get(participant)
+            new_digest = self.digest(token) if token else None
+            # Linked batches share a credential. Rotate or revoke all grants for that credential.
+            linked = [entries for entries in invites.values() if previous and entries.get(participant) == previous]
+            for entries in linked or [team]:
+                if revoke:
+                    entries.pop(participant, None)
+                else:
+                    entries[participant] = new_digest
+            self.write(invites)
         return token
 
     def assigned(self, batch):
@@ -64,9 +80,12 @@ class PhoneAccess:
             return None
         digest = self.digest(token)
         with self.lock:
-            principal = next(((batch, participant) for batch, team in self.read().items()
-                              for participant, stored in team.items() if secrets.compare_digest(stored, digest)), None)
-        return principal
+            matches = [(batch, participant) for batch, team in self.read().items()
+                       for participant, stored in team.items() if secrets.compare_digest(stored, digest)]
+        if not matches:
+            return None
+        batch, participant = matches[0]
+        return batch, participant, [assigned for assigned, code in matches if code == participant]
 
     @staticmethod
     def token_from_cookie(header):

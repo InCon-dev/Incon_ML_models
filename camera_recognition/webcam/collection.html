@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NSL Alphabet Collection</title>
+  <title>InCon Collect · Nigerian Sign Language</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/collection.css">
   <script src="/collection.js" defer></script>
@@ -24,8 +24,10 @@
       <button type="button" data-workspace="capture"><span class="nav-symbol nav-capture" aria-hidden="true"></span>Capture</button>
       <button type="button" data-workspace="progress"><span class="nav-symbol nav-progress" aria-hidden="true"></span>Progress</button>
       <button type="button" data-workspace="review"><span class="nav-symbol nav-review" aria-hidden="true"></span>Review queue</button>
+      <button type="button" data-workspace="statistics"><span class="nav-symbol nav-progress" aria-hidden="true"></span>Dataset statistics</button>
       <button type="button" data-workspace="access"><span class="nav-symbol nav-access" aria-hidden="true"></span>Access links</button>
-      <button type="button" data-workspace="signoff"><span class="nav-symbol nav-signoff" aria-hidden="true"></span>Pilot sign-off</button>
+      <button type="button" data-workspace="signoff"><span class="nav-symbol nav-signoff" aria-hidden="true"></span>Pilot approvals</button>
+      <button type="button" data-workspace="batches"><span class="nav-symbol nav-overview" aria-hidden="true"></span>Batches</button>
     </nav>
     <div class="rail-footer">
       <div class="rail-account" id="rail-account" hidden><span class="account-icon" id="account-icon" aria-hidden="true"></span><div><strong id="account-name"></strong><span id="account-role"></span></div></div>
@@ -43,7 +45,7 @@
     <div class="entry-art">
       <p class="entry-language">Nigerian Sign Language</p>
       <div class="entry-letters" aria-hidden="true"><span>A</span><span class="entry-dash"></span><span>Z</span></div>
-      <p class="entry-caption">Alphabet collection</p>
+      <p class="entry-caption">Nigerian Sign Language collection</p>
     </div>
     <div class="entry-content">
       <h1 id="access-title">Join your collection</h1>
@@ -62,6 +64,11 @@
       <button class="secondary">Open batch</button>
       <span id="phase" class="tag"></span>
       <a id="sheet" class="secondary sheet-link" href="/api/collection/labels.csv?batch=batch01" hidden>Download CSV <span aria-hidden="true">↓</span></a>
+    </form>
+    <form class="batch-form" id="participant-batch-form" hidden>
+      <label for="participant-batch">Your batches</label>
+      <select id="participant-batch" required></select>
+      <button class="secondary">Open batch</button>
     </form>
   </div>
   <p id="page-status" role="status">Opening the collection…</p>
@@ -94,6 +101,79 @@
   </section>
 
   <div id="work" hidden>
+    <section data-workspace-page="statistics" hidden aria-label="Dataset and training statistics">
+      <div class="statistics-toolbar">
+        <label>Dataset scope <select id="statistics-scope"><option value="all">All assigned batches</option></select></label>
+        <button type="button" class="secondary" id="statistics-refresh">↻ Refresh statistics</button>
+        <p id="statistics-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="statistics-content" hidden>
+        <div class="overview-stats statistics-metrics" id="statistics-metrics" aria-label="Dataset totals"></div>
+        <div class="statistics-grid">
+          <section class="panel" aria-labelledby="review-breakdown-title">
+            <div class="panel-heading"><h2 id="review-breakdown-title">Review breakdown</h2></div>
+            <ul id="statistics-review-breakdown" class="statistics-bars"></ul>
+          </section>
+          <section class="panel" aria-labelledby="media-breakdown-title">
+            <div class="panel-heading"><h2 id="media-breakdown-title">Capture breakdown</h2></div>
+            <ul id="statistics-media-breakdown" class="statistics-bars"></ul>
+          </section>
+        </div>
+        <section class="panel training-panel" aria-labelledby="training-title">
+          <div class="panel-heading"><div><h2 id="training-title">Training dataset readiness</h2><p>Unique approved main-collection takes with a permission record reference.</p></div><span class="tag">Data preparation</span></div>
+          <div class="statistics-metrics training-metrics" id="statistics-training"></div>
+          <div class="training-note"><p id="statistics-dedup"></p><p>Model training runs and validation metrics are currently unavailable in the collector.</p></div>
+        </section>
+        <section class="panel" aria-labelledby="facial-statistics-title">
+          <div class="panel-heading"><div><h2 id="facial-statistics-title">Facial gesture coverage</h2><p>Facial annotations and numerical tracking for approved takes.</p></div></div>
+          <div class="statistics-metrics" id="statistics-facial"></div>
+        </section>
+        <section class="panel" aria-labelledby="coverage-title">
+          <div class="panel-heading"><div><h2 id="coverage-title">Label coverage</h2><p>Approved captures and unique main-collection candidates by confirmed label. Assigned labels awaiting approval have zero approved takes.</p></div></div>
+          <div class="table-wrap" role="region" aria-label="Dataset label coverage" tabindex="0">
+            <table><thead><tr><th>Label</th><th>Dataset type</th><th>Approved photos</th><th>Approved videos</th><th>Candidate photos</th><th>Candidate videos</th></tr></thead><tbody id="statistics-labels"></tbody></table>
+          </div>
+          <p id="statistics-labels-empty" class="statistics-empty" hidden>No labels are available in this selection.</p>
+        </section>
+        <section class="panel" aria-labelledby="statistics-batches-title">
+          <div class="panel-heading"><div><h2 id="statistics-batches-title">Batch contribution</h2><p>Select a batch to view its individual statistics.</p></div></div>
+          <div class="table-wrap" role="region" aria-label="Dataset totals by batch" tabindex="0">
+            <table><thead><tr><th>Batch</th><th>Dataset type</th><th>Saved</th><th>Approved</th><th>Main approved</th></tr></thead><tbody id="statistics-batches"></tbody></table>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="panel setup-panel" data-workspace-page="batches" hidden>
+      <h2>Create a new collection batch</h2>
+      <p>Assign signers from this batch. Their existing personal links also open the new batch.</p>
+      <form class="setup-form" id="new-batch-form">
+        <label>New batch ID <input name="batch_id" maxlength="32" placeholder="e.g. batch02" required></label>
+        <label>Assigned signer codes <input name="signer_ids" maxlength="680" required><small>Use one or more signers from the current batch.</small></label>
+        <label>Dataset type <select name="dataset_type" id="batch-dataset-type"><option value="alphabet">Alphabet A–Z</option><option value="words">Words and isolated signs</option><option value="sentences">Sentences and phrases</option><option value="gestures">Gestures and no-sign examples</option></select></label>
+        <label class="choice" id="copy-plan-option"><input type="checkbox" name="copy_plan" checked> Use the current batch’s confirmed alphabet reference and practice plan</label>
+        <fieldset id="batch-task-plan" class="batch-task-plan" hidden disabled>
+          <legend>Assign collection tasks</legend>
+          <p>Set the media and number of takes each assigned signer should submit for every task.</p>
+          <div class="task-stage"><h3>Practice tasks</h3><div id="practice-task-list"></div><button type="button" class="secondary task-add" data-add-task="practice">+ Add practice task</button></div>
+          <div class="task-stage"><h3>Main tasks</h3><div id="main-task-list"></div><button type="button" class="secondary task-add" data-add-task="main">+ Add main task</button></div>
+        </fieldset>
+        <button type="submit" id="create-batch-submit">Create batch →</button>
+      </form>
+      <template id="batch-task-row">
+        <fieldset class="task-editor">
+          <legend></legend>
+          <label>Task name <input data-task-field="title" maxlength="100" placeholder="e.g. Greet someone" required></label>
+          <label>Recording instructions <input data-task-field="prompt" maxlength="400" placeholder="Describe what the signer should capture"></label>
+          <label>Media type <select data-task-field="media"><option value="video">Video</option><option value="photo">Photo</option><option value="both">Photos and videos</option></select></label>
+          <label data-task-count="photos" hidden>Photos per signer <input data-task-field="photos" type="number" min="1" max="999" step="1" value="1" required disabled></label>
+          <label data-task-count="videos">Videos per signer <input data-task-field="videos" type="number" min="1" max="999" step="1" value="1" required></label>
+          <button type="button" class="text-button task-remove">Remove task</button>
+        </fieldset>
+      </template>
+      <p id="new-batch-status" role="status"></p>
+      <h3 class="batch-list-title">Available collection batches</h3>
+      <ul class="batch-list" id="batch-list"></ul>
+    </section>
     <div id="overview-page" data-workspace-page="overview" hidden>
       <section class="overview-stage" aria-labelledby="overview-stage-title">
         <div>
@@ -131,6 +211,11 @@
     </section>
     </div>
     <div id="capture-and-progress">
+    <section class="panel pilot-unlock-card" id="pilot-unlock-card" hidden aria-live="polite">
+      <div><h2 id="pilot-unlock-title"></h2><p id="pilot-unlock-copy"></p></div>
+      <button type="button" id="pilot-unlock">Unlock main collection →</button>
+      <p id="pilot-unlock-status" role="status"></p>
+    </section>
     <div data-workspace-page="capture" hidden>
     <div class="collection-banner"><span id="participant-banner"></span><span class="tag" id="sync-state"></span></div>
     <ol class="flow-steps" aria-label="Collection steps">
@@ -150,7 +235,7 @@
           <fieldset id="capture-fields">
             <label>Your signer code <select id="signer"><option>S001</option><option>S002</option></select><small>Your link assigns this for you.</small></label>
             <label>Session code <input id="session" value="session01" maxlength="32" required><small>Use a new session code for a new recording day.</small></label>
-            <label>Permission code <input id="consent" maxlength="32" placeholder="e.g. CONSENT-S001" required><small>Use the code from your coordinator’s permission record.</small></label>
+            <label>Permission code <input id="consent" maxlength="32" placeholder="e.g. CONSENT-S001" required><small>Use the coordinator’s permission record code for video, photos and derived facial movement data.</small></label>
             <details class="optional-fields"><summary>Other capture details (optional)</summary>
               <label>Variant code <input id="variant" maxlength="32"></label>
               <label class="choice"><input id="mirrored" type="checkbox"> The camera source flips left and right</label>
@@ -161,7 +246,7 @@
         <aside class="ready-guide">
           <h3>A good place to record</h3>
           <ul class="plain-checks"><li>Use bright, even light and a plain background.</li><li>Keep your face, upper body and all fingertips visible.</li><li>Wear clothing that makes your hands easy to see.</li><li>Ask a helper to move the camera between angles.</li></ul>
-          <p>Use your team’s NSL alphabet reference. The page guides the capture, not the handshape.</p>
+          <p id="session-reference-tip">Use your team’s NSL alphabet reference for the handshape and movement.</p>
         </aside>
       </div>
     </section>
@@ -178,14 +263,20 @@
             <option value="L">Left</option>
             <option value="R">Right</option>
             <option value="BOTH">Both hands</option>
+            <option value="NONE" hidden>No signing hand</option>
           </select>
         </label>
         <small id="hand-help">This is saved with each take. Change it whenever you switch hands.</small>
-        <div class="view">
+        <div class="view" id="capture-view">
           <video id="camera" autoplay muted playsinline hidden aria-label="Unmirrored live webcam"></video>
+          <canvas id="landmark-overlay" aria-hidden="true" hidden></canvas>
           <img id="photo-review" alt="Photo awaiting your confirmation" hidden>
           <video id="video-review" controls playsinline hidden aria-label="Video awaiting your confirmation"></video>
           <div id="empty-view"><span class="camera-symbol" aria-hidden="true">◎</span><p>Your camera preview appears here</p><small>Choose Start camera to get into position.</small></div>
+        </div>
+        <div id="landmark-tools" class="landmark-tools" hidden>
+          <label class="choice"><input id="show-landmarks" type="checkbox" aria-describedby="landmark-status"> Show hand, body and face landmarks</label>
+          <div class="landmark-feedback"><small id="landmark-status" role="status">Live preview only</small><span class="landmark-key" aria-hidden="true"><i></i>Hands <i></i>Body <i></i>Face</span></div>
         </div>
         <div class="controls" id="capture-actions">
           <label class="camera-choice" id="camera-choice">Camera <select id="camera-facing"><option value="user">Front</option><option value="environment">Rear</option></select></label>
@@ -197,7 +288,7 @@
         </div>
         <div id="capture-review" hidden>
           <h3>Is this a good take?</h3>
-          <ul class="quality-checks"><li>Correct sign and camera position</li><li>Clear fingers, hands and face</li><li>For video: the whole sign, from neutral to neutral</li></ul>
+          <ul class="quality-checks"><li id="quality-prompt">Correct sign and camera position</li><li>Clear fingers, hands and face</li><li id="quality-video">For video: the whole sign, from neutral to neutral</li></ul>
           <div class="controls">
             <button type="button" id="confirm">Use this photo <span aria-hidden="true">✓</span></button>
             <button type="button" class="secondary" id="discard">Retake</button>
@@ -206,6 +297,7 @@
         </div>
         <p id="capture-status" role="status">Check the preview. Only takes you choose to keep are saved.</p>
         <div class="camera-alternative" id="camera-alternative"><button type="button" class="text-button" id="phone-file" disabled>Use my phone camera or choose a file instead</button><small>Your photo or clip will still be shown for review before saving.</small></div>
+        <small class="phone-framing-tip">Turn your phone sideways or move it back until your face and both hands fit. Let your facial movements occur naturally.</small>
       </section>
       <aside class="panel angle-panel" aria-labelledby="angle-title">
         <p class="eyebrow">Camera position</p><h2 id="angle-title">Front · 0°</h2>
@@ -224,11 +316,11 @@
           <g data-angle="ELEVATED" transform="translate(150 114)"><circle r="23"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
         </svg>
         <p id="angle-explain">Place the camera directly in front of you.</p>
-        <p class="fineprint">Shown from above. Move the camera; keep your sign natural. The page logs the angle you confirm.</p>
+        <p class="fineprint" id="angle-help">Shown from above. Move the camera and keep your sign natural. The page logs the angle you confirm.</p>
         <h3 class="angle-list-title" id="angle-list-title">This letter’s checklist</h3>
         <p id="letter-targets" class="fineprint"></p>
         <ul class="angle-checklist" id="angle-checklist"></ul>
-        <label class="letter-picker">Jump to another letter <select id="letter"></select></label>
+        <label class="letter-picker"><span id="capture-choice-title">Jump to another letter</span> <select id="letter"></select></label>
       </aside>
       </div>
     </div>
@@ -239,7 +331,7 @@
       <div class="panel-heading"><h2 id="progress-title">Letter and angle checklist</h2><span id="batch-totals" class="tag"></span></div>
       <label id="progress-signer-field" hidden>Signer <select id="progress-signer"></select></label>
       <div class="full-targets" id="progress-targets">
-        <h4>Full A–Z targets per signer</h4>
+        <h4 id="progress-targets-title">Full A–Z targets per signer</h4>
         <p data-target-photos></p>
         <p data-target-videos></p>
         <small id="full-target-note"></small>
@@ -247,7 +339,7 @@
       <p class="fineprint" id="progress-help">Each cell shows saved takes toward the target. Select a letter to open it in Capture.</p>
       <div class="table-wrap" role="region" aria-label="Saved takes by letter and angle" tabindex="0">
         <table>
-          <thead><tr><th>Letter</th><th>Front photo</th><th>Left 45°</th><th>Right 45°</th><th>Left 90°</th><th>Right 90°</th><th>Elevated</th><th>Front video</th></tr></thead>
+          <thead><tr id="alphabet-progress-head"><th>Letter</th><th>Front photo</th><th>Left 45°</th><th>Right 45°</th><th>Left 90°</th><th>Right 90°</th><th>Elevated</th><th>Front video</th></tr><tr id="task-progress-head" hidden><th>Task</th><th>Photos saved</th><th>Videos saved</th></tr></thead>
           <tbody id="matrix"></tbody>
         </table>
       </div>
@@ -304,6 +396,7 @@
       </div>
       <form id="review-filters" class="review-toolbar">
         <input type="hidden" id="review-filter" value="pending">
+        <label class="review-stage-filter">Collection stage <select id="review-stage"><option value="all">All stages</option><option value="pilot">Practice round</option><option value="full">Main collection</option></select></label>
         <div class="review-tabs" role="group" aria-label="Filter review queue">
           <button type="button" data-review-filter="pending" aria-pressed="true"><span class="status-dot" aria-hidden="true"></span>Pending</button>
           <button type="button" data-review-filter="approved" aria-pressed="false"><span class="status-dot" aria-hidden="true"></span>Approved</button>
@@ -336,8 +429,54 @@
             <strong>Previous review</strong>
             <p id="review-history-note"></p>
           </div>
+          <div id="saved-annotation" class="review-history" hidden aria-label="Saved annotation">
+            <strong>Saved annotation</strong><dl id="saved-annotation-details"></dl>
+          </div>
+          <form id="face-form" class="face-review" hidden>
+            <div class="panel-heading"><div><h3>Facial gestures and nonmanual markers</h3><p>Describe the visible movement and its meaning in NSL. Overlapping facial movements can have separate labels.</p></div></div>
+            <label id="face-reviewer-field" hidden>Reviewer code <input id="face-reviewer-code" maxlength="32" placeholder="e.g. REV01"></label>
+            <label>Facial gesture status <select id="face-status"><option value="unreviewed">Not assessed yet</option><option value="present">Visible facial gesture</option><option value="none">No marked facial gesture observed</option><option value="uncertain">Unclear or face obscured</option></select></label>
+            <div id="face-event-section" hidden>
+              <div id="face-events"></div>
+              <button type="button" class="secondary" id="add-face-event">+ Add facial gesture</button>
+            </div>
+            <template id="face-event-template">
+              <fieldset class="face-event"><legend>Facial gesture</legend>
+                <label>Facial region <select data-face-field="region"><option value="brows">Eyebrows</option><option value="eyes">Eyes / gaze</option><option value="mouth">Mouth / mouthing</option><option value="cheeks_nose">Cheeks / nose</option><option value="head">Head movement</option><option value="whole_face">Combined facial expression</option></select></label>
+                <label>Observed movement <input data-face-field="gesture" maxlength="180" placeholder="e.g. eyebrows raised"></label>
+                <label>Meaning in this sign (if known) <textarea data-face-field="meaning" maxlength="400" rows="2" placeholder="Describe the meaning or grammatical function in NSL"></textarea></label>
+                <div class="face-event-time" data-face-time hidden>
+                  <div><label>Start (seconds) <input data-face-field="start" type="number" min="0" step="0.001"></label><button type="button" class="secondary" aria-label="Use current video time as facial gesture start" data-face-mark="start">Use current time</button></div>
+                  <div><label>End (seconds) <input data-face-field="end" type="number" min="0" step="0.001"></label><button type="button" class="secondary" aria-label="Use current video time as facial gesture end" data-face-mark="end">Use current time</button></div>
+                </div>
+                <button type="button" class="text-button" data-face-remove>Remove facial gesture</button>
+              </fieldset>
+            </template>
+            <div class="face-tracking-box">
+              <strong>Facial tracking data</strong>
+              <p>Extract expression features from the original media for machine learning.</p>
+              <label class="choice"><input type="checkbox" id="auto-face-track" checked> Generate tracking data when saving a facial review</label>
+              <div class="controls"><button type="button" class="secondary" id="extract-face">Generate face tracking</button><button type="button" class="secondary" id="cancel-face" hidden>Cancel extraction</button></div>
+              <p id="face-tracking-status" role="status">No tracking data generated.</p>
+            </div>
+            <button type="submit" id="face-save" class="secondary">Save facial annotation</button>
+            <p id="face-save-status" role="status" aria-live="polite"></p>
+          </form>
           <form id="review-form" class="review-form" novalidate hidden>
             <label id="reviewer-field">Reviewer code <input name="reviewer_id" placeholder="e.g. REV01" required maxlength="32"></label>
+            <fieldset id="annotation-fields" class="annotation-fields" hidden disabled>
+              <legend>Annotate the take</legend>
+              <label>Confirmed label <input name="annotation_label" maxlength="160" placeholder="Enter the sign label or gloss"></label>
+              <label><span id="translation-title">Translation (optional)</span><textarea name="translation" rows="3" maxlength="1200" placeholder="Enter the meaning or natural written translation"></textarea></label>
+              <label>Translation language <input name="translation_language" maxlength="32" list="translation-languages" value="en" placeholder="e.g. en"><small>Use the language code for the written translation.</small></label>
+              <datalist id="translation-languages"><option value="en">English</option><option value="yo">Yoruba</option><option value="ig">Igbo</option><option value="ha">Hausa</option><option value="pcm">Nigerian Pidgin</option></datalist>
+              <fieldset id="annotation-time" class="annotation-time" hidden disabled>
+                <legend>Clip segment</legend>
+                <p id="annotation-duration"></p>
+                <div><label>Start time (seconds) <input name="start_seconds" type="number" min="0" step="0.001" inputmode="decimal"></label><button type="button" class="secondary" data-mark-time="start_seconds" aria-label="Use current video time as start">Use current time</button></div>
+                <div><label>End time (seconds) <input name="end_seconds" type="number" min="0" step="0.001" inputmode="decimal"></label><button type="button" class="secondary" data-mark-time="end_seconds" aria-label="Use current video time as end">Use current time</button></div>
+              </fieldset>
+            </fieldset>
             <fieldset class="decision-options" id="decision-options">
               <legend>Your decision</legend>
               <label class="decision-option" data-decision="approved">
@@ -365,20 +504,15 @@
     </section>
     </div>
     <section class="panel signoff-panel" data-workspace-page="signoff" hidden>
-      <form id="signoff" class="review-form" novalidate>
-        <h2>Unlock full A–Z collection</h2>
+      <div id="signoff" class="review-form">
+        <h2>Individual practice approvals</h2>
         <div class="signoff-checklist" aria-label="Pilot approval progress">
           <strong id="signoff-readiness"></strong>
           <ul id="signoff-progress"></ul>
-          <small>Every assigned signer must complete the practice round and have their required takes approved before the full collection can open.</small>
+          <small>Each signer can unlock main collection as soon as their own required practice takes are approved.</small>
         </div>
-        <label>NSL reviewer code <input name="reviewer_id" maxlength="32" placeholder="e.g. REV01" list="signoff-reviewers" required autocomplete="off"><small>The code of the fluent Nigerian Sign Language reviewer who confirmed the signs. Use their assigned reviewer code.</small></label>
-        <datalist id="signoff-reviewers"></datalist>
-        <label>ML lead code <input name="ml_lead" maxlength="32" placeholder="e.g. ML01" required autocomplete="off"><small>The person responsible for technical checks on framing, focus, camera angles, filenames and labels. If that is you, you can use ML01 as your code.</small></label>
-        <label class="choice"><input name="confirmed" type="checkbox" required> I confirm the NSL and technical quality checks have both passed.</label>
-        <button>Unlock full collection</button>
         <p id="signoff-status" class="signoff-status" role="status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
   </div>
   </main>

@@ -16,8 +16,9 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 from PIL import Image, UnidentifiedImageError
 
-from alphabet_collection import AlphabetCollection, MAX_PHOTO, MAX_VIDEO, MEDIA as COLLECTION_MEDIA, signer_ids
+from alphabet_collection import ANNOTATION_FIELDS, FACE_FIELDS, AlphabetCollection, MAX_PHOTO, MAX_VIDEO, MEDIA as COLLECTION_MEDIA, dataset_type, signer_ids
 from phone_access import TOKEN, PhoneAccess
+from prepare_landmark_assets import ASSET_DIR, ASSET_PREFIX, ASSETS as LANDMARK_ASSETS
 from recordings import MAX_BYTES, MAX_SECONDS, SUFFIXES, RecordingStore
 
 ROOT = Path(__file__).resolve().parent
@@ -32,10 +33,21 @@ STATIC = {
     "/collect": ("collection.html", "text/html; charset=utf-8"),
     "/collection.js": ("collection.js", "text/javascript; charset=utf-8"),
     "/collection.css": ("collection.css", "text/css; charset=utf-8"),
+    "/landmark-preview.mjs": ("landmark-preview.mjs", "text/javascript; charset=utf-8"),
+    "/landmark-engine.mjs": ("landmark-engine.mjs", "text/javascript; charset=utf-8"),
+    "/hand-stability.mjs": ("hand-stability.mjs", "text/javascript; charset=utf-8"),
+    "/landmark-worker.js": ("landmark-worker.js", "text/javascript; charset=utf-8"),
+    "/face-engine.mjs": ("face-engine.mjs", "text/javascript; charset=utf-8"),
+    "/face-extract.mjs": ("face-extract.mjs", "text/javascript; charset=utf-8"),
+    "/face-worker.js": ("face-worker.js", "text/javascript; charset=utf-8"),
 }
-COLLECTION_PAGES = {"/", "/collect", "/collection.js", "/collection.css", "/style.css", "/favicon.ico"}
+COLLECTION_PAGES = (set(STATIC) - {"/app.js"}) | {"/favicon.ico"}
+CONTENT_SECURITY_POLICY = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; "
+                           "worker-src 'self'; connect-src 'self'; img-src 'self' blob:; media-src 'self' blob:; "
+                           "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
 REVIEW_DETAILS = ("sample_id", "signer_id", "label", "media_type", "view", "take", "signing_hand", "variant_id",
-                  "requires_motion", "mirrored", "notes", "review_status", "reviewer_id", "review_notes")
+                  "requires_motion", "mirrored", "notes", "review_status", "reviewer_id", "review_notes", "collection_stage",
+                  "start_seconds", "end_seconds") + ANNOTATION_FIELDS + tuple(field for field in FACE_FIELDS if field != "face_tracking_path")
 
 
 class DemoServer(ThreadingHTTPServer):
@@ -84,11 +96,11 @@ class DemoServer(ThreadingHTTPServer):
                 return {"role": "coordinator"}
             reviewer = self.reviewer_access.principal(token)
             if reviewer:
-                return {"role": "reviewer", "batch": reviewer[0], "reviewer_id": reviewer[1]}
+                return {"role": "reviewer", "batch": reviewer[0], "reviewer_id": reviewer[1], "batches": reviewer[2]}
             if self.public_origin:
                 signer = self.phone_access.principal(token)
                 if signer:
-                    return {"role": "signer", "batch": signer[0], "signer_id": signer[1]}
+                    return {"role": "signer", "batch": signer[0], "signer_id": signer[1], "batches": signer[2]}
         return {"role": "locked"}
 
     @staticmethod
@@ -96,8 +108,10 @@ class DemoServer(ThreadingHTTPServer):
         if identity["role"] == "reviewer":
             config = state["config"]
             return {**{key: state.get(key) for key in ("batch", "phase", "revision")},
-                    "config": {"reference": config["reference"], "video_plan": config["video_plan"]} if config else None,
-                    "full_targets": state["full_targets"]}
+                    "config": {"reference": config["reference"], "video_plan": config["video_plan"],
+                               "dataset_type": dataset_type(config), "signer_ids": signer_ids(config)} if config else None,
+                    "full_targets": state["full_targets"], "signer_phases": state.get("signer_phases", {}),
+                    "pilot_progress": state.get("pilot_progress", {})}
         if not state["config"]:
             return state
         summary = {}
@@ -112,8 +126,10 @@ class DemoServer(ThreadingHTTPServer):
         if identity["role"] == "signer":
             signer = identity["signer_id"]
             state["grid"] = {signer: state["grid"].get(signer, {})}
+            state["phase"] = state.get("signer_phases", {}).get(signer, state["phase"])
+            state["pilot_progress"] = {signer: state["pilot_progress"][signer]} if signer in state.get("pilot_progress", {}) else {}
             config = state["config"]
-            state["config"] = {key: config[key] for key in ("reference", "video_plan")}
+            state["config"] = {"reference": config["reference"], "video_plan": config["video_plan"], "dataset_type": dataset_type(config)}
         return state
 
 
@@ -136,10 +152,7 @@ class DemoHandler(BaseHTTPRequestHandler):
         if cookie:
             self.send_header("Set-Cookie", cookie)
         self.send_header("Permissions-Policy", "camera=(self), microphone=()")
-        self.send_header("Content-Security-Policy",
-                         "default-src 'none'; script-src 'self'; style-src 'self'; "
-                         "connect-src 'self'; img-src 'self' blob:; media-src 'self' blob:; "
-                         "frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.send_header("Content-Security-Policy", CONTENT_SECURITY_POLICY)
         self.end_headers()
         try:
             self.wfile.write(body)
@@ -166,6 +179,13 @@ class DemoHandler(BaseHTTPRequestHandler):
             self.phone_request(target, write=False)
         elif target.path.startswith("/api/collection/"):
             self.collection_request(target, write=False)
+        elif target.path.startswith(ASSET_PREFIX):
+            name = target.path.removeprefix(ASSET_PREFIX)
+            asset = ASSET_DIR / name
+            if name in LANDMARK_ASSETS and asset.is_file():
+                self.reply(asset.read_bytes(), LANDMARK_ASSETS[name])
+            else:
+                self.json_reply({"error": "Landmark asset not available."}, 404)
         elif self.session_origin() and target.path not in COLLECTION_PAGES:
             self.json_reply({"error": "Page not found."}, 404)
         elif self.session_origin() and target.path == "/":
@@ -206,9 +226,9 @@ class DemoHandler(BaseHTTPRequestHandler):
         except ValueError:
             return 0
 
-    def form_json(self):
+    def form_json(self, max_bytes=8192):
         length = self.content_length()
-        if not 0 < length <= 8192 or self.headers.get_content_type() != "application/json":
+        if not 0 < length <= max_bytes or self.headers.get_content_type() != "application/json":
             raise ValueError("Expected collection form details.")
         data = json.loads(self.rfile.read(length))
         if not isinstance(data, dict):
@@ -272,24 +292,31 @@ class DemoHandler(BaseHTTPRequestHandler):
             batch = data.pop("batch", "batch01")
             role = identity["role"]
             if role != "coordinator":
-                allowed = {"signer": {"take"} if write else {"state"},
-                           "reviewer": {"review", "confirm-plan"} if write else {"state", "review", "media"}}[role]
-                if batch != identity["batch"] or endpoint not in allowed:
+                allowed = {"signer": {"take", "unlock-full"} if write else {"state"},
+                           "reviewer": {"review", "face", "confirm-plan", "create-batch"} if write else {"state", "review", "media", "statistics"}}[role]
+                if batch not in identity.get("batches", [identity["batch"]]) or endpoint not in allowed:
                     self.json_reply({"error": "This link does not grant access to that action or batch."}, 403)
                     return
             if not write:
                 if endpoint == "state":
                     revision = store.revision(batch)
+                    available = store.batch_ids() if role == "coordinator" else identity.get("batches", [identity["batch"]])
                     if data.get("since") == revision:
-                        self.json_reply({"unchanged": True, "revision": revision})
+                        self.json_reply({"unchanged": True, "revision": revision, "available_batches": available})
                     else:
-                        self.json_reply(self.server.scoped_state(store.state(batch), identity))
+                        self.json_reply({**self.server.scoped_state(store.state(batch), identity), "available_batches": available})
                 elif endpoint == "review":
                     offset = max(0, int(data.get("offset", "0")))
                     result = store.review_queue(batch, data.get("status", "pending"), data.get("phase", "pilot"), offset)
                     if role == "reviewer":
                         result["items"] = [{key: row[key] for key in REVIEW_DETAILS} for row in result["items"]]
                     self.json_reply(result)
+                elif endpoint == "statistics":
+                    available = store.batch_ids() if role == "coordinator" else identity.get("batches", [identity["batch"]])
+                    scope = data.get("scope", "current")
+                    if scope not in {"current", "all"}:
+                        raise ValueError("Choose current batch or all assigned batches.")
+                    self.json_reply(store.statistics([batch] if scope == "current" else available))
                 elif endpoint == "media":
                     self.reply(*store.media(batch, data.get("sample")))
                 elif endpoint == "labels.csv":
@@ -314,17 +341,34 @@ class DemoHandler(BaseHTTPRequestHandler):
                 self.json_reply(result, 201)
                 return
             actions = {"setup": store.setup, "review": store.review, "sign-off": store.sign_off,
-                       "confirm-plan": store.confirm_plan, "add-signers": store.add_signers}
+                       "confirm-plan": store.confirm_plan, "add-signers": store.add_signers,
+                       "unlock-full": store.unlock_signer, "create-batch": store.create_from, "face": store.annotate_face}
             if endpoint not in actions:
                 self.json_reply({"error": "Collection endpoint not found."}, 404)
                 return
-            form = self.form_json()
+            form = self.form_json({"create-batch": 65536, "face": 3 * 1024 * 1024}.get(endpoint, 8192))
+            if role == "signer":
+                form["signer_id"] = identity["signer_id"]
+            if endpoint == "create-batch":
+                if role == "reviewer":
+                    form["reviewer_id"] = identity["reviewer_id"]
+                with store.lock:
+                    result = store.create_from(batch, form)
+                    destination = result["batch"]
+                    self.server.phone_access.copy_assignments(batch, destination, signer_ids(result["config"]))
+                    self.server.reviewer_access.copy_assignments(batch, destination)
+                available = store.batch_ids() if role == "coordinator" else [*identity["batches"], destination]
+                self.json_reply({**self.server.scoped_state(result, identity), "available_batches": available}, 201)
+                return
             if role == "reviewer":
                 form["reviewer_id"] = identity["reviewer_id"]
                 result = store.review(batch, form, pending_only=True) if endpoint == "review" else actions[endpoint](batch, form)
             else:
                 result = actions[endpoint](batch, form)
-            self.json_reply(self.server.scoped_state(result, identity))
+            if endpoint == "face":
+                self.json_reply({"face": result["face"], "state": self.server.scoped_state(result["state"], identity)})
+            else:
+                self.json_reply(self.server.scoped_state(result, identity))
         except ValueError as error:
             self.json_reply({"error": str(error)}, 400)
         except (OSError, csv.Error) as error:

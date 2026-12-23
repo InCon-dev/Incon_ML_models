@@ -11,6 +11,8 @@ const views = {
 };
 const coded = /^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/;
 const reviewLabels = {pending: "Pending", approved: "Approved", rejected: "Rejected", needs_review: "Needs review"};
+const datasetLabels = {alphabet: "Alphabet A–Z", words: "Words and isolated signs", sentences: "Sentences and phrases", gestures: "Gestures and no-sign"};
+const statisticsTypes = {alphabet: "Alphabet", words: "Words", sentences: "Sentences", gestures: "Gestures"};
 const cam = $("camera");
 let batch = new URLSearchParams(location.search).get("batch") || "batch01";
 let state = null;
@@ -29,6 +31,12 @@ let syncing = false;
 let chooser = null;
 let sessionReady = false;
 let workspace = "";
+let availableBatches = [];
+let batchFormSource = "";
+let statisticsRequest = 0;
+let statisticsRefreshAt = 0;
+let landmarkPreview;
+let faceDraft, faceExtraction;
 
 function elem(tag, text) {
   const node = document.createElement(tag);
@@ -67,6 +75,10 @@ const selectedSigner = () => $("signer").value;
 const allLetters = () => state?.grid?.[selectedSigner()] || {};
 const selectedLetter = () => $("letter").value;
 const currentTask = () => (allLetters()[selectedLetter()] || []).find((task) => !done(task));
+const capturePhase = () => state?.signer_phases?.[selectedSigner()] || state?.phase;
+const datasetKind = () => state?.config?.dataset_type || "alphabet";
+const isTaskBatch = () => datasetKind() !== "alphabet";
+const taskName = id => allLetters()[id]?.[0]?.title || id;
 
 const workspaceCopy = {
   overview: ["Batch overview", "Check the collection stage, signer progress and what needs attention."],
@@ -75,18 +87,22 @@ const workspaceCopy = {
   capture: ["Capture alphabet takes", "Follow the assigned letter and camera angle, then check each take before saving."],
   progress: ["Collection progress", "See which letters and angles are complete, and what still needs to be recorded."],
   review: ["Review alphabet takes", "Open a take, check it against its letter, and save your decision."],
+  statistics: ["Dataset and training statistics", "Monitor the recorded dataset, review quality and approved main-collection samples available for training preparation."],
   access: ["Manage access", "Give each participant their own private link to this batch."],
-  signoff: ["Pilot sign-off", "Check both approvals before opening full A–Z collection."],
+  signoff: ["Pilot approvals", "Each signer advances independently when their practice takes are approved."],
+  batches: ["Collection batches", "Create a batch for your assigned contributors or open an existing one."],
 };
 
 function availableWorkspaces() {
   if (!state || access.role === "locked") return [];
   if (!state.config) return access.role === "coordinator" ? ["setup"] : [];
-  if (access.role === "reviewer") return [state.phase === "planning" ? "plan" : "review"];
+  if (access.role === "reviewer") return [state.phase === "planning" ? "plan" : "review", "statistics", "batches"];
   if (access.role === "signer") return state.phase === "planning" ? ["plan"] : ["capture", "progress"];
   const sections = state.phase === "planning" ? ["overview", "plan"] : ["overview", "capture", "progress", "review"];
   if (access.shared || access.review_invites) sections.push("access");
-  if (state.phase === "pilot") sections.push("signoff");
+  if (state.phase !== "planning") sections.push("signoff");
+  sections.push("statistics");
+  sections.push("batches");
   return sections;
 }
 
@@ -96,7 +112,7 @@ function showWorkspace() {
   $("workspace-nav").hidden = !workspace;
   $("app-header").hidden = !workspace;
   $("rail-workspace").hidden = !workspace;
-  $("workspace-bar").hidden = !workspace || access.role !== "coordinator";
+  $("workspace-bar").hidden = !workspace;
   for (const section of document.querySelectorAll("[data-workspace-page]")) {
     section.hidden = section.dataset.workspacePage !== workspace;
   }
@@ -106,13 +122,17 @@ function showWorkspace() {
     else button.removeAttribute("aria-current");
   }
   if (!workspace) return;
-  $("page-title").textContent = workspaceCopy[workspace][0];
-  $("page-intro").textContent = workspace === "plan" && access.role === "signer"
+  $("page-title").textContent = isTaskBatch() && workspace === "capture" ? "Record your assigned tasks" :
+    isTaskBatch() && workspace === "review" ? "Review and annotate takes" : workspaceCopy[workspace][0];
+  $("page-intro").textContent = isTaskBatch() && workspace === "capture" ? "Follow the recording prompt and save the requested photos and clips." :
+    isTaskBatch() && workspace === "review" ? "Check the media, annotate the take, and record a review decision." :
+    isTaskBatch() && workspace === "progress" ? "Check photo and video targets for each assigned task." : workspace === "plan" && access.role === "signer"
     ? "Your capture workspace opens after the reviewer confirms the practice plan." : workspaceCopy[workspace][1];
   $("rail-batch").textContent = batch;
-  $("rail-phase").textContent = {planning: "Planning", pilot: "Practice round", full: "Full A–Z"}[state.phase] || "Setup";
-  $("app-eyebrow").textContent = access.role === "coordinator" ? "Nigerian Sign Language · A–Z" :
+  $("rail-phase").textContent = {planning: "Planning", pilot: "Practice round", full: isTaskBatch() ? "Main collection" : "Full A–Z", mixed: "Practice & main"}[state.phase] || "Setup";
+  $("app-eyebrow").textContent = access.role === "coordinator" ? "Nigerian Sign Language · " + datasetLabels[datasetKind()] :
     `${batch} · ${access.reviewer_id || access.signer_id} · ${$("rail-phase").textContent}`;
+  renderPilotAction();
 }
 
 function openWorkspace(next, focus = true) {
@@ -130,6 +150,7 @@ function openWorkspace(next, focus = true) {
   workspace = next;
   showWorkspace();
   if (next === "review") loadReview();
+  if (next === "statistics") loadStatistics();
   if (focus) {
     $("page-title").focus({preventScroll: true});
     window.scrollTo(0, 0);
@@ -143,14 +164,16 @@ function renderOverview() {
   const approved = progress.reduce((sum, [, signer]) => sum + signer.approved, 0);
   const required = progress.reduce((sum, [, signer]) => sum + signer.required, 0);
   const practiceAction = state.total_saved ? ["Open review queue", "review"] : ["Open capture", "capture"];
+  const ready = Object.values(state.pilot_progress || {}).some(person => !person.unlocked && person.approved === person.required);
   const stage = planning ? ["Planning", "Prepare your first captures", "Confirm the alphabet reference and practice letters with an NSL reviewer. You can invite participants while the plan is being reviewed.", "Open collection plan", "plan"] :
-    full ? ["Full A–Z", "Full collection is open", "Signers can record every assigned letter. Open the review queue to check incoming takes.", "Open review queue", "review"] :
-    approved < required ? ["Practice round", "Complete the practice round", "Each signer’s required photos and videos need approval before full A–Z collection can open.", ...practiceAction] :
-    ["Practice round", "Ready for pilot sign-off", "All required practice takes are approved. Record the NSL and technical sign-offs to open the full collection.", "Open pilot sign-off", "signoff"];
+    full ? [isTaskBatch() ? "Main collection" : "Full A–Z", "Main collection is open", "Signers can record every assigned task. Open the review queue to check incoming takes.", "Open review queue", "review"] :
+    ready ? ["Practice approvals", "A signer is ready to advance", "Signers can unlock their own main collection as soon as their practice takes are approved.", "View pilot approvals", "signoff"] :
+    [state.phase === "mixed" ? "Practice & main" : "Practice round", "Collect at each signer’s pace", "Every signer advances after their own required practice takes are approved.", ...practiceAction];
   for (const [id, value] of [["overview-stage-label", stage[0]], ["overview-stage-title", stage[1]], ["overview-stage-copy", stage[2]], ["overview-next", `${stage[3]} →`]]) {
     $(id).textContent = value;
   }
   $("overview-next").dataset.workspace = stage[4];
+  $("overview-page").querySelector(".stage-letters").textContent = {alphabet: "A–Z", words: "Words", sentences: "Phrases", gestures: "Gestures"}[datasetKind()];
   $("overview-access").hidden = !availableWorkspaces().includes("access");
   $("overview-progress").hidden = planning;
   $("overview-team-note").textContent = planning ? "Assigned to this batch. Capture opens after the reviewer confirms the plan." :
@@ -167,11 +190,96 @@ function renderOverview() {
     meter.max = person.required || 1;
     meter.value = person.approved;
     meter.setAttribute("aria-label", `Approved takes for ${code}`);
-    const summary = elem("span", planning ? "Waiting for plan" : `${person.approved}/${person.required} approved`);
+    const summary = elem("span", planning ? "Waiting for plan" : `${state.signer_phases[code] === "full" ? "Main" : "Practice"} · ${person.approved}/${person.required} approved`);
     row.append(elem("strong", code), meter, summary);
     return row;
   }));
 }
+
+function renderStatistics(data) {
+  const {format: number} = new Intl.NumberFormat();
+  const cards = (id, values) => $(id).replaceChildren(...values.map(([label, value]) => {
+    const card = elem("div");
+    card.className = "overview-stat";
+    card.append(elem("span", label), elem("strong", String(value)));
+    return card;
+  }));
+  const bars = (id, values) => $(id).replaceChildren(...values.map(([label, value, total, kind]) => {
+    const item = elem("li");
+    item.dataset.kind = kind;
+    const meter = elem("progress");
+    meter.max = Math.max(1, total);
+    meter.value = value;
+    meter.setAttribute("aria-label", `${label}: ${value} of ${total}`);
+    item.append(elem("span", label), elem("strong", number(value)), meter);
+    return item;
+  }));
+  const alphabetOnly = data.dataset_types.length === 1 && data.dataset_types[0] === "alphabet";
+  cards("statistics-metrics", [["Dataset samples", number(data.total)], ["Approved takes", number(data.statuses.approved)],
+    alphabetOnly ? ["Alphabet coverage", `${data.approved_letters}/26`] : ["Approved labels", number(data.approved_labels)],
+    ["Contributors with takes", `${data.contributors} / ${data.assigned_signers}`]]);
+  bars("statistics-review-breakdown", Object.entries(reviewLabels).map(([key, label]) => [label, data.statuses[key], data.total, key]));
+  bars("statistics-media-breakdown", [["Photos", data.media.image, data.total, "photo"], ["Videos", data.media.video, data.total, "video"],
+    ["Practice round", data.stages.pilot.total, data.total, "pilot"], ["Main collection", data.stages.full.total, data.total, "full"]]);
+  const training = data.training;
+  cards("statistics-training", [["Unique candidates", number(training.total)], ["Photo candidates", number(training.photos)],
+    ["Video candidates", number(training.videos)], alphabetOnly ? ["Main A–Z coverage", `${training.letters}/26`] : ["Main candidate labels", number(training.labels)]]);
+  $("statistics-dedup").textContent = `${number(training.duplicate_copies)} exact duplicate copies and ${number(training.conflicting_groups)} conflicting content groups identified among eligible main-collection takes. Candidate counts use unique, consistently labeled content.`;
+  const facial = data.facial;
+  cards("statistics-facial", [["Facial review completed", number(facial.reviewed)], ["Facial gestures captioned", number(facial.captioned)],
+    ["Takes with face tracking", number(facial.tracked)], ["Main facial training candidates", number(facial.main_candidates)]]);
+  const tableRow = values => {
+    const row = elem("tr");
+    values.forEach((value, index) => {
+      const cell = elem(index === 0 ? "th" : "td", String(value));
+      if (index === 0) cell.scope = "row";
+      row.append(cell);
+    });
+    return row;
+  };
+  $("statistics-labels").replaceChildren(...data.labels.map(label => tableRow([label.label, statisticsTypes[label.dataset_type],
+    label.approved_photos, label.approved_videos, label.candidate_photos, label.candidate_videos])));
+  $("statistics-labels-empty").hidden = Boolean(data.labels.length);
+  $("statistics-batches").replaceChildren(...data.batches.map(item => {
+    const row = tableRow([item.batch, statisticsTypes[item.dataset_type], item.total, item.approved, item.main_approved]);
+    const button = elem("button", item.batch);
+    button.type = "button";
+    button.className = "text-button";
+    button.setAttribute("aria-label", `View statistics for ${item.batch}`);
+    button.addEventListener("click", () => {
+      $("statistics-scope").value = `batch:${item.batch}`;
+      loadStatistics();
+    });
+    row.firstElementChild.replaceChildren(button);
+    return row;
+  }));
+  $("statistics-content").hidden = false;
+}
+
+async function loadStatistics(silent = false) {
+  const version = ++statisticsRequest;
+  const viewedBatch = batch;
+  const selection = $("statistics-scope").value;
+  const all = selection === "all";
+  const selectedBatch = selection.startsWith("batch:") ? selection.slice("batch:".length) : batch;
+  statisticsRefreshAt = Date.now() + 30_000;
+  if (!silent) {
+    $("statistics-content").hidden = true;
+    $("statistics-status").textContent = "Loading dataset statistics…";
+  }
+  try {
+    const result = await request("statistics", {}, {batch: selectedBatch, scope: all ? "all" : "current"});
+    if (version !== statisticsRequest || workspace !== "statistics" || batch !== viewedBatch || $("statistics-scope").value !== selection) return;
+    renderStatistics(result);
+    const updated = new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+    const description = all ? `all ${result.batches.length} ${result.batches.length === 1 ? "batch" : "batches"}` : selectedBatch;
+    $("statistics-status").textContent = `Showing ${description} · Updated at ${updated}`;
+  } catch (error) {
+    if (version === statisticsRequest && workspace === "statistics") report(error, "statistics-status");
+  }
+}
+$("statistics-scope").addEventListener("change", () => loadStatistics());
+$("statistics-refresh").addEventListener("click", () => loadStatistics());
 
 document.querySelector(".app-shell").addEventListener("click", event => {
   const action = event.target.closest("[data-workspace]");
@@ -191,6 +299,9 @@ function showFullTargets(container, targets) {
     video_letters + " × " + videos_per_letter +
     " = " + (video_letters * videos_per_letter) + " videos.";
 }
+
+const mediaTarget = (count, type) => `${count} ${type}${count === 1 ? "" : "s"}`;
+const taskTargets = target => `${target.tasks} ${target.tasks === 1 ? "task" : "tasks"} · ${mediaTarget(target.photos, "photo")} · ${mediaTarget(target.videos, "video")}`;
 
 function showSetupTargets() {
   if (!state?.full_targets || state.config) return;
@@ -217,6 +328,8 @@ function buttons() {
   $("capture").hidden = !stream && !take;
   $("batch-id").disabled = hold || starting;
   $("batch-form").querySelector("button").disabled = hold || starting;
+  $("participant-batch").disabled = hold || starting || reviewSaving;
+  $("participant-batch-form").querySelector("button").disabled = hold || starting || reviewSaving;
   $("capture-fields").disabled = hold;
   $("signer").disabled = access.role === "signer";
   $("hand").disabled = hold;
@@ -242,6 +355,9 @@ function buttons() {
   $("empty-view").hidden = Boolean(stream || draft);
   $("photo-review").hidden = draft?.media_type !== "image";
   $("video-review").hidden = draft?.media_type !== "video";
+  $("landmark-tools").hidden = cam.hidden;
+  updatePreviewAspect();
+  landmarkPreview?.sync();
   ["ready", "capture", "check"].forEach((step, index) => {
     const active = !sessionReady ? 0 : draft ? 2 : 1;
     const item = $("step-" + step);
@@ -250,29 +366,177 @@ function buttons() {
     if (index === active) item.setAttribute("aria-current", "step");
     else item.removeAttribute("aria-current");
   });
+  renderPilotAction();
 }
 
+function renderPilotAction() {
+  const signer = access.signer_id || selectedSigner();
+  const progress = state?.pilot_progress?.[signer];
+  const visible = Boolean(progress && !progress.unlocked && access.role !== "reviewer" &&
+    ["capture", "progress"].includes(workspace) && progress.collected >= progress.required);
+  $("pilot-unlock-card").hidden = !visible;
+  if (!visible) return;
+  const ready = progress.approved === progress.required;
+  $("pilot-unlock-title").textContent = ready ? "Your practice is approved!" : "Practice submitted";
+  $("pilot-unlock-copy").textContent = ready ? "Your main collection is ready. You can continue at your own pace." :
+    `${progress.approved}/${progress.required} practice takes approved. Your main collection opens when your own required takes pass review.`;
+  $("pilot-unlock").hidden = !ready;
+  $("pilot-unlock").disabled = busy || Boolean(take || draft || starting);
+  $("pilot-unlock-card").toggleAttribute("data-ready", ready);
+}
+
+async function unlockSigner(signer, statusId) {
+  if (busy || take || draft || starting || reviewSaving) return;
+  const status = $(statusId);
+  busy = true;
+  buttons();
+  status.textContent = "Unlocking main collection…";
+  try {
+    state = await send("unlock-full", {signer_id: signer});
+    stopCamera();
+    if (access.role === "signer") {
+      workspace = "capture";
+      $("page-status").textContent = isTaskBatch() ? "Main collection unlocked. Your assigned tasks are ready." : "Main collection unlocked. You can now record A–Z.";
+      window.scrollTo(0, 0);
+    } else {
+      status.textContent = signer + " can now begin main collection.";
+    }
+    render("");
+  } catch (error) { report(error, statusId); }
+  finally { busy = false; buttons(); renderPilotAction(); }
+}
+$("pilot-unlock").addEventListener("click", () => unlockSigner(access.signer_id || selectedSigner(), "pilot-unlock-status"));
+
 function renderSignoffProgress() {
-  const progress = Object.entries(state.team_progress || {});
-  const remaining = progress.reduce((sum, [, result]) => sum + Math.max(0, result.required - result.approved), 0);
-  const ready = progress.length > 0 && remaining === 0;
-  $("signoff-readiness").textContent = ready ? "All required pilot takes are approved." :
-    `${remaining} pilot ${remaining === 1 ? "approval" : "approvals"} still needed.`;
-  $("signoff-progress").replaceChildren(...progress.map(([signer, result]) => {
-    const outstanding = Math.max(0, result.required - result.approved);
-    const item = elem("li", `${signer} · ${result.approved}/${result.required} approved · ${outstanding ? outstanding + " remaining" : "complete ✓"}`);
-    item.toggleAttribute("data-complete", outstanding === 0);
+  const progress = Object.entries(state.pilot_progress || {});
+  const unlocked = progress.filter(([, person]) => person.unlocked).length;
+  $("signoff-readiness").textContent = `${unlocked}/${progress.length} signers have unlocked main collection.`;
+  $("signoff-progress").replaceChildren(...progress.map(([signer, person]) => {
+    const item = elem("li");
+    const summary = elem("span", `${signer} · ${person.approved}/${person.required} practice approvals`);
+    item.append(summary);
+    if (person.unlocked) item.append(elem("strong", "Main collection open"));
+    else if (person.approved === person.required) {
+      const button = elem("button", "Unlock " + signer);
+      button.type = "button";
+      button.addEventListener("click", () => unlockSigner(signer, "signoff-status"));
+      item.append(button);
+    } else item.append(elem("small", `${person.required - person.approved} approvals remaining`));
     return item;
   }));
-  $("signoff-readiness").toggleAttribute("data-complete", ready);
-  if ($("signoff-status").dataset.reason === "pilot" && ready) {
-    $("signoff-status").textContent = "All pilot approvals are now complete. You can finish the sign-off below.";
-    delete $("signoff-status").dataset.error;
-    delete $("signoff-status").dataset.reason;
-  }
-  const reviewCode = $("signoff").elements.reviewer_id;
-  if (!reviewCode.value && state.config.motion_reviewer_id) reviewCode.value = state.config.motion_reviewer_id;
 }
+
+function updateBatchChoices(choices, resetStatistics = false) {
+  if (!Array.isArray(choices)) return false;
+  availableBatches = [...new Set(choices)].sort();
+  const selector = $("participant-batch");
+  const selected = availableBatches.includes(selector.value) ? selector.value : batch;
+  if (Array.from(selector.options, option => option.value).join() !== availableBatches.join()) {
+    selector.replaceChildren(...availableBatches.map(id => new Option(id, id)));
+  }
+  selector.value = availableBatches.includes(selected) ? selected : availableBatches[0] || "";
+  const statistics = $("statistics-scope");
+  const previousScope = statistics.value;
+  const scopes = ["all", ...availableBatches.map(id => `batch:${id}`)];
+  const scopesChanged = Array.from(statistics.options, option => option.value).join() !== scopes.join();
+  if (scopesChanged || resetStatistics) {
+    statistics.replaceChildren(new Option("All assigned batches", "all"), ...availableBatches.map(id =>
+      new Option(id === batch ? `${id} (current)` : id, `batch:${id}`)));
+  }
+  statistics.value = !resetStatistics && scopes.includes(previousScope) ? previousScope :
+    availableBatches.includes(batch) ? `batch:${batch}` : "all";
+  $("batch-list").replaceChildren(...availableBatches.map(id => {
+    const item = elem("li");
+    const button = elem("button", id + (id === batch ? " · Current" : " →"));
+    button.className = "secondary";
+    button.type = "button";
+    button.addEventListener("click", () => openBatch(id));
+    item.append(button);
+    return item;
+  }));
+  return scopesChanged || statistics.value !== previousScope;
+}
+
+function updateTaskMedia(row) {
+  const media = row.querySelector('[data-task-field="media"]').value;
+  for (const [kind, choice] of [["photos", "photo"], ["videos", "video"]]) {
+    const field = row.querySelector(`[data-task-count="${kind}"]`);
+    field.hidden = media !== "both" && media !== choice;
+    field.querySelector("input").disabled = field.hidden;
+  }
+}
+
+function addBatchTask(stage, focus = false) {
+  const list = $(stage + "-task-list");
+  const row = $("batch-task-row").content.firstElementChild.cloneNode(true);
+  const renumber = () => Array.from(list.children).forEach((task, index) => {
+    task.querySelector("legend").textContent = `Task ${index + 1}`;
+    task.querySelector(".task-remove").hidden = list.children.length === 1;
+  });
+  row.querySelector('[data-task-field="videos"]').value = stage === "practice" ? "1" : "3";
+  row.querySelector('[data-task-field="photos"]').value = stage === "practice" ? "1" : "3";
+  row.querySelector('[data-task-field="media"]').addEventListener("change", () => updateTaskMedia(row));
+  row.querySelector(".task-remove").addEventListener("click", () => { row.remove(); renumber(); });
+  list.append(row);
+  renumber();
+  if (focus) row.querySelector("input").focus();
+}
+
+function updateBatchType() {
+  const form = $("new-batch-form");
+  const alphabet = form.elements.dataset_type.value === "alphabet";
+  $("copy-plan-option").hidden = !alphabet || isTaskBatch();
+  form.elements.copy_plan.disabled = !alphabet || isTaskBatch();
+  $("batch-task-plan").hidden = alphabet;
+  $("batch-task-plan").disabled = alphabet;
+  if (!alphabet) {
+    for (const stage of ["practice", "main"]) if (!$(stage + "-task-list").childElementCount) addBatchTask(stage);
+  }
+}
+
+function taskPlan(stage) {
+  return Array.from($(stage + "-task-list").children, row => {
+    const field = name => row.querySelector(`[data-task-field="${name}"]`);
+    const count = name => field(name).disabled ? 0 : field(name).valueAsNumber;
+    return {title: field("title").value.trim(), prompt: field("prompt").value.trim(), photos: count("photos"), videos: count("videos")};
+  });
+}
+
+$("batch-dataset-type").addEventListener("change", updateBatchType);
+document.querySelectorAll("[data-add-task]").forEach(button => button.addEventListener("click", () => addBatchTask(button.dataset.addTask, true)));
+
+function renderBatchWorkspace() {
+  if (!["coordinator", "reviewer"].includes(access.role) || !state.config || batchFormSource === batch) return;
+  batchFormSource = batch;
+  const form = $("new-batch-form");
+  form.reset();
+  $("practice-task-list").replaceChildren();
+  $("main-task-list").replaceChildren();
+  form.elements.signer_ids.value = (state.config.signer_ids || Object.keys(state.grid || {})).join(", ");
+  updateBatchType();
+  $("new-batch-status").textContent = "";
+}
+$("new-batch-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = formData(form);
+  data.copy_plan = data.copy_plan === "on";
+  if (data.dataset_type !== "alphabet") {
+    data.practice_tasks = taskPlan("practice");
+    data.main_tasks = taskPlan("main");
+  }
+  const submit = $("create-batch-submit");
+  submit.disabled = true;
+  $("new-batch-status").textContent = "Creating collection batch…";
+  try {
+    const created = await send("create-batch", data);
+    if (access.role !== "coordinator") access.batches = created.available_batches;
+    updateBatchChoices(created.available_batches);
+    await openBatch(created.batch);
+    $("page-status").textContent = `Batch ${created.batch} created and shared with its assigned signers.`;
+  } catch (error) { report(error, "new-batch-status"); }
+  finally { submit.disabled = false; }
+});
 
 function render(activeLetter = selectedLetter()) {
   if (access.role === "locked") return;
@@ -280,6 +544,8 @@ function render(activeLetter = selectedLetter()) {
   const reviewer = access.role === "reviewer";
   const configured = Boolean(state.config);
   const planning = state.phase === "planning";
+  const typed = isTaskBatch();
+  document.body.dataset.collectionKind = datasetKind();
   $("setup").hidden = configured || !coordinator;
   $("work").hidden = !configured;
   $("sheet").hidden = !configured || !coordinator;
@@ -288,11 +554,12 @@ function render(activeLetter = selectedLetter()) {
   $("plan-panel").hidden = !planning;
   $("invite-panel").hidden = !configured || !access.shared || !coordinator;
   $("review-invite-panel").hidden = !configured || !coordinator || !(access.review_invites || access.shared);
-  $("add-signers-form").hidden = !coordinator || state.phase === "full";
+  $("add-signers-form").hidden = !coordinator || Boolean(state.config?.full_unlocked_at);
   $("sheet").href = api("labels.csv");
   $("phase").textContent = !configured ? "Setup needed" : planning ? "Awaiting reviewer confirmation" :
-    state.phase === "pilot" ? "Pilot · full stage locked" : "Full collection · A–Z";
+    state.phase === "pilot" ? "Practice round" : state.phase === "mixed" ? "Practice & main collection" : typed ? "Main collection" : "Full collection · A–Z";
   showWorkspace();
+  renderBatchWorkspace();
   if (configured && coordinator) renderOverview();
   if (!configured) {
     showSetupTargets();
@@ -319,16 +586,14 @@ function render(activeLetter = selectedLetter()) {
     if (state.full_targets) showFullTargets($("plan-targets"), state.full_targets);
     return;
   }
-  $("signoff").hidden = state.phase !== "pilot" || !coordinator;
-  if (state.phase === "pilot" && coordinator) renderSignoffProgress();
-  $("review-reference").textContent = state.config.reference ? "Alphabet reference: " + state.config.reference : "";
+  $("signoff").hidden = !coordinator;
+  if (coordinator) renderSignoffProgress();
+  $("review-reference").textContent = typed ? datasetLabels[datasetKind()] : state.config.reference ? "Alphabet reference: " + state.config.reference : "";
   const reviewerInput = $("review-form").elements.reviewer_id;
   $("reviewer-field").hidden = reviewer;
   reviewerInput.required = !reviewer;
   reviewerInput.disabled = reviewer;
   if (reviewer) return;
-  const practice = state.phase === "pilot";
-  $("participant-banner").textContent = (practice ? "Practice collection" : "Full alphabet collection") + " · " + batch;
   const assigned = Object.keys(state.grid);
   const lastSigner = selectedSigner();
   for (const id of ["signer", "progress-signer"]) {
@@ -338,9 +603,12 @@ function render(activeLetter = selectedLetter()) {
   }
   $("signer").value = assigned.includes(lastSigner) ? lastSigner : assigned[0];
   $("progress-signer").value = $("signer").value;
+  const practice = capturePhase() === "pilot";
+  $("participant-banner").textContent = (practice ? "Practice collection" : typed ? "Main collection" : "Full alphabet collection") + " · " + batch;
   $("progress-signer-field").hidden = !coordinator;
   $("team-progress").replaceChildren(...Object.entries(state.team_progress || {}).map(([signer, result]) => {
-    const badge = elem("li", signer + " · " + result.collected + "/" + result.required + " saved · " + result.approved + " approved");
+    const badge = elem("li", signer + " · " + result.collected + "/" + result.required + " saved · " + result.approved + " approved · " +
+      (state.signer_phases[signer] === "full" ? "Main" : "Practice"));
     badge.toggleAttribute("data-current", signer === selectedSigner());
     return badge;
   }));
@@ -350,48 +618,65 @@ function render(activeLetter = selectedLetter()) {
   const firstLeft = letters.find((letter) => alphabet[letter].some((task) => !done(task)));
   const selected = letters.includes(activeLetter) ? activeLetter : firstLeft || letters[0];
   $("letter").replaceChildren(...letters.map((letter) => new Option(
-    letter + (alphabet[letter].every(done) ? " · captured" : ""), letter,
+    taskName(letter) + (alphabet[letter].every(done) ? " · captured" : ""), letter,
   )));
   $("letter").value = selected;
   const tasks = alphabet[selected];
   const full = state.full_targets;
-  showFullTargets($("progress-targets"), full);
+  $("progress-targets-title").textContent = typed ? "Main targets per signer" : "Full A–Z targets per signer";
+  if (typed) {
+    $("progress-targets").querySelector("[data-target-photos]").textContent = taskTargets(full.full);
+    $("progress-targets").querySelector("[data-target-videos]").textContent = "";
+  } else showFullTargets($("progress-targets"), full);
   $("full-target-note").textContent = practice ? "The table below shows your practice-round progress." : "";
   $("practice-notice").hidden = !practice;
-  if (practice) {
+  if (practice && typed) {
+    $("practice-instructions").textContent = taskTargets(full.pilot);
+    $("practice-full-targets").textContent = "After your practice is approved, unlock main collection to start your main tasks.";
+  } else if (practice) {
     const fullPhotos = full.photos_per_view * full.photo_views;
     const videoCoverage = full.video_letters === full.letters ? "per letter" : "per movement letter";
     $("practice-instructions").textContent =
       "Save 1 photo at each angle and 1 front-view video for every practice letter.";
     $("practice-full-targets").textContent =
-      "After pilot approval and sign-off, the full round asks for " + full.photos_per_view + " photos per angle (" +
+      "After your practice is approved and you unlock main collection, the full round asks for " + full.photos_per_view + " photos per angle (" +
       fullPhotos + " per letter) and " + full.videos_per_letter + " front-view videos " + videoCoverage + ".";
   }
-  $("angle-list-title").textContent = (practice ? "Practice checklist for " : "Full collection checklist for ") + selected;
+  $("capture-choice-title").textContent = typed ? "Choose a recording task" : "Jump to another letter";
+  $("progress-title").textContent = typed ? "Task checklist" : "Letter and angle checklist";
+  $("progress-help").textContent = typed ? "Select a task to open it in Capture." : "Each cell shows saved takes toward the target. Select a letter to open it in Capture.";
+  $("session-reference-tip").textContent = typed ? "Check the recording instructions on each task before capturing." : "Use your team’s NSL alphabet reference for the handshape and movement.";
+  $("quality-prompt").textContent = typed ? "The take matches the assigned task" : "Correct sign and camera position";
+  $("quality-video").textContent = typed ? "For video: the whole prompt is visible from start to finish" : "For video: the whole sign, from neutral to neutral";
+  const neutralHand = $("hand").querySelector('[value="NONE"]');
+  neutralHand.hidden = neutralHand.disabled = datasetKind() !== "gestures";
+  if (neutralHand.disabled && $("hand").value === "NONE") $("hand").value = "";
+  $("angle-list-title").textContent = typed ? "Targets for this task" : (practice ? "Practice checklist for " : "Full collection checklist for ") + selected;
   const photoGoal = tasks.filter(task => task.media_type === "image").reduce((total, task) => total + task.required, 0);
   const videoGoal = tasks.find(task => task.media_type === "video")?.required || 0;
-  $("letter-targets").textContent = photoGoal + " photos" +
+  $("letter-targets").textContent = typed ? [photoGoal && mediaTarget(photoGoal, "photo"), videoGoal && mediaTarget(videoGoal, "video")].filter(Boolean).join(" · ") : photoGoal + " photos" +
     (videoGoal ? " and " + videoGoal + (videoGoal === 1 ? " front-view video" : " front-view videos") : "") +
     ". Perform the sign again for each take.";
   const current = currentTask();
-  $("letter-mark").textContent = selected;
-  $("angle-title").textContent = current ? names(current) : "All views captured";
-  $("angle-explain").textContent = current ? views[current.view][1] : "Choose another unfinished letter to continue.";
+  $("letter-mark").textContent = typed ? "▸" : selected;
+  $("angle-title").textContent = current ? typed ? "Front camera position" : names(current) : "Capture targets met";
+  $("angle-help").hidden = typed;
+  $("angle-explain").textContent = current ? views[current.view][1] : `Choose another unfinished ${typed ? "task" : "letter"} to continue.`;
   document.querySelectorAll("#angle-map [data-angle]").forEach((node) =>
     node.classList.toggle("active", node.getAttribute("data-angle") === current?.view));
   const target = $("target");
   target.replaceChildren();
   if (current) {
-    target.append(elem("strong", selected + " · " + names(current)));
+    target.append(elem("strong", typed ? taskName(selected) : selected + " · " + names(current)));
     const type = current.media_type === "video" ? "Video take " : "Photo take ";
     const counter = (practice ? "Practice " + type.toLowerCase() : type) +
-      (current.collected + 1) + " of " + current.required + " at this angle. ";
-    const instruction = current.media_type === "video"
+      (current.collected + 1) + " of " + current.required + (typed ? ". " : " at this angle. ");
+    const instruction = typed ? current.prompt || "Capture the complete assigned prompt." : current.media_type === "video"
       ? "Start neutral, perform one complete sign, then return to neutral."
       : views[current.view][1] + " Keep your sign natural.";
     target.append(elem("p", counter + instruction));
   } else {
-    target.append(elem("strong", selected + " · Capture targets met"), elem("p", "You can choose another letter or open the review queue."));
+    target.append(elem("strong", taskName(selected) + " · Capture targets met"), elem("p", `Choose another ${typed ? "task" : "letter"} or check your progress.`));
   }
   $("angle-checklist").replaceChildren(...tasks.map((task) => {
     const item = elem("li");
@@ -399,26 +684,29 @@ function render(activeLetter = selectedLetter()) {
     item.toggleAttribute("data-done", done(task));
     const saved = Math.min(task.collected, task.required);
     const count = practice ? saved + " of " + task.required : saved + "/" + task.required;
-    item.append(elem("span", names(task)), elem("span", count + " saved · " + task.approved + " approved"));
+    item.append(elem("span", typed ? (task.media_type === "video" ? "Videos" : "Photos") : names(task)),
+      elem("span", count + " saved · " + task.approved + " approved"));
     return item;
   }));
   const complete = letters.filter((letter) => alphabet[letter].every(done)).length;
   const totals = (kind) => Object.values(alphabet).flat().filter((task) => task.media_type === kind)
     .reduce(([count, required], task) => [count + Math.min(task.collected, task.required), required + task.required], [0, 0]);
   const photo = totals("image"), video = totals("video");
-  $("signer-progress").textContent = selectedSigner() + ": " + complete + "/" + letters.length + " letters · " +
+  $("signer-progress").textContent = selectedSigner() + ": " + complete + "/" + letters.length + (typed ? " tasks · " : " letters · ") +
     photo[0] + "/" + photo[1] + " photos · " + video[0] + "/" + video[1] + " videos";
   $("capture-progress").max = photo[1] + video[1];
   $("capture-progress").value = photo[0] + video[0];
   $("batch-totals").textContent = state.total_saved + " in sheet · " + state.flags + " flagged or rejected";
+  $("alphabet-progress-head").hidden = typed;
+  $("task-progress-head").hidden = !typed;
   $("matrix").replaceChildren(...letters.map((letter) => {
     const row = elem("tr");
     row.toggleAttribute("data-current", letter === selected);
     const th = elem("th");
     th.scope = "row";
-    const button = elem("button", letter);
+    const button = elem("button", taskName(letter));
     button.type = "button";
-    button.setAttribute("aria-label", "Open capture for letter " + letter);
+    button.setAttribute("aria-label", "Open capture for " + (typed ? taskName(letter) : "letter " + letter));
     button.disabled = Boolean(take || draft || busy);
     button.addEventListener("click", () => {
       if (!take && !draft && !busy) {
@@ -429,26 +717,30 @@ function render(activeLetter = selectedLetter()) {
     th.append(button);
     row.append(th);
     const tasks = alphabet[letter];
-    tasks.forEach((task) => {
-      const cell = elem("td", Math.min(task.collected, task.required) + "/" + task.required);
-      cell.className = done(task) ? "done" : "missing";
+    const cells = typed ? [tasks.find(task => task.media_type === "image"), tasks.find(task => task.media_type === "video")] : tasks;
+    cells.forEach((task) => {
+      const cell = elem("td", task ? Math.min(task.collected, task.required) + "/" + task.required : "—");
+      if (task) cell.className = done(task) ? "done" : "missing";
       row.append(cell);
     });
-    if (tasks.length === 6) row.append(elem("td", "Not required"));
+    if (!typed && tasks.length === 6) row.append(elem("td", "Not required"));
     return row;
   }));
   buttons();
+  renderPilotAction();
 }
 
 function report(error, where = "page-status") {
   $(where).textContent = error.message || "Something went wrong. Try again.";
 }
 
-async function openBatch() {
+async function openBatch(requested) {
   if (take || draft || busy || starting || reviewSaving) return;
-  const next = access.batch || $("batch-id").value.trim();
-  if (!coded.test(next)) return report(new Error("Enter a coded batch ID, such as batch01."));
+  const allowed = access.batches || (access.batch ? [access.batch] : []);
+  const next = requested || (access.role === "coordinator" ? $("batch-id").value.trim() : allowed.includes(batch) ? batch : allowed[0]);
+  if (typeof next !== "string" || !coded.test(next)) return report(new Error("Enter a coded batch ID, such as batch01."));
   const previous = batch;
+  const previousWorkspace = workspace;
   try {
     batch = next;
     const nextState = await request("state");
@@ -458,11 +750,7 @@ async function openBatch() {
     $("review-list").replaceChildren();
     $("review-more").hidden = true;
     $("review-status").textContent = "";
-    $("signoff").reset();
     $("signoff-status").textContent = "";
-    delete $("signoff-status").dataset.error;
-    delete $("signoff-status").dataset.reason;
-    $("signoff-reviewers").replaceChildren();
     $("invite-result").hidden = true;
     $("invite-link").value = "";
     $("invite-status").textContent = "";
@@ -474,7 +762,12 @@ async function openBatch() {
     $("consent").value = "";
     $("hand").value = "";
     state = nextState;
-    workspace = "";
+    batchFormSource = "";
+    workspace = previousWorkspace === "statistics" ? "statistics" : "";
+    $("batch-id").value = batch;
+    updateBatchChoices(nextState.available_batches || allowed, true);
+    $("participant-batch").value = batch;
+    if (access.role !== "coordinator") access.batches = availableBatches;
     const url = new URL(location.href);
     url.searchParams.set("batch", batch);
     history.replaceState(null, "", url);
@@ -483,8 +776,9 @@ async function openBatch() {
     if (access.role === "coordinator" && state.config) refreshActiveInvitations();
     if (workspace === "review") {
       $("review-filter").value = "pending";
+      $("review-stage").value = "all";
       await loadReview();
-    }
+    } else if (workspace === "statistics") await loadStatistics();
   } catch (error) {
     batch = previous;
     report(error);
@@ -495,6 +789,10 @@ $("batch-id").value = batch;
 $("batch-form").addEventListener("submit", (event) => {
   event.preventDefault();
   openBatch();
+});
+$("participant-batch-form").addEventListener("submit", event => {
+  event.preventDefault();
+  openBatch($("participant-batch").value);
 });
 $("setup-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -556,14 +854,49 @@ $("progress-signer").addEventListener("change", event => {
 });
 $("letter").addEventListener("change", () => render());
 
+function updatePreviewAspect() {
+  const media = draft ? $(draft.media_type === "video" ? "video-review" : "photo-review") : stream ? cam : null;
+  const width = media?.videoWidth || media?.naturalWidth;
+  const height = media?.videoHeight || media?.naturalHeight;
+  $("capture-view").style.aspectRatio = width && height ? `${width} / ${height}` : "";
+}
+
+cam.addEventListener("loadedmetadata", updatePreviewAspect);
+cam.addEventListener("resize", updatePreviewAspect);
+$("photo-review").addEventListener("load", updatePreviewAspect);
+$("video-review").addEventListener("loadedmetadata", updatePreviewAspect);
+
+$("show-landmarks").addEventListener("change", async event => {
+  const control = event.currentTarget;
+  const status = $("landmark-status");
+  if (!control.checked || landmarkPreview) {
+    landmarkPreview?.sync();
+    return;
+  }
+  status.textContent = "Loading tracking…";
+  try {
+    const {LandmarkPreview} = await import("/landmark-preview.mjs");
+    landmarkPreview ||= new LandmarkPreview(cam, $("landmark-overlay"), control, status, $("hand"));
+    landmarkPreview.sync();
+  } catch {
+    control.checked = false;
+    status.textContent = "Tracking unavailable. You can still capture.";
+  }
+});
+
+document.addEventListener("visibilitychange", () => landmarkPreview?.sync());
+
 $("start-camera").addEventListener("click", async () => {
   if (stream || starting) return;
   starting = true;
   $("camera-state").textContent = "Requesting camera…";
   buttons();
   try {
+    const phone = matchMedia("(max-width: 720px), (pointer: coarse)").matches;
+    const portrait = phone && matchMedia("(orientation: portrait)").matches;
     stream = await navigator.mediaDevices.getUserMedia({
-      video: {width: {ideal: 1920}, height: {ideal: 1080}, frameRate: {ideal: 30}, facingMode: $("camera-facing").value},
+      video: {width: {ideal: portrait ? 1080 : 1920}, height: {ideal: portrait ? 1440 : 1080},
+        ...(phone ? {resizeMode: {ideal: "none"}} : {}), frameRate: {ideal: 30}, facingMode: $("camera-facing").value},
       audio: false,
     });
     const active = stream;
@@ -616,7 +949,7 @@ function captureMetadata(task) {
   const hand = $("hand");
   if (!details || !hand.reportValidity()) return null;
   return {...details, signing_hand: hand.value, sample_id: crypto.randomUUID(),
-    label: selectedLetter(), view: task.view, phase: state.phase};
+    label: selectedLetter(), view: task.view, phase: capturePhase()};
 }
 
 function showDraft(blob, meta, type) {
@@ -624,7 +957,7 @@ function showDraft(blob, meta, type) {
   $(type === "image" ? "photo-review" : "video-review").src = draft.url;
   $("capture-notes").value = "";
   $("capture-status").textContent = "Review this " + (type === "image" ? "photo" : "video") + " for " +
-    meta.label + " at " + views[meta.view][0] + ". It has not been saved.";
+    taskName(meta.label) + " at " + views[meta.view][0] + ". It has not been saved.";
   buttons();
 }
 
@@ -694,10 +1027,10 @@ function video(meta) {
     active.clock = setInterval(() => {
       $("clock").textContent = Math.floor((performance.now() - active.started) / 1000) + " / " + state.max_seconds + " sec";
     }, 250);
-    $("capture-status").textContent = "Recording one sign. Start and finish in neutral.";
+    $("capture-status").textContent = isTaskBatch() ? "Recording. Complete the assigned prompt before stopping." : "Recording one sign. Start and finish in neutral.";
     buttons();
   } catch {
-    report(new Error("This browser could not start recording. Try the local page in Chrome."), "capture-status");
+    report(new Error("This browser could not start recording. Use your device’s camera or choose a saved clip."), "capture-status");
   }
 }
 
@@ -728,7 +1061,7 @@ $("capture-file").addEventListener("change", () => {
   const item = $("capture-file").files[0];
   const pending = chooser;
   chooser = null;
-  if (!item || !pending || draft || take || pending.meta.phase !== state.phase ||
+  if (!item || !pending || draft || take || pending.meta.phase !== capturePhase() ||
       pending.meta.label !== selectedLetter() || pending.meta.signer_id !== selectedSigner() ||
       pending.meta.view !== currentTask()?.view || pending.type !== currentTask()?.media_type) return;
   const mime = item.type || ({jpg: "image/jpeg", jpeg: "image/jpeg", mp4: "video/mp4", mov: "video/quicktime", webm: "video/webm"})[item.name.split(".").at(-1).toLowerCase()];
@@ -772,7 +1105,8 @@ async function saveDraft(confirmed) {
       : Object.keys(alphabet).find((label) => label > meta.label && alphabet[label].some((task) => !done(task)))
         || Object.keys(alphabet).find((label) => alphabet[label].some((task) => !done(task))) || meta.label;
     $("capture-status").textContent = confirmed
-      ? "Saved ✓ " + result.take.label + " · " + names(result.take) + " · " + result.take.take + ". Relax your hands, then make the next sign again."
+      ? "Saved ✓ " + (result.take.task_title || result.take.label) + " · " + names(result.take) + " · " + result.take.take +
+        (isTaskBatch() ? ". Continue to your next take." : ". Relax your hands, then make the next sign again.")
       : "Saved as needs review. This take has not filled the required count.";
     render(remaining);
   } catch (error) {
@@ -790,6 +1124,10 @@ $("discard").addEventListener("click", () => {
 });
 
 function closeReview() {
+  faceExtraction?.abort();
+  faceExtraction = null;
+  faceDraft = null;
+  $("face-form").hidden = true;
   reviewing = null;
   if (reviewURL) URL.revokeObjectURL(reviewURL);
   reviewURL = "";
@@ -799,10 +1137,184 @@ function closeReview() {
   $("review-detail").hidden = true;
   $("review-form").hidden = true;
   $("review-history").hidden = true;
+  $("saved-annotation").hidden = true;
   $("review-action-status").textContent = "";
   delete $("review-action-status").dataset.error;
   document.querySelectorAll("#review-list button[aria-current]").forEach(button => button.removeAttribute("aria-current"));
 }
+
+const reviewMedia = () => $("review-media").querySelector("video, img");
+function faceDuration() {
+  return Number(reviewing?.duration_seconds) || (Number.isFinite(reviewMedia()?.duration) ? reviewMedia().duration : 0);
+}
+
+function addFaceEvent(values = {}) {
+  const item = $("face-event-template").content.firstElementChild.cloneNode(true);
+  const field = name => item.querySelector(`[data-face-field="${name}"]`);
+  for (const [name, value] of Object.entries(values)) if (field(name)) field(name).value = value;
+  const video = reviewing?.media_type === "video";
+  item.querySelector("[data-face-time]").hidden = !video;
+  if (video) {
+    field("start").value = values.start ?? 0;
+    field("end").value = values.end ?? (faceDuration() || "");
+    for (const button of item.querySelectorAll("[data-face-mark]")) button.addEventListener("click", () => {
+      const media = reviewMedia();
+      if (media instanceof HTMLVideoElement && Number.isFinite(media.currentTime)) {
+        field(button.dataset.faceMark).value = Math.round(media.currentTime * 1000) / 1000;
+        faceDraft.dirty = true;
+      }
+    });
+  }
+  item.querySelector("[data-face-remove]").addEventListener("click", () => { item.remove(); faceDraft.dirty = true; });
+  $("face-events").append(item);
+}
+
+function faceStatusChanged() {
+  const show = ["present", "uncertain"].includes($("face-status").value);
+  $("face-event-section").hidden = !show;
+  if (show && !$("face-events").childElementCount && $("face-status").value === "present") addFaceEvent();
+}
+
+function openFaceAnnotation(item) {
+  faceDraft = {dirty: false, tracking: null};
+  $("face-form").hidden = false;
+  $("face-events").replaceChildren();
+  $("face-status").value = item.face_status || "unreviewed";
+  $("auto-face-track").checked = true;
+  $("face-reviewer-field").hidden = access.role !== "coordinator";
+  $("face-reviewer-code").value = item.face_reviewer_id || $("review-form").elements.reviewer_id.value || "";
+  try { for (const event of JSON.parse(item.face_events || "[]")) addFaceEvent(event); } catch { /* Older records have no facial events. */ }
+  faceStatusChanged();
+  $("face-tracking-status").textContent = item.face_tracking_frames ? `${item.face_detected_frames}/${item.face_tracking_frames} sampled frames contain a detected face.` : "No tracking data generated.";
+  $("face-save-status").textContent = item.face_reviewed_at_utc ? `Saved by ${item.face_reviewer_id}.` : "";
+  $("extract-face").disabled = false;
+  $("cancel-face").hidden = true;
+  $("face-save").disabled = false;
+}
+
+$("face-form").addEventListener("input", () => { if (faceDraft) faceDraft.dirty = true; });
+$("face-status").addEventListener("change", () => { faceStatusChanged(); if (faceDraft) faceDraft.dirty = true; });
+$("add-face-event").addEventListener("click", () => {
+  if ($("face-events").childElementCount >= 30) return;
+  addFaceEvent();
+  faceDraft.dirty = true;
+});
+
+async function generateFaceTrack() {
+  if (!reviewing || !faceDraft || faceExtraction) return;
+  const media = reviewMedia();
+  if (!media) return;
+  const draft = faceDraft;
+  const controller = new AbortController();
+  faceExtraction = controller;
+  $("extract-face").disabled = true;
+  $("cancel-face").hidden = false;
+  $("face-save").disabled = true;
+  $("face-tracking-status").textContent = "Loading facial tracking model…";
+  try {
+    const {extractFaceTrack} = await import("/face-extract.mjs");
+    const tracking = await extractFaceTrack(media, Number(reviewing?.duration_seconds), controller.signal, (completed, total) => {
+      if (faceDraft === draft) $("face-tracking-status").textContent = `Extracting face tracking · ${completed}/${total} frames`;
+    });
+    if (faceDraft !== draft) return;
+    draft.tracking = tracking;
+    draft.dirty = true;
+    const detected = tracking.frames.filter(frame => frame.landmarks).length;
+    $("face-tracking-status").textContent = `${detected}/${tracking.frames.length} frames contain a detected face. Ready to save with the annotation.`;
+  } catch (error) {
+    if (faceDraft === draft) $("face-tracking-status").textContent = error.message || "Facial tracking unavailable. You can still add a caption.";
+  } finally {
+    if (faceExtraction === controller) {
+      faceExtraction = null;
+      $("extract-face").disabled = reviewSaving;
+      $("cancel-face").hidden = true;
+      $("face-save").disabled = reviewSaving;
+    }
+  }
+}
+$("extract-face").addEventListener("click", () => { if (!reviewSaving) generateFaceTrack(); });
+$("cancel-face").addEventListener("click", () => faceExtraction?.abort());
+
+async function saveFaceAnnotation() {
+  const status = $("face-status").value;
+  const events = [];
+  const video = reviewing.media_type === "video";
+  const line = text => text.replace(/[\r\n\t]+/g, " ").trim();
+  if (["present", "uncertain"].includes(status)) {
+    for (const row of $("face-events").children) {
+      const value = name => row.querySelector(`[data-face-field="${name}"]`).value;
+      const event = {region: value("region"), gesture: line(value("gesture")), meaning: line(value("meaning"))};
+      if (video) {
+        if (!value("start") || !value("end")) throw new Error("Enter both facial gesture timestamps.");
+        event.start = Number(value("start"));
+        event.end = Number(value("end"));
+      }
+      events.push(event);
+    }
+  }
+  if (status === "present" && !events.length) throw new Error("Add at least one facial gesture.");
+  if (events.some(event => !event.gesture || (video && !(event.start >= 0 && event.end > event.start)))) {
+    throw new Error("Describe each facial gesture and enter a valid video time range.");
+  }
+  const reviewer = access.role === "coordinator" ? $("face-reviewer-code").value.trim() || $("review-form").elements.reviewer_id.value.trim() : access.reviewer_id;
+  if ($("auto-face-track").checked && status !== "unreviewed" && !faceDraft.tracking && !reviewing.face_tracking_frames) {
+    await generateFaceTrack();
+  }
+  const result = await send("face", {sample_id: reviewing.sample_id, reviewer_id: reviewer, face_status: status,
+    face_events: events, ...(faceDraft.tracking ? {tracking: faceDraft.tracking} : {})});
+  state = result.state;
+  Object.assign(reviewing, result.face);
+  faceDraft.dirty = false;
+  faceDraft.tracking = null;
+  $("face-save-status").textContent = "Facial annotation saved to dataset.";
+  if (result.face.face_tracking_frames) $("face-tracking-status").textContent = `${result.face.face_detected_frames}/${result.face.face_tracking_frames} tracked frames saved.`;
+}
+
+function lockFaceInputs(locked) {
+  for (const control of $("face-form").querySelectorAll("input, select, textarea, button:not(#cancel-face)")) control.disabled = locked;
+}
+
+$("face-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!reviewing || !faceDraft || faceExtraction || reviewSaving) return;
+  reviewSaving = true;
+  lockFaceInputs(true);
+  $("face-save-status").textContent = "Saving facial annotation…";
+  try { await saveFaceAnnotation(); } catch (error) { report(error, "face-save-status"); }
+  finally { reviewSaving = false; lockFaceInputs(false); }
+});
+
+function showAnnotation(item) {
+  const form = $("review-form");
+  const typed = Boolean(item.dataset_type && item.dataset_type !== "alphabet");
+  const video = typed && item.media_type === "video";
+  const fieldset = $("annotation-fields");
+  fieldset.hidden = fieldset.disabled = !typed;
+  $("annotation-time").hidden = $("annotation-time").disabled = !video;
+  if (!typed) return;
+  $("translation-title").textContent = item.dataset_type === "sentences" ? "Written translation" : "Translation (optional)";
+  form.elements.annotation_label.value = item.annotation_label || item.task_title || "";
+  form.elements.translation.value = item.translation || "";
+  form.elements.translation_language.value = item.translation_language || "en";
+  if (video) {
+    const duration = Number(item.duration_seconds);
+    form.elements.start_seconds.max = form.elements.end_seconds.max = duration;
+    form.elements.start_seconds.value = item.start_seconds || "0";
+    form.elements.end_seconds.value = item.end_seconds || item.duration_seconds;
+    $("annotation-duration").textContent = `Clip duration ${duration.toFixed(3).replace(/\.?0+$/, "")} seconds. Pause the video to mark each boundary.`;
+  }
+  const saved = [["Label", item.annotation_label], ["Translation", item.translation], ["Language", item.translation_language],
+    ["Time range", item.end_seconds ? `${item.start_seconds}–${item.end_seconds} seconds` : ""]].filter(([, value]) => value);
+  $("saved-annotation").hidden = !saved.length;
+  $("saved-annotation-details").replaceChildren(...saved.flatMap(([label, value]) => [elem("dt", label), elem("dd", value)]));
+}
+
+document.querySelectorAll("[data-mark-time]").forEach(button => button.addEventListener("click", () => {
+  const video = $("review-media").querySelector("video");
+  if (!video || video.readyState < 1 || !reviewing) return;
+  const time = Math.min(video.currentTime, Number(reviewing.duration_seconds));
+  $("review-form").elements[button.dataset.markTime].value = String(Math.round(time * 1000) / 1000);
+}));
 
 async function chooseReview(item) {
   if (reviewSaving) return;
@@ -814,13 +1326,14 @@ async function chooseReview(item) {
   document.querySelectorAll("#review-list button[data-sample]").forEach(button => {
     if (button.dataset.sample === item.sample_id) button.setAttribute("aria-current", "true");
   });
-  $("review-name").textContent = ["Letter " + item.label, item.media_type === "image" ? "Photo · " + names(item) : names(item),
+  $("review-name").textContent = [item.task_title || "Letter " + item.label, item.media_type === "image" ? "Photo · " + names(item) : names(item),
     item.signer_id, item.take].join(" · ");
   $("review-current-status").textContent = reviewLabels[item.review_status] || item.review_status;
   $("review-current-status").dataset.status = item.review_status;
-  const hand = {L: "Left", R: "Right", BOTH: "Both"}[item.signing_hand];
-  const details = ["Signing hand: " + hand, "Motion required: " + (item.requires_motion === "true" ? "Yes" : "No"),
-    "Mirrored: " + (item.mirrored === "true" ? "Yes" : "No")];
+  const hand = {L: "Left", R: "Right", BOTH: "Both", NONE: "None"}[item.signing_hand];
+  const details = ["Signing hand: " + hand, "Mirrored: " + (item.mirrored === "true" ? "Yes" : "No")];
+  if (item.requires_motion) details.push("Motion required: " + (item.requires_motion === "true" ? "Yes" : "No"));
+  if (item.task_prompt) details.push("Recording prompt: " + item.task_prompt);
   if (item.variant_id) details.push("Variant: " + item.variant_id);
   if (item.notes) details.push("Capture note: " + item.notes);
   $("review-context").textContent = details.join(" · ");
@@ -853,9 +1366,10 @@ async function chooseReview(item) {
       media.playsInline = true;
       media.preload = "metadata";
     }
-    else media.alt = "Capture for letter " + item.label;
+    else media.alt = "Capture for " + (item.task_title || "letter " + item.label);
     $("review-media").replaceChildren(media);
-    const readOnly = access.role === "reviewer" && !["pending", "needs_review"].includes(item.review_status);
+    const readOnly = (item.collection_stage === "pilot" && state.signer_phases?.[item.signer_id] === "full") ||
+      (access.role === "reviewer" && !["pending", "needs_review"].includes(item.review_status));
     const form = $("review-form");
     $("review-form").hidden = readOnly;
     const previousDecision = access.role === "reviewer" || item.review_status === "pending" ? "" : item.review_status;
@@ -864,6 +1378,8 @@ async function chooseReview(item) {
     if (access.role === "coordinator" && !form.elements.reviewer_id.value) {
       form.elements.reviewer_id.value = state.config.motion_reviewer_id || "";
     }
+    showAnnotation(item);
+    openFaceAnnotation(item);
     updateReviewDecision();
   } catch (error) {
     if (reviewing === item) $("review-media").replaceChildren(elem("p", error.message || "Could not open this capture."));
@@ -875,6 +1391,7 @@ async function loadReview(append = false) {
   const version = ++reviewRequest;
   const batchAtRequest = batch;
   const filter = $("review-filter").value;
+  const stage = $("review-stage").value;
   $("review-queue-title").textContent = filter === "needs_review" ? "Takes needing review" : reviewLabels[filter] + " takes";
   document.querySelectorAll("[data-review-filter]").forEach(button =>
     button.setAttribute("aria-pressed", String(button.dataset.reviewFilter === filter)));
@@ -887,8 +1404,8 @@ async function loadReview(append = false) {
   }
   const offset = reviewOffset;
   try {
-    const result = await request("review", {}, {status: filter, phase: state.phase, offset});
-    if (version !== reviewRequest || batch !== batchAtRequest || $("review-filter").value !== filter || access.role === "locked") return;
+    const result = await request("review", {}, {status: filter, phase: stage, offset});
+    if (version !== reviewRequest || batch !== batchAtRequest || $("review-filter").value !== filter || $("review-stage").value !== stage || access.role === "locked") return;
     result.items.forEach((item) => {
       const row = elem("li");
       const button = elem("button");
@@ -899,8 +1416,9 @@ async function loadReview(append = false) {
       letter.className = "review-card-letter";
       const copy = elem("span");
       copy.className = "review-card-copy";
-      copy.append(elem("strong", item.media_type === "image" ? "Photo · " + names(item) : names(item)),
-        elem("small", item.signer_id + " · " + item.take));
+      copy.append(elem("strong", item.task_title || (item.media_type === "image" ? "Photo · " + names(item) : names(item))),
+        elem("small", [item.task_title ? (item.media_type === "image" ? "Photo" : "Video") : "", item.signer_id, item.take,
+          item.collection_stage === "full" ? "Main" : "Practice"].filter(Boolean).join(" · ")));
       const arrow = elem("span", "›");
       arrow.className = "review-card-arrow";
       arrow.setAttribute("aria-hidden", "true");
@@ -919,6 +1437,7 @@ $("review-filters").addEventListener("submit", (event) => {
   event.preventDefault();
   loadReview();
 });
+$("review-stage").addEventListener("change", () => loadReview());
 document.querySelectorAll("[data-review-filter]").forEach(button => button.addEventListener("click", () => {
   if (reviewSaving) return;
   $("review-filter").value = button.dataset.reviewFilter;
@@ -950,8 +1469,10 @@ $("review-form").addEventListener("submit", async (event) => {
   const submit = $("review-submit");
   const status = $("review-action-status");
   if (!reviewing || form.hidden || reviewSaving) return;
+  if (faceExtraction) return report(new Error("Finish or cancel facial tracking before saving this decision."), "review-action-status");
   const decision = formData(form);
   decision.review_notes = decision.review_notes.replace(/\r?\n/g, " ").trim();
+  if (decision.translation !== undefined) decision.translation = decision.translation.replace(/[\r\n\t]+/g, " ").trim();
   let message = "";
   if (access.role === "coordinator" && !coded.test(decision.reviewer_id.trim())) message = "Enter your reviewer code, such as REV01.";
   else if (!["approved", "rejected", "needs_review"].includes(decision.review_status)) message = "Choose Approve, Reject or Needs review.";
@@ -964,12 +1485,15 @@ $("review-form").addEventListener("submit", async (event) => {
   }
   if (decision.reviewer_id) decision.reviewer_id = decision.reviewer_id.trim();
   reviewSaving = true;
+  lockFaceInputs(true);
   submit.disabled = true;
   $("decision-options").disabled = true;
+  $("annotation-fields").disabled = true;
   form.elements.review_notes.disabled = true;
   status.textContent = "Saving your decision…";
   delete status.dataset.error;
   try {
+    if (faceDraft?.dirty) await saveFaceAnnotation();
     state = await send("review", {...decision, sample_id: reviewing.sample_id});
     render();
     reviewSaving = false;
@@ -981,54 +1505,12 @@ $("review-form").addEventListener("submit", async (event) => {
     status.dataset.error = "true";
   } finally {
     reviewSaving = false;
+    lockFaceInputs(false);
     submit.disabled = false;
     $("decision-options").disabled = false;
+    $("annotation-fields").disabled = $("annotation-fields").hidden;
     form.elements.review_notes.disabled = false;
   }
-});
-$("signoff").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const submit = form.querySelector("button");
-  const status = $("signoff-status");
-  if (submit.disabled) return;
-  const data = formData(form);
-  const waiting = Object.entries(state.team_progress || {}).filter(([, result]) => result.approved < result.required);
-  if (waiting.length) {
-    status.textContent = "Full collection is still locked. Complete the remaining approvals listed above.";
-    status.dataset.error = "true";
-    status.dataset.reason = "pilot";
-    return;
-  }
-  delete status.dataset.reason;
-  data.reviewer_id = data.reviewer_id.trim();
-  data.ml_lead = data.ml_lead.trim();
-  data.confirmed = data.confirmed === "on";
-  if (!coded.test(data.reviewer_id) || !coded.test(data.ml_lead)) {
-    status.textContent = "Enter a valid reviewer code and ML lead code, such as REV01 and ML01.";
-    status.dataset.error = "true";
-    form.elements[!coded.test(data.reviewer_id) ? "reviewer_id" : "ml_lead"].focus();
-    return;
-  }
-  if (!data.confirmed) {
-    status.textContent = "Tick the confirmation box after both quality checks have passed.";
-    status.dataset.error = "true";
-    form.elements.confirmed.focus();
-    return;
-  }
-  submit.disabled = true;
-  status.textContent = "Checking all pilot approvals…";
-  delete status.dataset.error;
-  try {
-    state = await send("sign-off", data);
-    render("");
-    $("page-status").textContent = "Pilot approved. Full A–Z collection is open for all assigned signers.";
-    window.scrollTo(0, 0);
-    status.textContent = "";
-  } catch (error) {
-    report(error, "signoff-status");
-    status.dataset.error = "true";
-  } finally { submit.disabled = false; }
 });
 window.addEventListener("pagehide", () => {
   if (take) take.discarded = true;
@@ -1044,6 +1526,7 @@ function showAccess() {
   $("local-nav").hidden = access.shared || locked;
   $("sign-out").hidden = locked || !access.shared;
   $("batch-form").hidden = access.role !== "coordinator";
+  $("participant-batch-form").hidden = locked || access.role === "coordinator";
   $("rail-account").hidden = locked;
   $("account-name").textContent = access.reviewer_id || access.signer_id || "InCon team";
   $("account-role").textContent = {reviewer: "Reviewer", signer: "Signer", coordinator: "Coordinator"}[access.role] || "";
@@ -1101,7 +1584,6 @@ async function manageInvite(action) {
 
 function showActiveInvitations(id, active) {
   $(id).textContent = active.length ? "Active links: " + active.join(", ") + "." : "No active links yet.";
-  if (id === "active-reviewers") $("signoff-reviewers").replaceChildren(...active.map(code => new Option(code, code)));
 }
 
 async function refreshActiveInvitations() {
@@ -1179,12 +1661,18 @@ async function synchronise() {
   try {
     const latest = await request("state", {}, {since: previous.revision});
     if (batch !== batchId || state !== previous || take || draft || busy) return;
+    let assignmentsChanged = false;
+    if (latest.available_batches) {
+      assignmentsChanged = updateBatchChoices(latest.available_batches);
+      if (access.role !== "coordinator") access.batches = availableBatches;
+    }
     if (!latest.unchanged) {
       state = latest;
       render();
       if (workspace === "review" && !reviewing) loadReview();
     }
     $("sync-state").textContent = "Up to date";
+    if (workspace === "statistics" && (assignmentsChanged || !latest.unchanged || Date.now() >= statisticsRefreshAt)) await loadStatistics(!assignmentsChanged);
   } catch (error) {
     if (batch !== batchId || state !== previous || take || draft || busy) return;
     if (error.status === 401) {

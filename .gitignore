@@ -15,3 +15,4 @@ data/processed/
 __pycache__/
 .DS_Store
 .build/
+camera_recognition/webcam/landmark-assets/
