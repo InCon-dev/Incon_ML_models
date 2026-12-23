@@ -111,41 +111,40 @@
         <div class="overview-stats statistics-metrics" id="statistics-metrics" aria-label="Dataset totals"></div>
         <div class="statistics-grid">
           <section class="panel" aria-labelledby="review-breakdown-title">
-            <div class="panel-heading"><h2 id="review-breakdown-title">Review breakdown</h2></div>
+            <div class="panel-heading"><div><p class="eyebrow">Quality</p><h2 id="review-breakdown-title">Review breakdown</h2></div></div>
             <ul id="statistics-review-breakdown" class="statistics-bars"></ul>
           </section>
           <section class="panel" aria-labelledby="media-breakdown-title">
-            <div class="panel-heading"><h2 id="media-breakdown-title">Capture breakdown</h2></div>
+            <div class="panel-heading"><div><p class="eyebrow">Distribution</p><h2 id="media-breakdown-title">Capture breakdown</h2></div></div>
             <ul id="statistics-media-breakdown" class="statistics-bars"></ul>
           </section>
         </div>
         <section class="panel training-panel" aria-labelledby="training-title">
-          <div class="panel-heading"><div><h2 id="training-title">Training dataset readiness</h2><p>Unique approved main-collection takes with a permission record reference.</p></div><span class="tag">Data preparation</span></div>
+          <div class="panel-heading"><div><p class="eyebrow">ML pipeline</p><h2 id="training-title">Training dataset readiness</h2><p>Unique approved main-collection takes with a permission record reference.</p></div><span class="tag">Data preparation</span></div>
           <div class="statistics-metrics training-metrics" id="statistics-training"></div>
           <div class="training-note"><p id="statistics-dedup"></p><p>Model training runs and validation metrics are currently unavailable in the collector.</p></div>
         </section>
         <section class="panel" aria-labelledby="facial-statistics-title">
-          <div class="panel-heading"><div><h2 id="facial-statistics-title">Facial gesture coverage</h2><p>Facial annotations and numerical tracking for approved takes.</p></div></div>
+          <div class="panel-heading"><div><p class="eyebrow">Nonmanual markers</p><h2 id="facial-statistics-title">Facial gesture coverage</h2><p>Facial annotations and numerical tracking for approved takes.</p></div></div>
           <div class="statistics-metrics" id="statistics-facial"></div>
         </section>
         <section class="panel" aria-labelledby="coverage-title">
-          <div class="panel-heading"><div><h2 id="coverage-title">Label coverage</h2><p>Approved captures and unique main-collection candidates by confirmed label. Assigned labels awaiting approval have zero approved takes.</p></div></div>
+          <div class="panel-heading"><div><p class="eyebrow">Inventory</p><h2 id="coverage-title">Label coverage</h2><p>Approved captures and unique main-collection candidates by confirmed label. Assigned labels awaiting approval have zero approved takes.</p></div></div>
           <div class="table-wrap" role="region" aria-label="Dataset label coverage" tabindex="0">
             <table><thead><tr><th>Label</th><th>Dataset type</th><th>Approved photos</th><th>Approved videos</th><th>Candidate photos</th><th>Candidate videos</th></tr></thead><tbody id="statistics-labels"></tbody></table>
           </div>
           <p id="statistics-labels-empty" class="statistics-empty" hidden>No labels are available in this selection.</p>
         </section>
         <section class="panel" aria-labelledby="statistics-batches-title">
-          <div class="panel-heading"><div><h2 id="statistics-batches-title">Batch contribution</h2><p>Select a batch to view its individual statistics.</p></div></div>
+          <div class="panel-heading"><div><p class="eyebrow">Batches</p><h2 id="statistics-batches-title">Batch contribution</h2><p>Select a batch to view its individual statistics.</p></div></div>
           <div class="table-wrap" role="region" aria-label="Dataset totals by batch" tabindex="0">
             <table><thead><tr><th>Batch</th><th>Dataset type</th><th>Saved</th><th>Approved</th><th>Main approved</th></tr></thead><tbody id="statistics-batches"></tbody></table>
           </div>
         </section>
       </div>
     </section>
-    <section class="panel setup-panel" data-workspace-page="batches" hidden>
-      <h2>Create a new collection batch</h2>
-      <p>Assign signers from this batch. Their existing personal links also open the new batch.</p>
+    <section class="panel setup-panel batches-panel" data-workspace-page="batches" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">Batch management</p><h2>Create a new collection batch</h2><p>Assign signers from this batch. Their existing personal links also open the new batch.</p></div></div>
       <form class="setup-form" id="new-batch-form">
         <label>New batch ID <input name="batch_id" maxlength="32" placeholder="e.g. batch02" required></label>
         <label>Assigned signer codes <input name="signer_ids" maxlength="680" required><small>Use one or more signers from the current batch.</small></label>
@@ -191,9 +190,8 @@
       </section>
     </div>
     <div data-workspace-page="plan" hidden>
-    <section class="panel setup-panel" id="plan-panel" hidden>
-      <h2 id="plan-title">Waiting for the NSL reviewer</h2>
-      <p id="plan-message"></p>
+    <section class="panel setup-panel plan-panel" id="plan-panel" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">Plan confirmation</p><h2 id="plan-title">Waiting for the NSL reviewer</h2><p id="plan-message"></p></div></div>
       <div class="full-targets" id="plan-targets">
         <h4>Full A–Z targets per signer</h4>
         <p data-target-photos></p>
@@ -217,7 +215,7 @@
       <p id="pilot-unlock-status" role="status"></p>
     </section>
     <div data-workspace-page="capture" hidden>
-    <div class="collection-banner"><span id="participant-banner"></span><span class="tag" id="sync-state"></span></div>
+    <div class="collection-banner"><span id="participant-banner"></span><span class="tag sync-pill" id="sync-state"></span></div>
     <ol class="flow-steps" aria-label="Collection steps">
       <li id="step-ready"><span>1</span>Get ready</li>
       <li id="step-capture"><span>2</span>Make your sign</li>
@@ -225,25 +223,30 @@
     </ol>
     <details class="practice-notice" id="practice-notice" hidden>
       <summary>Practice round targets</summary>
-      <p id="practice-instructions"></p>
-      <p id="practice-full-targets"></p>
+      <div class="practice-notice-body">
+        <p id="practice-instructions"></p>
+        <p id="practice-full-targets"></p>
+      </div>
     </details>
     <section class="panel session-panel" id="session-panel" aria-labelledby="signer-title">
-      <div class="panel-heading"><div><h2 id="signer-title">Session details</h2></div></div>
+      <div class="panel-heading"><div><p class="eyebrow">Step 1 · Setup</p><h2 id="signer-title">Session details</h2><p>Confirm your details before opening the camera studio.</p></div></div>
       <div class="session-layout">
         <form id="session-form" class="session-form">
           <fieldset id="capture-fields">
             <label>Your signer code <select id="signer"><option>S001</option><option>S002</option></select><small>Your link assigns this for you.</small></label>
             <label>Session code <input id="session" value="session01" maxlength="32" required><small>Use a new session code for a new recording day.</small></label>
-            <label>Permission code <input id="consent" maxlength="32" placeholder="e.g. CONSENT-S001" required><small>Use the coordinator’s permission record code for video, photos and derived facial movement data.</small></label>
+            <label class="session-consent-field">Permission code <input id="consent" maxlength="32" placeholder="e.g. CONSENT-S001" required><small>Use the coordinator’s permission record code for video, photos and derived facial movement data.</small></label>
             <details class="optional-fields"><summary>Other capture details (optional)</summary>
-              <label>Variant code <input id="variant" maxlength="32"></label>
-              <label class="choice"><input id="mirrored" type="checkbox"> The camera source flips left and right</label>
+              <div class="optional-fields-grid">
+                <label>Variant code <input id="variant" maxlength="32" placeholder="Optional variant tag"></label>
+                <label class="choice"><input id="mirrored" type="checkbox"> The camera source flips left and right</label>
+              </div>
             </details>
           </fieldset>
-          <button type="submit" id="ready">Continue to capture <span aria-hidden="true">→</span></button>
+          <button type="submit" id="ready" class="ready-cta">Continue to capture <span aria-hidden="true">→</span></button>
         </form>
         <aside class="ready-guide">
+          <p class="eyebrow">Studio checklist</p>
           <h3>A good place to record</h3>
           <ul class="plain-checks"><li>Use bright, even light and a plain background.</li><li>Keep your face, upper body and all fingertips visible.</li><li>Wear clothing that makes your hands easy to see.</li><li>Ask a helper to move the camera between angles.</li></ul>
           <p id="session-reference-tip">Use your team’s NSL alphabet reference for the handshape and movement.</p>
@@ -251,22 +254,32 @@
       </div>
     </section>
     <div id="capture-work" hidden>
-      <div class="capture-toolbar"><p id="signer-progress"></p><button id="edit-session" type="button" class="text-button">Edit session</button></div>
-      <progress id="capture-progress" max="1" value="0" aria-label="Your collection progress"></progress>
+      <div class="capture-status-card">
+        <div class="capture-toolbar">
+          <div class="capture-toolbar-meta">
+            <p id="signer-progress"></p>
+            <span id="capture-percent" class="progress-percent" aria-hidden="true">0%</span>
+          </div>
+          <button id="edit-session" type="button" class="secondary edit-session-btn">Edit session</button>
+        </div>
+        <progress id="capture-progress" max="1" value="0" aria-label="Your collection progress"></progress>
+      </div>
       <div class="workspace collection-work">
       <section class="panel camera" aria-labelledby="camera-title">
-        <div class="panel-heading"><h2 id="camera-title">Your next take</h2><span id="camera-state" class="tag" role="status">Camera off</span></div>
+        <div class="panel-heading camera-header"><div><p class="eyebrow">Capture studio</p><h2 id="camera-title">Your next take</h2></div><span id="camera-state" class="tag camera-state-pill" role="status">Camera off</span></div>
         <div class="task-hero"><span id="letter-mark" class="letter-mark" aria-hidden="true">A</span><div id="target" class="target" aria-live="polite" aria-atomic="true"></div></div>
-        <label class="take-hand" for="hand">Which hand(s) will you use?
-          <select id="hand" aria-describedby="hand-help" required>
-            <option value="">Choose hand(s)</option>
-            <option value="L">Left</option>
-            <option value="R">Right</option>
-            <option value="BOTH">Both hands</option>
-            <option value="NONE" hidden>No signing hand</option>
-          </select>
-        </label>
-        <small id="hand-help">This is saved with each take. Change it whenever you switch hands.</small>
+        <div class="take-hand-bar">
+          <label class="take-hand" for="hand">Which hand(s) will you use?
+            <select id="hand" aria-describedby="hand-help" required>
+              <option value="">Choose hand(s)</option>
+              <option value="L">Left</option>
+              <option value="R">Right</option>
+              <option value="BOTH">Both hands</option>
+              <option value="NONE" hidden>No signing hand</option>
+            </select>
+          </label>
+          <small id="hand-help">This is saved with each take. Change it whenever you switch hands.</small>
+        </div>
         <div class="view" id="capture-view">
           <video id="camera" autoplay muted playsinline hidden aria-label="Unmirrored live webcam"></video>
           <canvas id="landmark-overlay" aria-hidden="true" hidden></canvas>
@@ -287,9 +300,12 @@
           <span id="clock" hidden></span>
         </div>
         <div id="capture-review" hidden>
-          <h3>Is this a good take?</h3>
+          <div class="capture-review-head">
+            <p class="eyebrow">Quality check</p>
+            <h3>Is this a good take?</h3>
+          </div>
           <ul class="quality-checks"><li id="quality-prompt">Correct sign and camera position</li><li>Clear fingers, hands and face</li><li id="quality-video">For video: the whole sign, from neutral to neutral</li></ul>
-          <div class="controls">
+          <div class="controls capture-review-actions">
             <button type="button" id="confirm">Use this photo <span aria-hidden="true">✓</span></button>
             <button type="button" class="secondary" id="discard">Retake</button>
           </div>
@@ -300,26 +316,33 @@
         <small class="phone-framing-tip">Turn your phone sideways or move it back until your face and both hands fit. Let your facial movements occur naturally.</small>
       </section>
       <aside class="panel angle-panel" aria-labelledby="angle-title">
-        <p class="eyebrow">Camera position</p><h2 id="angle-title">Front · 0°</h2>
-        <svg id="angle-map" class="angle-map" viewBox="0 0 300 180" role="img" aria-labelledby="angle-map-title">
-          <title id="angle-map-title">Camera positions viewed from above. The signer faces the top of the diagram.</title>
-          <path class="orbit" d="M25 108 A125 90 0 0 1 275 108"/>
-          <g data-angle="FRONT" transform="translate(150 18)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
-          <g data-angle="LEFT45" transform="translate(66 43)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
-          <g data-angle="RIGHT45" transform="translate(234 43)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
-          <g data-angle="LEFT90" transform="translate(25 108)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
-          <g data-angle="RIGHT90" transform="translate(275 108)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
-          <path class="facing-arrow" d="M150 91v-27m-6 7 6-7 6 7"/>
-          <circle class="signer-head" cx="150" cy="114" r="15"/><path class="signer-body" d="M120 144q30-26 60 0"/>
-          <text x="150" y="167" text-anchor="middle">YOU</text>
-          <text x="57" y="137" text-anchor="middle">Your left</text><text x="246" y="137" text-anchor="middle">Your right</text>
-          <g data-angle="ELEVATED" transform="translate(150 114)"><circle r="23"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
-        </svg>
+        <div class="angle-panel-head">
+          <p class="eyebrow">Camera position</p>
+          <h2 id="angle-title">Front · 0°</h2>
+        </div>
+        <div class="angle-map-frame">
+          <svg id="angle-map" class="angle-map" viewBox="0 0 300 180" role="img" aria-labelledby="angle-map-title">
+            <title id="angle-map-title">Camera positions viewed from above. The signer faces the top of the diagram.</title>
+            <path class="orbit" d="M25 108 A125 90 0 0 1 275 108"/>
+            <g data-angle="FRONT" transform="translate(150 18)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+            <g data-angle="LEFT45" transform="translate(66 43)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+            <g data-angle="RIGHT45" transform="translate(234 43)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+            <g data-angle="LEFT90" transform="translate(25 108)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+            <g data-angle="RIGHT90" transform="translate(275 108)"><circle r="13"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+            <path class="facing-arrow" d="M150 91v-27m-6 7 6-7 6 7"/>
+            <circle class="signer-head" cx="150" cy="114" r="15"/><path class="signer-body" d="M120 144q30-26 60 0"/>
+            <text x="150" y="167" text-anchor="middle">YOU</text>
+            <text x="57" y="137" text-anchor="middle">Your left</text><text x="246" y="137" text-anchor="middle">Your right</text>
+            <g data-angle="ELEVATED" transform="translate(150 114)"><circle r="23"/><path d="M-5-3h7v7h-7zM2-1l4-2v7L2 2"/></g>
+          </svg>
+        </div>
         <p id="angle-explain">Place the camera directly in front of you.</p>
         <p class="fineprint" id="angle-help">Shown from above. Move the camera and keep your sign natural. The page logs the angle you confirm.</p>
-        <h3 class="angle-list-title" id="angle-list-title">This letter’s checklist</h3>
-        <p id="letter-targets" class="fineprint"></p>
-        <ul class="angle-checklist" id="angle-checklist"></ul>
+        <div class="angle-checklist-section">
+          <h3 class="angle-list-title" id="angle-list-title">This letter’s checklist</h3>
+          <p id="letter-targets" class="fineprint"></p>
+          <ul class="angle-checklist" id="angle-checklist"></ul>
+        </div>
         <label class="letter-picker"><span id="capture-choice-title">Jump to another letter</span> <select id="letter"></select></label>
       </aside>
       </div>
@@ -328,7 +351,7 @@
     </div>
     <div data-workspace-page="progress" hidden>
     <section class="panel progress-panel" id="progress-panel">
-      <div class="panel-heading"><h2 id="progress-title">Letter and angle checklist</h2><span id="batch-totals" class="tag"></span></div>
+      <div class="panel-heading"><div><p class="eyebrow">Checklist</p><h2 id="progress-title">Letter and angle checklist</h2></div><span id="batch-totals" class="tag"></span></div>
       <label id="progress-signer-field" hidden>Signer <select id="progress-signer"></select></label>
       <div class="full-targets" id="progress-targets">
         <h4 id="progress-targets-title">Full A–Z targets per signer</h4>
@@ -345,7 +368,7 @@
       </div>
     </section>
     <section class="panel" id="team-panel">
-      <div class="panel-heading"><h2>Team progress</h2></div>
+      <div class="panel-heading"><div><p class="eyebrow">Batch status</p><h2>Team progress</h2><p>Live counts across all assigned signers in this batch.</p></div></div>
       <ul class="team-progress" id="team-progress"></ul>
     </section>
     </div>
@@ -391,7 +414,10 @@
     <section class="panel" id="review-panel" aria-labelledby="review-title">
       <h2 id="review-title" class="sr-only">Review queue</h2>
       <div class="review-heading">
-        <p>Check handshape, orientation, location and movement against the agreed NSL reference.</p>
+        <div>
+          <p class="eyebrow">Review studio</p>
+          <p>Check handshape, orientation, location and movement against the agreed NSL reference.</p>
+        </div>
         <p id="review-reference" class="review-reference"></p>
       </div>
       <form id="review-filters" class="review-toolbar">
@@ -433,7 +459,7 @@
             <strong>Saved annotation</strong><dl id="saved-annotation-details"></dl>
           </div>
           <form id="face-form" class="face-review" hidden>
-            <div class="panel-heading"><div><h3>Facial gestures and nonmanual markers</h3><p>Describe the visible movement and its meaning in NSL. Overlapping facial movements can have separate labels.</p></div></div>
+            <div class="panel-heading"><div><p class="eyebrow">Nonmanual markers</p><h3>Facial gestures and nonmanual markers</h3><p>Describe the visible movement and its meaning in NSL. Overlapping facial movements can have separate labels.</p></div></div>
             <label id="face-reviewer-field" hidden>Reviewer code <input id="face-reviewer-code" maxlength="32" placeholder="e.g. REV01"></label>
             <label>Facial gesture status <select id="face-status"><option value="unreviewed">Not assessed yet</option><option value="present">Visible facial gesture</option><option value="none">No marked facial gesture observed</option><option value="uncertain">Unclear or face obscured</option></select></label>
             <div id="face-event-section" hidden>

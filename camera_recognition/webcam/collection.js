@@ -337,6 +337,7 @@ function buttons() {
   $("edit-session").disabled = hold || starting;
   $("camera-facing").disabled = starting || Boolean(stream || take || draft);
   $("capture").disabled = take ? take.recorder.state !== "recording" : !sessionReady || !stream || hold || !currentTask();
+  $("capture").toggleAttribute("data-recording", Boolean(take));
   $("phone-file").disabled = !sessionReady || hold || !currentTask();
   $("capture").textContent = take ? "Stop recording" : currentTask()?.media_type === "video" ? "Record video" : "Take photo";
   $("clock").hidden = !take;
@@ -613,6 +614,7 @@ function render(activeLetter = selectedLetter()) {
     return badge;
   }));
   $("sync-state").textContent = "Up to date";
+  delete $("sync-state").dataset.state;
   const alphabet = allLetters();
   const letters = Object.keys(alphabet);
   const firstLeft = letters.find((letter) => alphabet[letter].some((task) => !done(task)));
@@ -694,8 +696,11 @@ function render(activeLetter = selectedLetter()) {
   const photo = totals("image"), video = totals("video");
   $("signer-progress").textContent = selectedSigner() + ": " + complete + "/" + letters.length + (typed ? " tasks · " : " letters · ") +
     photo[0] + "/" + photo[1] + " photos · " + video[0] + "/" + video[1] + " videos";
-  $("capture-progress").max = photo[1] + video[1];
-  $("capture-progress").value = photo[0] + video[0];
+  const totalGoal = photo[1] + video[1];
+  const totalDone = photo[0] + video[0];
+  $("capture-progress").max = totalGoal || 1;
+  $("capture-progress").value = totalDone;
+  $("capture-percent").textContent = (totalGoal ? Math.round((totalDone / totalGoal) * 100) : 0) + "%";
   $("batch-totals").textContent = state.total_saved + " in sheet · " + state.flags + " flagged or rejected";
   $("alphabet-progress-head").hidden = typed;
   $("task-progress-head").hidden = !typed;
@@ -732,6 +737,7 @@ function render(activeLetter = selectedLetter()) {
 
 function report(error, where = "page-status") {
   $(where).textContent = error.message || "Something went wrong. Try again.";
+  if (where === "capture-status") $(where).dataset.tone = "error";
 }
 
 async function openBatch(requested) {
@@ -908,12 +914,15 @@ $("start-camera").addEventListener("click", async () => {
     await cam.play();
     if (stream !== active) return;
     $("camera-state").textContent = "Live · " + cam.videoWidth + " × " + cam.videoHeight;
+    $("camera-state").dataset.state = "live";
   } catch (error) {
     stopCamera();
     $("camera-state").textContent = "Camera unavailable";
+    $("camera-state").dataset.state = "error";
     $("capture-status").textContent = error.name === "NotAllowedError"
       ? "Allow camera access for this local page, then try again."
       : "Open in Chrome and check that the camera is connected.";
+    $("capture-status").dataset.tone = "error";
   } finally {
     starting = false;
     buttons();
@@ -927,6 +936,7 @@ function stopCamera() {
   if (active) active.getTracks().forEach((track) => track.stop());
   cam.srcObject = null;
   $("camera-state").textContent = "Camera off";
+  delete $("camera-state").dataset.state;
   buttons();
 }
 $("stop-camera").addEventListener("click", stopCamera);
@@ -958,6 +968,7 @@ function showDraft(blob, meta, type) {
   $("capture-notes").value = "";
   $("capture-status").textContent = "Review this " + (type === "image" ? "photo" : "video") + " for " +
     taskName(meta.label) + " at " + views[meta.view][0] + ". It has not been saved.";
+  $("capture-status").dataset.tone = "review";
   buttons();
 }
 
@@ -1017,6 +1028,7 @@ function video(meta) {
       if (active.discarded) buttons();
       else if (active.failed || !blob.size || (active.stoppedAt || performance.now()) - active.started < 750) {
         $("capture-status").textContent = "That recording was too short or could not be captured. Try another take.";
+        $("capture-status").dataset.tone = "error";
         buttons();
       } else showDraft(blob, meta, "video");
     }, {once: true});
@@ -1028,6 +1040,7 @@ function video(meta) {
       $("clock").textContent = Math.floor((performance.now() - active.started) / 1000) + " / " + state.max_seconds + " sec";
     }, 250);
     $("capture-status").textContent = isTaskBatch() ? "Recording. Complete the assigned prompt before stopping." : "Recording one sign. Start and finish in neutral.";
+    $("capture-status").dataset.tone = "recording";
     buttons();
   } catch {
     report(new Error("This browser could not start recording. Use your device’s camera or choose a saved clip."), "capture-status");
@@ -1108,6 +1121,7 @@ async function saveDraft(confirmed) {
       ? "Saved ✓ " + (result.take.task_title || result.take.label) + " · " + names(result.take) + " · " + result.take.take +
         (isTaskBatch() ? ". Continue to your next take." : ". Relax your hands, then make the next sign again.")
       : "Saved as needs review. This take has not filled the required count.";
+    $("capture-status").dataset.tone = confirmed ? "saved" : "review";
     render(remaining);
   } catch (error) {
     report(error, "capture-status");
@@ -1121,6 +1135,7 @@ $("flag").addEventListener("click", () => saveDraft(false));
 $("discard").addEventListener("click", () => {
   clearDraft();
   $("capture-status").textContent = "Discarded. No file or sheet entry was saved.";
+  delete $("capture-status").dataset.tone;
 });
 
 function closeReview() {
@@ -1672,6 +1687,7 @@ async function synchronise() {
       if (workspace === "review" && !reviewing) loadReview();
     }
     $("sync-state").textContent = "Up to date";
+    delete $("sync-state").dataset.state;
     if (workspace === "statistics" && (assignmentsChanged || !latest.unchanged || Date.now() >= statisticsRefreshAt)) await loadStatistics(!assignmentsChanged);
   } catch (error) {
     if (batch !== batchId || state !== previous || take || draft || busy) return;
@@ -1683,6 +1699,7 @@ async function synchronise() {
       report(error);
     } else {
       $("sync-state").textContent = "Offline · retrying";
+      $("sync-state").dataset.state = "offline";
     }
   } finally { syncing = false; }
 }
